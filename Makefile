@@ -36,3 +36,7 @@ leakage:
 .PHONY: verify
 verify:
 	python3 scripts/verify_release.py
+
+.PHONY: accessibility
+accessibility:
+	$(PY) -m tests.accessibility

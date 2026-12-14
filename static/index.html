@@ -3,19 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ClauseTrace · Agreement review</title>
+    <title>ClauseTrace · Check an NDA</title>
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/review.js"></script>
   </head>
-  <body>
+  <body class="workspace">
+    <a class="skip" href="#result">Skip to the finding</a>
     <header>
       <div class="brand">
         <img src="/mark.svg" alt="" width="34" height="34" />ClauseTrace
       </div>
       <div class="case-area">
         <span class="crumb">Agreements</span><span class="slash">/</span>
-        <select id="case" aria-label="Agreement"></select
+        <select id="case" autocomplete="off" aria-label="Agreement"></select
         ><span id="kind"></span>
       </div>
       <div class="tools">
@@ -23,15 +24,32 @@
           Paste NDA
         </button>
         <button id="export" class="primary" data-icon="download" disabled>
-          Export handoff
+          Export note
         </button>
       </div>
     </header>
+    <section class="intro" aria-label="Get started">
+      <div>
+        <h1>Check a promise against an NDA</h1>
+        <p>
+          Follow each clause to its source, then save a question for your legal
+          team.
+        </p>
+      </div>
+      <div class="introActions">
+        <button id="guide" aria-label="How it works" data-icon="help">
+          How it works
+        </button>
+        <button id="reviewAll" data-icon="check" disabled>
+          Run all 5 checks
+        </button>
+      </div>
+    </section>
     <main>
-      <nav aria-label="Review checks">
+      <nav aria-label="Checks">
         <div class="navigation">
           <div class="row queueTitle">
-            <h2>Review checks</h2>
+            <h2>Checks</h2>
             <span id="counter"></span>
           </div>
           <progress id="progress" aria-label="Checks run"></progress>
@@ -42,8 +60,12 @@
             <button id="flagged" aria-label="Flagged findings" data-icon="flag">
               <span class="navText">Flagged</span> <span id="flagCount">0</span>
             </button>
-            <button id="guide" aria-label="Review guide" data-icon="help">
-              <span class="navText">Review guide</span>
+            <button
+              id="resetSession"
+              aria-label="Clear session"
+              data-icon="trash"
+            >
+              <span class="navText">Clear session</span>
             </button>
           </div>
         </div>
@@ -56,13 +78,53 @@
             data-icon="trace"
             >Benchmark results ↗</a
           >
-          <div data-icon="shield">Evaluation workspace</div>
-          <small>Public or synthetic text only</small>
+          <div data-icon="shield">Research demo</div>
+          <small>Public or fictional text only</small>
         </div>
       </nav>
+      <section class="review" aria-label="Finding">
+        <div class="row bar">
+          <h2 data-icon="trace">Your review</h2>
+          <button id="toNote" data-icon="note" disabled>Edit note</button>
+        </div>
+        <div
+          id="findings"
+          tabindex="0"
+          role="region"
+          aria-label="Review details"
+        >
+          <div id="result" tabindex="-1">Opening the sample agreement…</div>
+          <section id="counsel" hidden>
+            <div class="row">
+              <label for="note">Question for your legal team</label
+              ><label class="flag"
+                ><input type="checkbox" id="flag" /> Flag for review</label
+              >
+            </div>
+            <textarea
+              id="note"
+              autocomplete="off"
+              spellcheck="false"
+              rows="4"
+              maxlength="1800"
+            ></textarea>
+            <div class="row">
+              <small>Only in this tab until reload</small
+              ><button id="copy" data-icon="copy">Copy note</button>
+            </div>
+            <button id="downloadNote" class="primary" data-icon="download">
+              Download note with sources
+            </button>
+            <small
+              >Downloads a Markdown file. Nothing is sent to your legal
+              team.</small
+            >
+          </section>
+        </div>
+      </section>
       <section class="source" aria-label="Source agreement">
         <div class="row bar">
-          <h2 data-icon="file">Agreement</h2>
+          <h2 data-icon="file">Original text</h2>
           <div class="actions">
             <button
               id="search"
@@ -80,14 +142,20 @@
             type="search"
             aria-label="Search agreement"
             placeholder="Find a phrase"
-          /><span id="matches"></span>
+          /><span id="matches" role="status"></span>
           <button data-icon="up" aria-label="Previous match" id="prev"></button>
           <button data-icon="down" aria-label="Next match" id="next"></button>
           <button data-icon="x" id="clear" aria-label="Close search"></button>
         </div>
-        <div id="reader" tabindex="0" aria-label="Original text"></div>
+        <div
+          id="reader"
+          role="region"
+          tabindex="0"
+          aria-label="Original text"
+        ></div>
         <div class="row foot">
-          <span id="anchor"></span><button id="back">Back to finding ↑</button>
+          <span id="anchor" role="status"></span
+          ><button id="back">Back to finding ↑</button>
           <div class="actions zoom">
             <button
               id="minus"
@@ -103,61 +171,90 @@
           </div>
         </div>
       </section>
-      <section class="review" aria-label="Finding">
-        <div class="row bar">
-          <h2 data-icon="trace">Claim review</h2>
-          <button id="toNote" data-icon="note" disabled>Counsel note</button>
-        </div>
-        <div id="findings">
-          <div id="result" aria-live="polite">
-            Opening the sample agreement…
-          </div>
-          <section id="counsel" hidden>
-            <div class="row">
-              <label for="note">Question for counsel</label
-              ><label class="flag"
-                ><input type="checkbox" id="flag" /> Flag for review</label
-              >
-            </div>
-            <textarea id="note" rows="4" maxlength="1800"></textarea>
-            <div class="row">
-              <small>Saved in this tab until reload</small
-              ><button id="copy" data-icon="copy">Copy note</button>
-            </div>
-          </section>
-        </div>
-      </section>
     </main>
+    <div role="status" class="visuallyHidden" id="announcement"></div>
+    <dialog id="batch" aria-labelledby="batchTitle">
+      <div class="row">
+        <h2 id="batchTitle">Agreement summary</h2>
+        <button class="close" aria-label="Close summary">×</button>
+      </div>
+      <p id="batchName"></p>
+      <progress
+        id="batchProgress"
+        aria-label="Standard checks completed"
+        max="5"
+        value="0"
+      ></progress>
+      <p role="status" id="batchStatus"></p>
+      <div id="batchList"></div>
+      <p>
+        Open any result to inspect its sources or edit its note. This covers
+        five standard claims. Ask counsel before relying on a finding.
+      </p>
+      <div class="row">
+        <button id="batchStop" class="outline">Stop</button>
+        <button id="batchExport" class="primary" data-icon="download" disabled>
+          Export all 5 notes
+        </button>
+      </div>
+    </dialog>
+    <dialog id="clearDialog" aria-labelledby="clearTitle">
+      <h2 id="clearTitle">Clear this tab?</h2>
+      <p>
+        Reload the sample and discard pasted text, notes, flags and revisions in
+        this tab. Download any notes you want to keep first. This won’t erase
+        downloaded files, server history or clipboard contents.
+      </p>
+      <div class="row">
+        <button class="close outline">Cancel</button
+        ><button class="primary" id="confirmClear">Clear this tab</button>
+      </div>
+    </dialog>
     <dialog id="guideDialog" aria-labelledby="guideTitle">
       <div class="row">
         <h2 id="guideTitle">How to review a claim</h2>
         <button class="close" aria-label="Close guide">×</button>
       </div>
       <p>
-        <a href="/evaluation.html" target="_blank" rel="noopener"
-          >Open the official test comparison ↗</a
-        >
+        ClauseTrace helps deal teams check a statement against a non-disclosure
+        agreement (NDA) before replying to a customer. It prepares a cited
+        question for a lawyer.
       </p>
       <ol>
         <li>
-          Choose a check or write a claim. Each check runs when you open it.
+          <b>Choose a check.</b> Start with Deletion in the fictional Northstar
+          agreement. Open the rule in §2 and the exception in §6 to see the
+          exact words. You can also run all five checks together.
         </li>
         <li>
-          Select an evidence passage to read the original. The active passage is
-          highlighted. Follow-up links provide context outside the model input.
+          <b>Check the answer.</b> Supported means the wording appears to agree.
+          Contradicted means it conflicts. An inconclusive finding leaves the
+          question open. Silence never grants permission.
         </li>
         <li>
-          Use <b>Edit a copy</b> to try a change without losing your first
-          review. Compare the findings before sending a question to counsel.
+          <b>Try a change.</b> Use Edit a copy to remove the exception, run the
+          same check and compare both versions.
         </li>
         <li>
-          Flag the finding, edit your question and export the selected claim.
-          Use the Flagged list to return to saved questions.
+          <b>Prepare your note.</b> Flag findings you want to revisit, edit the
+          question and export the cited note. The app never emails anyone.
         </li>
       </ol>
+      <h3>Where the evidence comes from</h3>
       <p>
-        Silence does not grant permission. An exact quote can still be
-        misunderstood. Check the agreement with counsel.
+        SelfGraph extracts clause links. HydraDB follows those links to find
+        passages that similarity search may miss. A local model reads up to
+        three passages. Follow-up checks are separate. Read the source before
+        making a promise.
+      </p>
+      <p>
+        <a href="/evaluation.html" target="_blank" rel="noopener"
+          >See the benchmark and limitations ↗</a
+        >
+      </p>
+      <p>
+        Use public or fictional text only. This is a research demo, not legal
+        advice. Refreshing clears your in-tab work.
       </p>
       <small
         >Research use only ·
@@ -174,30 +271,38 @@
       </div>
       <div id="savedList"></div>
     </dialog>
-    <dialog id="editor">
+    <dialog id="editor" aria-labelledby="editTitle">
       <form id="entry">
         <div class="row">
           <h2 id="editTitle">New claim</h2>
           <button type="button" class="close" aria-label="Close">×</button>
         </div>
         <p id="policy">
-          <b>Public or invented text only.</b> Up to 12,000 characters. The demo
-          sends text through Cloudflare to this project’s server. Local Qwen and
-          HydraDB process each request. We delete active graph records after
-          each check. Storage history or failed cleanup may leave traces. Never
-          paste a real customer NDA.
+          <b>Public or invented text only.</b> The demo sends text through
+          Cloudflare to this project’s server on the public site. Local Qwen and
+          HydraDB process each request. We request deletion of active graph
+          records after each check. Storage history or failed cleanup may leave
+          traces. Never paste a real customer NDA.
         </p>
-        <label id="fieldLabel" for="field">Claim</label>
-        <textarea id="field" required></textarea>
+        <small id="activeClaim"></small
+        ><label id="fieldLabel" for="field">Claim</label>
+        <textarea
+          id="field"
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="policy lengthHint"
+          required
+        ></textarea
+        ><small id="lengthHint"></small>
         <div class="row">
           <button type="button" id="remove">Remove records exception</button
           ><button class="primary" id="submit">Run check</button>
         </div>
       </form>
     </dialog>
-    <dialog id="diff">
+    <dialog id="diff" aria-labelledby="compareTitle">
       <div class="row">
-        <h2>Compare versions</h2>
+        <h2 id="compareTitle">Compare versions</h2>
         <button class="close" aria-label="Close comparison">×</button>
       </div>
       <div id="compare"></div>

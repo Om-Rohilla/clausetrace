@@ -1,6 +1,6 @@
 # Counsel review · Northstar × Finch
 
-2026-12-14T13:48:38.631Z
+2026-12-14T14:16:05.054Z
 
 SHA-256 1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10
 
@@ -8,7 +8,7 @@ Claim — The Recipient must delete every copy of the Confidential Information w
 
 **Contradicted** · Flagged
 
-The recipient may retain one encrypted archival copy solely for statutory recordkeeping.
+The wording allows an exception. The recipient may retain one encrypted archival copy solely for statutory recordkeeping.
 
 ## Question for counsel
 
@@ -35,4 +35,4 @@ c6 → EXCEPTION_TO → c2
 
 c7 → SURVIVES → c6
 
-Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run 4b81bda1b8b54932915d7761636cb288. For review only.
+Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run c1c531618f6d4b8f900e8694e90e6567. For review only.

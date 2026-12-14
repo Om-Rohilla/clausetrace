@@ -188,3 +188,19 @@ thead {
     font-size: 13px;
   }
 }
+#chart progress {
+  display: block;
+}
+@media (max-width: 380px) {
+  #chart > div {
+    grid-template-columns: 1fr auto;
+  }
+  #chart progress {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .path b {
+    margin: 0 3px;
+  }
+}

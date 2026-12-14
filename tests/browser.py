@@ -26,6 +26,10 @@ def run():
             expect(find("#reader")).not_to_be_empty()
 
         done()
+        expect(find(".selected")).to_be_in_viewport()
+        assert page.evaluate("document.documentElement.scrollHeight<=innerHeight+1")
+        expect(find(".graphChange")).to_contain_text("§6")
+        expect(find("#reviewAll")).to_be_enabled()
         page.screenshot(path=OUT / "review.png")
         print("Finding", find("#result .status").inner_text(), flush=True)
         expect(find(".limit")).to_contain_text("statutory recordkeeping")
@@ -83,6 +87,28 @@ def run():
         expect(find("details")).to_contain_text("EXCEPTION_TO")
         find("summary").click()
         find("#note").fill("Which statutory rule applies?")
+        # Exercise recovery from a failed batch request without altering stored findings.
+        page.route("**/api/review", lambda route: route.abort(), times=1)
+        find("#reviewAll").focus()
+        page.keyboard.press("Enter")
+        expect(find("#batchStop")).to_have_text("Resume")
+        expect(find("#batchExport")).to_be_disabled()
+        find("#batchStop").click()
+        expect(find("#batchExport")).to_be_enabled()
+        expect(find(".batchRow:enabled")).to_have_count(5)
+        expect(find("#batchList")).to_contain_text("ten business days")
+        page.screenshot(path=OUT / "summary.png")
+        with page.expect_download() as summary:
+            find("#batchExport").click()
+        summary.value.save_as(OUT / "all.md")
+        combined = (OUT / "all.md").read_text()
+        assert (
+            combined.count("SHA-256") == 5
+            and "Which statutory rule applies?" in combined
+        )
+        find(".batchRow").nth(1).click()
+        expect(find("#result .question")).to_contain_text("archival copy")
+        expect(find("#reviewAll")).to_contain_text("View 5 results")
         for title in [
             "Retained copies",
             "Disclosure",
@@ -136,7 +162,7 @@ def run():
         mobile.locator(".limit").click()
         expect(mobile.locator(".selected")).to_be_in_viewport()
         mobile.locator("#back").click()
-        expect(mobile.locator("h1")).to_be_in_viewport()
+        expect(mobile.locator(".question")).to_be_in_viewport()
         mobile.locator("#compact").select_option("1")
         expect(mobile.locator("#result .status")).to_have_text("Supported")
         for width in [320, 375, 768, 851, 1024, 1040, 1280, 1536]:
@@ -158,6 +184,16 @@ def run():
         results.set_viewport_size({"width": 350, "height": 800})
         assert results.evaluate("document.documentElement.scrollWidth<=innerWidth")
         results.close()
+        find("#resetSession").click()
+        find("#clearDialog .close").click()
+        expect(find(".claim")).to_contain_text("forty days")
+        find("#resetSession").click()
+        with page.expect_navigation():
+            find("#confirmClear").click()
+        done()
+        expect(find("#case option")).to_have_count(2)
+        expect(find("#reader")).to_contain_text("Northstar")
+        expect(find("#flagCount")).to_have_text("0")
         assert not errors, errors
         browser.close()
         print("Browser flow passed", URL)

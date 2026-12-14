@@ -72,6 +72,7 @@ function notify(msg) {
   toast = setTimeout(() => ($("toast").textContent = ""), 3500);
 }
 function menu() {
+  const onCheck = $("checks").contains(document.activeElement);
   $("paste").disabled = $("custom").disabled = false;
   $("case").replaceChildren(
     ...docs.map((d, i) => new Option(d.name, i, false, i === doc)),
@@ -95,6 +96,7 @@ function menu() {
     }),
   );
   progress();
+  if (onCheck) $("checks").children[check].focus({ preventScroll: true });
   $("checks").children[check].scrollIntoView({
     block: "nearest",
     inline: "nearest",
@@ -121,7 +123,9 @@ function source(d, r) {
 }
 const anchor = (u) =>
   (u.section ? "§" + u.section : u.id) + " · " + u.start + "–" + u.end;
+let lastQuote;
 function jump(id, move = true) {
+  if (move) lastQuote = document.activeElement;
   document
     .querySelectorAll(".selected,.quote.active")
     .forEach((n) => n.classList.remove("selected", "active"));
@@ -135,8 +139,12 @@ function jump(id, move = true) {
   const u = current.by[id];
   $("anchor").textContent =
     anchor(u) + " · SHA-256 " + current.version.slice(0, 10);
-  if (move && matchMedia("(max-width:850px)").matches)
+  if (move && matchMedia("(max-width:850px)").matches) {
     reader.parentElement.scrollIntoView({ block: "start" });
+    $("back").focus({ preventScroll: true });
+  }
+  if (move)
+    $("announcement").textContent = "Selected " + anchor(u) + ". " + u.text;
   reader.scrollTop +=
     target.getBoundingClientRect().top -
     reader.getBoundingClientRect().top -
@@ -151,6 +159,7 @@ function quote(u, type, limit = false) {
   head.append(section, title, icon("arrow"));
   b.append(head, el("span", u.text.replace(/^§[^\n]+\n/, ""), "excerpt"));
   b.title = "Open source · " + anchor(u);
+  b.setAttribute("aria-controls", "reader");
   return b;
 }
 function prepare(r, claim) {
@@ -204,6 +213,8 @@ function prepare(r, claim) {
           : r.label === "Entailment"
             ? "The cited wording supports this claim within the conditions stated below."
             : "The cited wording conflicts with the claim as written.");
+  if (limited && r.status === "Contradicted")
+    r.reason = "The wording allows an exception. " + r.reason;
   r.note = limited
     ? "Can we promise deletion except for the copy allowed by " +
       (r.by[limited.src].section
@@ -217,21 +228,21 @@ function prepare(r, claim) {
 }
 function inspect(r) {
   const panel = el("details");
-  const summary = el("summary", "Compare retrieval");
+  const summary = el("summary", "Compare passages");
   summary.prepend(icon("trace"));
   summary.append(el("span", r.added.length + " added by graph"), icon("down"));
   panel.append(summary);
   panel.append(
     el(
       "p",
-      "Dense retrieval and graph expansion use the same claim. Select any passage to inspect its full text.",
+      "Both lists start with the same similarity search. SelfGraph extracts links from the agreement. HydraDB follows them before the model reads the second list. Select a passage to see the source.",
     ),
   );
   const groups = el("div", null, "groups");
   panel.append(groups);
   for (const [name, ids] of [
-    ["Dense only", r.seeds],
-    ["With traversal", r.ids],
+    ["Similarity only", r.seeds],
+    ["With HydraDB", r.ids],
   ]) {
     const box = el("div");
     groups.append(box);
@@ -246,7 +257,17 @@ function inspect(r) {
             ? "displaced"
             : "",
       );
-      item.append(el("strong", anchor(r.by[i])), el("span", r.by[i].text));
+      item.append(
+        el(
+          "strong",
+          (r.added.includes(i)
+            ? "Added · "
+            : r.displaced.includes(i)
+              ? "Replaced · "
+              : "") + anchor(r.by[i]),
+        ),
+        el("span", r.by[i].text),
+      );
       box.append(item);
     }
   }
@@ -281,6 +302,38 @@ function inspect(r) {
   );
   return panel;
 }
+function graphChange(r) {
+  const box = el("div", null, "graphChange");
+  const ref = (id) => (r.by[id].section ? "§" + r.by[id].section : id);
+  const added = r.added.map(ref).join(", ");
+  const lost = r.displaced.map(ref).join(", ");
+  const relation = r.paths.find(
+    (p) =>
+      p.kind === "EXCEPTION_TO" &&
+      r.added.includes(p.src) &&
+      r.seeds.includes(p.dst),
+  );
+  const message = relation
+    ? "HydraDB found the exception in " +
+      ref(relation.src) +
+      " by following the link from " +
+      ref(relation.dst) +
+      "."
+    : added
+      ? "HydraDB added " + added + " through a clause link."
+      : "Following links added no new passages for this check.";
+  box.append(
+    icon("trace"),
+    el(
+      "span",
+      message +
+        (lost
+          ? " This moved " + lost + " out of the model’s reading list."
+          : ""),
+    ),
+  );
+  return box;
+}
 function render(r) {
   current = r;
   const d = docs[doc],
@@ -294,12 +347,15 @@ function render(r) {
   line.append(label, el("span", checks[check][0], "topic"));
   const wording = el("p", r.claim, "claim");
   const question = el(
-    "h1",
+    "h2",
     check === 0
       ? "Can we promise to delete every copy when the deal ends?"
       : r.claim,
   );
-  if (check !== 0) question.classList.add("claim");
+  question.className = check === 0 ? "question" : "question claim";
+  $("reviewAll").disabled = false;
+  $("announcement").textContent =
+    checks[check][0] + ". " + r.status + ". " + r.reason;
   out.replaceChildren(line, question, el("p", r.reason, "reason"));
   if (check === 0) {
     const see = button(
@@ -322,9 +378,12 @@ function render(r) {
   const head = el("div", null, "row");
   head.append(
     el("h3", r.unclear ? "Inconclusive passages" : "Evidence trail"),
-    el("small", r.ids.length + " of " + r.units.length + " inspected"),
+    el("small", r.ids.length + " of " + r.units.length + " read by model"),
   );
-  block.append(head);
+  block.append(
+    head,
+    el("p", "Select a passage to read it in the agreement.", "hint"),
+  );
   for (const id of r.evidence) {
     const limit = id === r.limiting;
     block.append(
@@ -347,14 +406,15 @@ function render(r) {
     block.append(quote(r.by[id], "Continuing duty"));
   if (r.supplement.length)
     block.append(
-      el("small", "The model did not see the follow-up on continuing duties."),
+      el("small", "Continuing duties are a separate follow-up for you."),
     );
-  out.append(block, inspect(r));
+  out.append(block, graphChange(r), inspect(r));
   $("search").disabled = $("toNote").disabled = false;
   $("counsel").hidden = false;
   progress();
   $("note").value = r.note;
   $("flag").checked = r.flag;
+  $("downloadNote").disabled = false;
   $("export").disabled = false;
   $("edit").disabled = false;
   const older = states.get(d.parent + "-" + check);
@@ -392,24 +452,47 @@ function comparison(a, b) {
   );
   $("diff").showModal();
 }
+async function evaluateClaim(d, claim) {
+  const response = await fetch("/api/review", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ claim, text: d.text }),
+    signal: AbortSignal.timeout(85000),
+  });
+  const data = await response.json().catch(() => ({
+    detail: "The service did not return a finding. Retry shortly.",
+  }));
+
+  if (!response.ok)
+    throw new Error(
+      typeof data.detail === "string"
+        ? data.detail
+        : "Enter an English statement between 8 and 350 characters.",
+    );
+  return prepare(data, claim);
+}
 async function run() {
   const token = ++generation;
   menu();
   const d = docs[doc],
     claim = checks[check][1];
   if (!$("searchbar").hidden) $("clear").click();
+  $("reviewAll").disabled = true;
   $("search").disabled = $("toNote").disabled = true;
   $("findings").scrollTop = 0;
   if (matchMedia("(max-width:850px)").matches) window.scrollTo(0, 0);
   if (states.has(key())) return render(states.get(key()));
   current = null;
+  $("announcement").textContent = "Checking " + checks[check][0] + "…";
+  $("note").value = "";
+  $("flag").checked = false;
   $("reader").textContent = d.text;
   $("reader").scrollTop = 0;
   $("anchor").textContent = "";
   $("export").disabled = $("edit").disabled = $("counsel").hidden = true;
   $("result").replaceChildren(
     el(
-      "h1",
+      "h2",
       check === 0
         ? "Can we promise to delete every copy when the deal ends?"
         : checks[check][0],
@@ -418,29 +501,13 @@ async function run() {
     el("p", "Checking clauses and following references…", "status"),
   );
   try {
-    const response = await fetch("/api/review", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ claim, text: d.text }),
-      signal: AbortSignal.timeout(85000),
-    });
-    const data = await response
-      .json()
-      .catch(() => ({
-        detail: "The service did not return a finding. Retry shortly.",
-      }));
+    const r = await evaluateClaim(d, claim);
     if (token !== generation) return;
-    if (!response.ok)
-      throw new Error(
-        typeof data.detail === "string"
-          ? data.detail
-          : "Enter an English statement between 8 and 350 characters.",
-      );
-    const r = prepare(data, claim);
     states.set(key(), r);
     render(r);
   } catch (error) {
     if (token !== generation) return;
+    $("announcement").textContent = "No finding issued. Retry this check.";
     $("result").replaceChildren(
       el("h2", "No finding issued"),
       el(
@@ -463,7 +530,7 @@ function edit(which) {
   $("editTitle").textContent = claim
     ? "Check a new claim"
     : copy
-      ? "Edit a demo copy"
+      ? "Edit a copy"
       : "Paste an NDA";
   $("fieldLabel").textContent = claim
     ? "Write a statement, such as “The Recipient must notify us within 48 hours.”"
@@ -475,6 +542,10 @@ function edit(which) {
   field.classList.toggle("short", claim);
   field.setCustomValidity("");
   $("remove").hidden = !copy || doc !== 0;
+  $("activeClaim").textContent = claim
+    ? ""
+    : "We'll check this statement first. " + checks[check][1];
+  showLength();
   $("editor").showModal();
   field.focus();
 }
@@ -484,8 +555,21 @@ $("remove").onclick = () => {
     .replace(/\n\n§6\. Records\n[^\n]+/, "")
     .replace("for any copy kept under §6 ", "");
   $("remove").hidden = true;
+  showLength();
 };
-$("field").oninput = () => $("field").setCustomValidity("");
+function showLength() {
+  const f = $("field");
+  $("lengthHint").textContent =
+    f.value.length.toLocaleString("en-US") +
+    " / " +
+    f.maxLength.toLocaleString("en-US") +
+    " characters · minimum " +
+    f.minLength;
+}
+$("field").oninput = () => {
+  $("field").setCustomValidity("");
+  showLength();
+};
 $("entry").onsubmit = (e) => {
   e.preventDefault();
   const field = $("field"),
@@ -514,6 +598,7 @@ $("entry").onsubmit = (e) => {
       }) - 1;
   }
   $("editor").close();
+  field.value = "";
   run();
 };
 $("compact").onchange = (e) => {
@@ -534,14 +619,18 @@ $("flag").onchange = (e) => {
   current.flag = e.target.checked;
   progress();
 };
-$("back").onclick = () => $("result").scrollIntoView();
+$("back").onclick = () => {
+  const target = lastQuote?.isConnected ? lastQuote : $("result");
+  $("result").scrollIntoView();
+  target.focus();
+};
 function md(value) {
   return value
     .replace(/[\\\x60*_{}\[\]()<>#!|]/g, "\\$&")
-    .replaceAll("\n", "\n> ");
+    .replace(/[\u202a-\u202e\u2066-\u2069]/g, "[directional control]")
+    .replace(/\r\n?|\n/g, "\n> ");
 }
-$("export").onclick = () => {
-  const r = current;
+function noteText(r) {
   const parts = [
     "# Counsel review · " + docs[doc].name,
     new Date().toISOString(),
@@ -585,15 +674,26 @@ $("export").onclick = () => {
       r.run +
       ". For review only.",
   );
+  return parts.join("\n\n");
+}
+function download(records) {
+  const r = records[0];
   const link = el("a");
   link.href = URL.createObjectURL(
-    new Blob([parts.join("\n\n")], { type: "text/markdown" }),
+    new Blob([records.map(noteText).join("\n\n---\n\n")], {
+      type: "text/markdown",
+    }),
   );
-  link.download = "ClauseTrace-" + r.version.slice(0, 8) + ".md";
+  link.download =
+    "ClauseTrace-" +
+    r.version.slice(0, 8) +
+    (records.length > 1 ? "-all" : "") +
+    ".md";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-  notify("Handoff downloaded");
-};
+  notify("Download requested");
+}
+$("export").onclick = $("downloadNote").onclick = () => download([current]);
 async function start() {
   try {
     const data = await (await fetch("/api/samples")).json();
@@ -612,6 +712,9 @@ function progress() {
   $("counter").textContent = count + " / " + checks.length;
   $("progress").max = checks.length;
   $("progress").value = count;
+  $("reviewAll").lastChild.textContent = standard().every(Boolean)
+    ? "View 5 results"
+    : "Run all 5 checks";
   const flags = [...states.values()].filter((r) => r.flag);
   $("flagCount").textContent = flags.length;
   [...$("checks").children].forEach((b, i) => {
@@ -633,6 +736,7 @@ function progress() {
         ),
       );
       b.title = state.status + (state.flag ? " · Flagged" : "");
+      b.setAttribute("aria-description", b.title);
     }
     b.append(marker);
   });
@@ -768,4 +872,98 @@ $("find").onkeydown = (e) => {
 $("prev").onclick = () => focusMatch(cursor - 1);
 $("next").onclick = () => focusMatch(cursor + 1);
 
+const standard = () =>
+  checks.slice(0, 5).map((_, i) => states.get(doc + "-" + i));
+let batchToken = 0;
+function drawBatch() {
+  const records = standard(),
+    count = records.filter(Boolean).length;
+  $("batchName").textContent = docs[doc].name + " · Statements checked";
+  $("batchProgress").value = count;
+  $("batchExport").disabled = count !== 5;
+  const focused = [...$("batchList").children].indexOf(document.activeElement);
+  $("batchList").replaceChildren(
+    ...records.map((r, i) => {
+      const row = button(
+        "",
+        () => {
+          $("batch").close();
+          check = i;
+          run();
+          $("result").focus({ preventScroll: true });
+        },
+        "batchRow",
+      );
+      row.disabled = !r;
+      row.append(
+        el("strong", checks[i][0] + (r?.flag ? " · Flagged" : "")),
+        el(
+          "span",
+          r?.status || "Waiting",
+          "status " + (r && !r.unclear ? r.label : ""),
+        ),
+      );
+      row.append(el("span", checks[i][1], "batchReason"));
+      return row;
+    }),
+  );
+  if (focused >= 0)
+    $("batchList").children[focused]?.focus({ preventScroll: true });
+  progress();
+}
+async function reviewAll() {
+  const token = ++batchToken;
+  if (!$("batch").open) {
+    $("batch").showModal();
+    $("batch").scrollTop = 0;
+  }
+  $("batchStop").textContent = "Stop";
+  drawBatch();
+  for (let i = 0; i < 5; i++) {
+    const k = doc + "-" + i;
+    if (states.has(k)) continue;
+    $("batchStatus").textContent =
+      standard().filter(Boolean).length +
+      " of 5 complete. Checking " +
+      checks[i][0] +
+      "…";
+    try {
+      const r = await evaluateClaim(docs[doc], checks[i][1]);
+      if (token !== batchToken || !$("batch").open) return;
+      states.set(k, r);
+      drawBatch();
+    } catch (error) {
+      if (token !== batchToken || !$("batch").open) return;
+      $("batchStatus").textContent =
+        "Review paused. " +
+        (error.name === "TimeoutError"
+          ? "The check timed out."
+          : error instanceof TypeError
+            ? "Check your connection, then resume."
+            : error.message);
+      $("batchStop").textContent = "Resume";
+      return;
+    }
+  }
+  $("batchStatus").textContent =
+    "5 of 5 complete. Check the wording before replying.";
+  $("batchStop").textContent = "Close";
+}
+$("batchStop").onclick = () => {
+  if ($("batchStop").textContent === "Resume") reviewAll();
+  else $("batch").close();
+};
+$("batch").onclose = () => {
+  batchToken++;
+};
+$("batchExport").onclick = () => {
+  const all = standard();
+  if (all.every(Boolean)) download(all);
+};
+$("reviewAll").onclick = reviewAll;
+$("resetSession").onclick = () => $("clearDialog").showModal();
+$("confirmClear").onclick = () => {
+  document.querySelectorAll("textarea,input").forEach((n) => (n.value = ""));
+  location.reload();
+};
 start();
