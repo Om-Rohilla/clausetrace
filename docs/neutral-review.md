@@ -26,3 +26,9 @@ A first-pass provider failure is excluded from rechecking and still counts as an
 On the first three development agreements, the extra pass corrected two of the 19 dense rechecks and one of the 18 graph rechecks, with no regressions or invalid outputs. Both methods then scored 43/51 (84.31%), macro F1 .7295 and citation recall 61.06%. Both passed the screening rule. The two methods started with different numbers of neutral predictions, so this policy does not spend exactly the same number of calls per arm. This is a conditional workflow study, excluded from the official comparison.
 
 [All 37 rechecks, input IDs and incremental costs](../benchmark/scope/records/neutral-pilot). To reproduce the second group, substitute `confirmation` for `pilot` in the commands above.
+
+## Recovery
+
+Two workspace renames interrupted the second group while Python was constructing a local HTTP client. No model request had been sent for the next row in either interruption. The saved prefixes held 121 and 130 decisions. The resume tool checks the manifest, source hashes, original parent runs, claim order, retrieval arms and input IDs before appending only missing calls. It retains recorded errors. To continue a partial run once its writer has stopped, use `.venv/bin/python -m benchmark.scope.resume runs/neutral-confirmation-<id>`. A complete ledger cannot be resumed.
+
+The SHA-256 hashes of the first 121 and 130 lines, including newlines, were `bff56389a48ae07f30007b77db8e8a68323e65ee8912c96c237f78b322911810` and `270e872a9508f0b63dc5c60afe6ab55c531ebb67d96d578de84d58e0461b6088`. The interruptions add wall-clock time outside the recorded calls.

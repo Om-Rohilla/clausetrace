@@ -26,3 +26,18 @@ def test_resume_retains_failures_and_detects_gaps(tmp_path):
     ledger.write_text(entry + entry)
     with pytest.raises(ValueError, match="partial ledger"):
         prior(tmp_path, docs, claims)
+
+
+def test_neutral_resume_preserves_recorded_failures():
+    from benchmark.scope.resume import prefix
+
+    original = [
+        {"run": str(i), "doc": 42, "key": "k", "arm": arm, "ids": ["c0"]}
+        for i, arm in enumerate(["dense", "graph"])
+    ]
+    row = dict(original[0], parent="0", attempts=1, error="malformed")
+    assert prefix(original, [row]) == original[1:]
+    with pytest.raises(ValueError, match="prior decision"):
+        prefix(original, [dict(row, ids=["c1"])])
+    with pytest.raises(ValueError, match="incomplete"):
+        prefix(original, [row, row])
