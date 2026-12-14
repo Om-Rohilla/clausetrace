@@ -20,3 +20,9 @@ After setup and corpus download, use a local Ollama server with the same 9B dige
 ```
 
 A first-pass provider failure is excluded from rechecking and still counts as an error. An output must name a supplied passage ID for a decisive answer. The verifier checks that the ID and text are real, without asserting that the interpretation is correct.
+
+## Pilot
+
+On the first three development agreements, the extra pass corrected two of the 19 dense rechecks and one of the 18 graph rechecks, with no regressions or invalid outputs. Both methods then scored 43/51 (84.31%), macro F1 .7295 and citation recall 61.06%. Both passed the screening rule. The two methods started with different numbers of neutral predictions, so this policy does not spend exactly the same number of calls per arm. This is a conditional workflow study, excluded from the official comparison.
+
+[All 37 rechecks, input IDs and incremental costs](../benchmark/scope/records/neutral-pilot). To reproduce the second group, substitute `confirmation` for `pilot` in the commands above.

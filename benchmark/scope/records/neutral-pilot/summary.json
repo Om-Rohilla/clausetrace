@@ -1,0 +1,82 @@
+{
+  "advance": true,
+  "sha256": "16206d14399d256f71d8e9fa3d42142d5a4ab95c2b88a173c5033153e942775c",
+  "dense": {
+    "accuracy": 0.8431372549019608,
+    "macro_f1": 0.7294905693636524,
+    "confusion": [
+      [
+        27,
+        4,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "wins": 2,
+    "losses": 0,
+    "citation_recall": 0.6106481481481482,
+    "checks": 19,
+    "errors": 0,
+    "extra": {
+      "input_tokens": 16182,
+      "output_tokens": 401,
+      "ms": 53707.31
+    }
+  },
+  "graph": {
+    "accuracy": 0.8431372549019608,
+    "macro_f1": 0.7294905693636524,
+    "confusion": [
+      [
+        27,
+        4,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "wins": 1,
+    "losses": 0,
+    "citation_recall": 0.6106481481481482,
+    "checks": 18,
+    "errors": 0,
+    "extra": {
+      "input_tokens": 15014,
+      "output_tokens": 378,
+      "ms": 51361.159999999996
+    }
+  }
+}
