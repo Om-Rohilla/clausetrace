@@ -1,0 +1,114 @@
+{
+  "dense": {
+    "accuracy": 0.47058823529411764,
+    "macro_f1": 0.2191780821917808,
+    "confusion": [
+      [
+        24,
+        7,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        13,
+        2,
+        0,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "n": 51,
+    "errors": {
+      "missing citation": 1
+    },
+    "tokens": {
+      "query_tokens": 1293,
+      "input_tokens": 43926,
+      "output_tokens": 1606,
+      "attempts": 51
+    },
+    "evidence_n": 36,
+    "recall": 0.7851851851851852,
+    "citation_recall": 0.5773148148148147,
+    "mean_ms": 1452.315294117647,
+    "percentiles": [
+      1445.03,
+      2391.4700000000003
+    ]
+  },
+  "graph": {
+    "accuracy": 0.47058823529411764,
+    "macro_f1": 0.2191780821917808,
+    "confusion": [
+      [
+        24,
+        7,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        13,
+        2,
+        0,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "n": 51,
+    "errors": {
+      "missing citation": 1
+    },
+    "tokens": {
+      "query_tokens": 1293,
+      "input_tokens": 43399,
+      "output_tokens": 1594,
+      "attempts": 51
+    },
+    "evidence_n": 36,
+    "recall": 0.8268518518518518,
+    "citation_recall": 0.5495370370370369,
+    "mean_ms": 1487.440588235294,
+    "percentiles": [
+      1499.87,
+      2336.425
+    ]
+  },
+  "paired": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 51,
+    "delta_pp": 0.0,
+    "ci_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "ingestion": {
+    "embedding_ms": 1090.8424159279093,
+    "graph_ms": 601.2066679541022,
+    "tokens": 12380,
+    "edges": 66,
+    "warm_ms": 3049.973167013377
+  },
+  "complete": true
+}

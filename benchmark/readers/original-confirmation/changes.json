@@ -1,0 +1,54 @@
+[
+  {
+    "doc": 10,
+    "key": "nda-13",
+    "delta": 0,
+    "recovered": [
+      26
+    ],
+    "lost": []
+  },
+  {
+    "doc": 13,
+    "key": "nda-7",
+    "delta": 0,
+    "recovered": [
+      31
+    ],
+    "lost": []
+  },
+  {
+    "doc": 15,
+    "key": "nda-12",
+    "delta": 0,
+    "recovered": [
+      20
+    ],
+    "lost": []
+  },
+  {
+    "doc": 15,
+    "key": "nda-13",
+    "delta": 0,
+    "recovered": [
+      20
+    ],
+    "lost": []
+  },
+  {
+    "doc": 19,
+    "key": "nda-3",
+    "delta": -1,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 19,
+    "key": "nda-7",
+    "delta": 0,
+    "recovered": [],
+    "lost": [
+      23
+    ]
+  }
+]

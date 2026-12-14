@@ -1,0 +1,110 @@
+{
+  "dense": {
+    "accuracy": 0.803921568627451,
+    "macro_f1": 0.6951994590939824,
+    "confusion": [
+      [
+        25,
+        4,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "n": 51,
+    "errors": {},
+    "tokens": {
+      "query_tokens": 1293,
+      "input_tokens": 46302,
+      "output_tokens": 805,
+      "attempts": 51
+    },
+    "evidence_n": 36,
+    "recall": 0.7851851851851852,
+    "citation_recall": 0.5828703703703704,
+    "mean_ms": 1319.9894117647061,
+    "percentiles": [
+      1549.24,
+      2079.245
+    ]
+  },
+  "graph": {
+    "accuracy": 0.8235294117647058,
+    "macro_f1": 0.7099469268960794,
+    "confusion": [
+      [
+        26,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        0
+      ]
+    ],
+    "classes": [
+      32,
+      4,
+      15
+    ],
+    "n": 51,
+    "errors": {},
+    "tokens": {
+      "query_tokens": 1293,
+      "input_tokens": 45789,
+      "output_tokens": 803,
+      "attempts": 51
+    },
+    "evidence_n": 36,
+    "recall": 0.8268518518518518,
+    "citation_recall": 0.5967592592592593,
+    "mean_ms": 1409.4896078431373,
+    "percentiles": [
+      1611.9,
+      2160.52
+    ]
+  },
+  "paired": {
+    "wins": 1,
+    "losses": 0,
+    "ties": 50,
+    "delta_pp": 1.9607843137254901,
+    "ci_pp": [
+      0.0,
+      5.88235294117647
+    ]
+  },
+  "ingestion": {
+    "embedding_ms": 1207.943583955057,
+    "graph_ms": 713.5538349393755,
+    "tokens": 12380,
+    "edges": 66,
+    "warm_ms": 706.5737500088289
+  },
+  "complete": true
+}

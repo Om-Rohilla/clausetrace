@@ -1,0 +1,12 @@
+{"case": "Exception", "reader": "original", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c2"], "ms": 500.81, "run": "43292aad34544186a50de1b7e25e6f51"}
+{"case": "Restricted archive", "reader": "original", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c6"], "ms": 499.57, "run": "3033ad1a44f5466697a131b06abc93f9"}
+{"case": "Disclosure", "reader": "original", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c3"], "ms": 484.05, "run": "93e20bf98f8f42579b06004a0f67fc27"}
+{"case": "Survival", "reader": "original", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c7"], "ms": 499.42, "run": "87c24e7b000e404b8a7d026a4f729f23"}
+{"case": "Absent deadline", "reader": "original", "expected": "NotMentioned", "actual": "NotMentioned", "ok": true, "error": null, "citations": [], "ms": 483.01, "run": "a9f2fe93920847958afd40c6ea0f3bf4"}
+{"case": "Different agreement", "reader": "original", "expected": "Entailment", "actual": "Contradiction", "ok": false, "error": null, "citations": ["c2"], "ms": 534.44, "run": "8325e2311ea3445897dca4aaecc6ddc0"}
+{"case": "Explicit deadline", "reader": "original", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c2", "c4"], "ms": 601.74, "run": "b5b1e2feb02341fd86a146c140086774"}
+{"case": "Different party", "reader": "original", "expected": "review", "actual": "review", "ok": true, "error": null, "citations": ["c2"], "ms": 519.65, "run": "395d1a4524ed4e97b541e358cfa4d63c"}
+{"case": "Missing section", "reader": "original", "expected": "review", "actual": "review", "ok": true, "error": null, "citations": ["c0"], "ms": 483.02, "run": "6349f1f8c1964998bd248b75ac9ed3b7"}
+{"case": "Fresh topic", "reader": "original", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c0"], "ms": 474.6, "run": "c645e5dfc21940e7816de2f6687854c5"}
+{"case": "Unrelated claim", "reader": "original", "expected": "NotMentioned", "actual": "NotMentioned", "ok": true, "error": null, "citations": [], "ms": 518.33, "run": "6685cae97c474266a3678090baef1d35"}
+{"case": "Explicit prohibition", "reader": "original", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c0"], "ms": 489.06, "run": "17499f927e504faf8b99d674a36c226c"}

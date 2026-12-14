@@ -1,0 +1,4 @@
+{"warm_ms":706.5737500088289,"input":329,"output":15}
+{"doc":3,"embedding_ms":186.2194170244038,"graph_ms":174.66983397025615,"tokens":2336,"edges":18,"warnings":[]}
+{"doc":7,"embedding_ms":602.2332080174237,"graph_ms":249.05733403284103,"tokens":6227,"edges":31,"warnings":[]}
+{"doc":9,"embedding_ms":419.4909589132294,"graph_ms":289.82666693627834,"tokens":3817,"edges":17,"warnings":["Unresolved \u00a7 1232 in c15.","Unresolved \u00a7 99 in c15.","Unresolved \u00a7 99 in c54."]}

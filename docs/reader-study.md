@@ -55,3 +55,19 @@ A separate retrieval probe used the remaining 50 development agreements in relea
 At three passages, traversal improved recall for 34 claims and reduced it for 30. At twelve it helped 26 and hurt 5. Most of the improvement across budgets comes from reading more passages. The graph advantage at twelve is 2.12 percentage points. Finding evidence does not establish that the model interpreted or cited it correctly.
 
 Inspect the [3,400 retrieval records](../benchmark/readers/coverage). Run `.venv/bin/python -m benchmark.coverage_audit` after setup and corpus download to check the saved results. To regenerate the retrieval ledgers with a running database use `.venv/bin/python -m benchmark.coverage`.
+
+## Pilot decision
+
+Each row covers the same 51 development claims per arm. F1 is the unweighted mean across the three labels. Citation recall uses the 36 claims with annotated evidence. Times are mean milliseconds per answer after warm-up, excluding document ingestion. Each slash separates dense and graph in that order.
+
+| Reader and records | Correct | Accuracy | Macro F1 | Citation recall | Mean ms | Rejected |
+|---|---:|---:|---:|---:|---:|---:|
+| [Qwen 2.5 3B](../benchmark/results/dev) | 33 / 32 | 64.71% / 62.75% | .560 / .546 | 39.77% / 38.38% | 880 / 882 | 0 / 0 |
+| [Gemma 3 4B](../benchmark/readers/gemma-pilot) | 24 / 24 | 47.06% / 47.06% | .219 / .219 | 57.73% / 54.95% | 1,452 / 1,487 | 1 / 1 |
+| [Qwen 3.5 9B](../benchmark/readers/qwen-pilot) | 41 / 42 | 80.39% / 82.35% | .695 / .710 | 58.29% / 59.68% | 1,320 / 1,409 | 0 / 0 |
+
+Qwen 3.5 9B advanced. On graph retrieval it corrected 13 original errors, introduced 3 and tied on 35. Graph versus dense with the same 9B reader changed just one incorrect answer to correct. Gemma missed a required citation in each arm and never predicted NotMentioned. All three agreements contributed to selection, so the pilot is an optimistic estimate.
+
+On [twelve fictional checks](../tests/reader_smoke.py) the [original](../benchmark/readers/reader-original.jsonl) passed 11, getting the second sample's deletion duty wrong. [Qwen 3.5](../benchmark/readers/reader-qwen.jsonl) passed all 12, including both cases where the extractor warning requires a person to review the text. It cited both the rule and the exception in the first sample. These are product regressions, excluded from all accuracy calculations. Recreate them with `.venv/bin/python -m tests.reader_smoke qwen`.
+
+Run `make study-report` after setup and corpus download to replay the development scores without making model calls. The original test comparison is verified separately with `make verify`.

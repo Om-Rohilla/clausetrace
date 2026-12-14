@@ -1,0 +1,63 @@
+{
+  "split": "dev",
+  "stage": "pilot",
+  "reader": "gemma",
+  "model": "gemma3:4b",
+  "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "ollama": "0.40.5",
+  "python": "3.12.16",
+  "docs": [
+    3,
+    7,
+    9
+  ],
+  "keys": [
+    "nda-11",
+    "nda-16",
+    "nda-15",
+    "nda-10",
+    "nda-2",
+    "nda-1",
+    "nda-19",
+    "nda-12",
+    "nda-20",
+    "nda-3",
+    "nda-18",
+    "nda-7",
+    "nda-17",
+    "nda-8",
+    "nda-13",
+    "nda-5",
+    "nda-4"
+  ],
+  "corpus": "310af7d661d2ab50ee3700169cef524c75f39fb296bbf5a515c229eb0f42e68e",
+  "files": {
+    "engine.py": "cf2f1d107718a01a62935641d7d3d535185655f59ab1c2a0d3a0eddef03037ba",
+    "graph.py": "fa30a7f05aba4e4c1e87732e982a983371a09dc344e859e1921726602a63216d",
+    "challenger.py": "bcf9095b1d91dca5e26904e3b53f1941254511f0ad1dbfce30fb1450af40c107",
+    "benchmark/challenge.py": "e4e50f1b6878ce26c19cf1a135a3b44ba14efc66d29b1e9da1202b57f55b0849",
+    "benchmark/run.py": "26d9882e637513c48d951e5056561118adb1a4736dd7f6879e426f46306e82c6",
+    "benchmark/corpus.py": "d1e7ed15f379c75c89c437928e3f004922ef0aa1d5859a21c609cc72b5ee2e35",
+    "benchmark/report.py": "5a6f0ace0b6e22b4eb140ec6c9b676dfe1fc83cead7d997edc72ec55575880d7",
+    "requirements.txt": "1e97ffa6fcaa8f322789e2becf1efbf5017a1ee8dd7a4db51d91d7c09b4ca541",
+    "compose.yaml": "f429e400e5273086576b6a2aa514169575dc7b80aad60a5ab7a0706343cb995d",
+    "models/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "models/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 128
+  },
+  "cap": 640,
+  "k": 12,
+  "arms": [
+    "dense",
+    "graph"
+  ],
+  "concurrency": 1,
+  "retries": 0,
+  "bootstrap_seed": 42,
+  "pricing": "Local inference. USD 0 API cost. Hardware and power excluded."
+}

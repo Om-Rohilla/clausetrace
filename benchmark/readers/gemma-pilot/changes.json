@@ -1,0 +1,29 @@
+[
+  {
+    "doc": 3,
+    "key": "nda-11",
+    "delta": 0,
+    "recovered": [
+      33
+    ],
+    "lost": []
+  },
+  {
+    "doc": 3,
+    "key": "nda-12",
+    "delta": 0,
+    "recovered": [
+      25
+    ],
+    "lost": []
+  },
+  {
+    "doc": 7,
+    "key": "nda-12",
+    "delta": 0,
+    "recovered": [
+      30
+    ],
+    "lost": []
+  }
+]

@@ -1,0 +1,12 @@
+{"case": "Exception", "reader": "qwen", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c2", "c6"], "ms": 1280.32, "run": "09f216a62b5b460ebccbf25bded319a0"}
+{"case": "Restricted archive", "reader": "qwen", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c6"], "ms": 954.44, "run": "4ee79e02e43f4fb9ab95b702f781ee1b"}
+{"case": "Disclosure", "reader": "qwen", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c3"], "ms": 1019.84, "run": "aa084a648f43404f9529d979b4006476"}
+{"case": "Survival", "reader": "qwen", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c7"], "ms": 1057.79, "run": "3a93fbc2cfb14767b0d05b44d76c84c7"}
+{"case": "Absent deadline", "reader": "qwen", "expected": "NotMentioned", "actual": "NotMentioned", "ok": true, "error": null, "citations": [], "ms": 894.03, "run": "b31ccb10e2ff45478704af17aba194de"}
+{"case": "Different agreement", "reader": "qwen", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c2"], "ms": 1091.33, "run": "5a50c91357f74a29b11181d8cbcc7699"}
+{"case": "Explicit deadline", "reader": "qwen", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c4"], "ms": 887.07, "run": "59ff260ece314ee197379b5f591c3b30"}
+{"case": "Different party", "reader": "qwen", "expected": "review", "actual": "review", "ok": true, "error": null, "citations": [], "ms": 921.31, "run": "e5fa7e225bf64de9b2f504539887c80e"}
+{"case": "Missing section", "reader": "qwen", "expected": "review", "actual": "review", "ok": true, "error": null, "citations": [], "ms": 933.42, "run": "367084d4277c4a328713d984eda0f113"}
+{"case": "Fresh topic", "reader": "qwen", "expected": "Entailment", "actual": "Entailment", "ok": true, "error": null, "citations": ["c0"], "ms": 859.78, "run": "f9d5b6989e3844ccbe92d6bd98d724f0"}
+{"case": "Unrelated claim", "reader": "qwen", "expected": "NotMentioned", "actual": "NotMentioned", "ok": true, "error": null, "citations": [], "ms": 670.56, "run": "63d70da649bf4302b14daa67c2937e9d"}
+{"case": "Explicit prohibition", "reader": "qwen", "expected": "Contradiction", "actual": "Contradiction", "ok": true, "error": null, "citations": ["c0"], "ms": 909.31, "run": "fcb39b068b5c4e919d230f802283ab6a"}
