@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClauseTrace · Evaluation</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/evaluation.css" />
+    <script defer src="/evaluation.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><img src="/mark.svg" width="34" height="34" alt="" />ClauseTrace</a
+      >
+      <div class="tools">
+        <a href="https://github.com/Om-Rohilla/clausetrace/tree/main/benchmark"
+          >Source &amp; data ↗</a
+        ><a class="primary" href="/">Open workspace</a>
+      </div>
+    </header>
+    <article>
+      <div class="title">
+        <div>
+          <p>ContractNLI · Official test split</p>
+          <h1>Does following a clause change the answer?</h1>
+        </div>
+        <a
+          href="https://github.com/Om-Rohilla/clausetrace/blob/main/benchmark/REPORT.md"
+          >Full report ↗</a
+        >
+      </div>
+      <p id="loading" role="status">Loading verified run totals…</p>
+      <div id="content" hidden>
+        <div class="overview">
+          <section>
+            <h2>Accuracy across 2,091 paired claims</h2>
+            <div id="chart"></div>
+            <p id="gain"></p>
+          </section>
+          <section>
+            <h2>Where traversal helped and hurt</h2>
+            <div id="outcomes"></div>
+            <p id="scope"></p>
+          </section>
+        </div>
+        <div class="examples">
+          <section>
+            <div class="row">
+              <span class="status Entailment">Graph win</span
+              ><small>Agreement 21 · nda-20</small>
+            </div>
+            <h2>Can the recipient keep a copy?</h2>
+            <p>
+              A list item mentions copies that the law requires the recipient to
+              keep. Traversal recovered the sentence that exempts the list from
+              the return requirement.
+            </p>
+            <div class="path">c40 <b>ITEM_OF</b> → c38</div>
+            <div class="row">
+              <strong>NotMentioned → Entailment</strong
+              ><a
+                href="https://github.com/Om-Rohilla/clausetrace/blob/main/benchmark/results/test/diagnostics.json"
+                >Trace ↗</a
+              >
+            </div>
+          </section>
+          <section>
+            <div class="row">
+              <span class="status Contradiction">Graph loss</span
+              ><small>Agreement 1 · nda-8</small>
+            </div>
+            <h2>Does compelled disclosure require notice?</h2>
+            <p>
+              Traversal added a broad definition on a question about compelled
+              disclosure. The retrieved gold spans stayed the same, but the
+              model missed the notice duty.
+            </p>
+            <div class="path">c26 <b>ITEM_OF</b> → c17</div>
+            <div class="row">
+              <strong>Entailment → NotMentioned</strong
+              ><a
+                href="https://github.com/Om-Rohilla/clausetrace/blob/main/benchmark/results/test/diagnostics.json"
+                >Trace ↗</a
+              >
+            </div>
+          </section>
+        </div>
+        <section class="metrics">
+          <h2>Evidence and operating costs</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Dense</th>
+                <th>Dense + graph</th>
+              </tr>
+            </thead>
+            <tbody id="metrics"></tbody>
+          </table>
+          <p>
+            Both arms used the same 123 agreements, 17 claims, BGE seeds,
+            640-token passage budget and local Qwen model. Rejected predictions
+            count as errors. Evidence averages use the 1,188 cases with gold
+            spans. Local compute and electricity are unpriced.
+          </p>
+          <p>
+            The original run took about 99 active minutes on 14 December 2026. A
+            host suspension extended elapsed wall time. These scores measure
+            inference on fixed claims. They cannot establish legal safety.
+          </p>
+        </section>
+      </div>
+    </article>
+  </body>
+</html>

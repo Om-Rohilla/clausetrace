@@ -147,6 +147,17 @@ def run():
             assert page.locator("nav").evaluate("n=>n.scrollWidth<=n.clientWidth+1"), (
                 width
             )
+        page.set_viewport_size({"width": 1440, "height": 900})
+        with page.expect_popup() as popup:
+            find(".resultsLink").click()
+        results = popup.value
+        expect(results.locator("#chart")).to_contain_text("55.09%")
+        expect(results.locator("#chart")).to_contain_text("54.33%")
+        expect(results.locator("#outcomes")).to_contain_text("2,033")
+        results.screenshot(path=OUT / "evaluation.png")
+        results.set_viewport_size({"width": 350, "height": 800})
+        assert results.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        results.close()
         assert not errors, errors
         browser.close()
         print("Browser flow passed", URL)

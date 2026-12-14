@@ -2,7 +2,7 @@
 
 Can we promise the customer that every copy will be deleted when the deal ends?
 
-[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Read a real export](docs/example.md)
+[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Explore the comparison](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html) · [Read a real export](docs/example.md)
 
 The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
 
@@ -52,6 +52,8 @@ make eval-dev     # 255 fresh development calls
 make eval         # 4,182 fresh test calls
 make report       # replay the committed results, no inference
 ```
+
+The read-only results view loads only aggregated metrics. Regenerate its data with `.venv/bin/python scripts/publish_report.py` after auditing the published ledger.
 
 See the [evaluation protocol and results](benchmark/REPORT.md) for hashes, limits, sample size and interpretation. Use `make report RUN=runs/test-<id>` to score your own directory. A run writes a manifest before predictions. After interruption, ensure the old worker has stopped, then use `RESUME=test-<id> make eval` with the directory name alone. Only exact manifest matches resume. Completed attempts, including errors, remain in the ledger. Never run two writers on the same directory. A fresh run always creates a new directory.
 
