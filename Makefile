@@ -20,3 +20,6 @@ eval:
 	$(PY) -m benchmark.run test
 report:
 	$(PY) -m benchmark.report
+
+corpus:
+	sh scripts/corpus.sh
