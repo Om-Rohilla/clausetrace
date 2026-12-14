@@ -1,3 +1,62 @@
 # ClauseTrace
 
-A deal-desk workspace for tracing an NDA claim to its controlling clauses and preparing a cited question for counsel. In development. No legal sign-off.
+Can we promise the customer that every copy will be deleted when the deal ends?
+
+[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Watch the 40-second launch](https://sen-finally-over-lyric.trycloudflare.com/launch.mp4) · [Download the video](https://raw.githubusercontent.com/Om-Rohilla/clausetrace/main/static/launch.mp4) · [Read a real export](docs/example.md)
+
+The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
+
+## Try it
+
+1. Open Northstar × Finch. Select the deletion rule in §2 and follow its exception to §6. Check the continuing duty in §7.
+2. Expand **Compare retrieval**. The model saw three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
+3. Flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
+4. Select **Edit a copy**, remove the records exception and its references, then run the check. The app ingests a new version. Compare the two results and return to the original from the agreement menu.
+5. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
+
+## Run locally
+
+Use Python 3.12, Docker with Compose, Ollama, curl, openssl, shasum and unzip. The verified host was an Apple M5 with 16 GB, Python 3.12.16, Ollama 0.40.5 and a Colima VM with three CPUs and 4 GB. On macOS, Homebrew's standalone docker-compose works too. Start Docker and Ollama first. Run these commands from the repository root.
+
+```sh
+git clone https://github.com/Om-Rohilla/clausetrace.git
+cd clausetrace
+make setup
+make test
+make up
+```
+
+Visit [localhost on port 8030](http://127.0.0.1:8030). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.
+
+To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. To record the fictional case with captions, install FFmpeg with libx264 and run `make launch`. Outputs stay under output/playwright. The browser check reads back the exported file. Its timings are automated and do not measure how fast a person understands an agreement.
+
+## Reproduce the comparison
+
+Read the [ContractNLI download terms](https://stanfordnlp.github.io/contract-nli/#download) before using the data. If you agree, run the following with the services available.
+
+```sh
+make corpus       # checks the official ZIP before extracting JSON
+make db           # unnecessary if make up is already running
+make smoke        # ingest, reconnect and answer a development probe
+make outage       # separate test database on 17687, stopped on purpose
+make eval-dev     # 255 fresh development calls
+make eval         # 4,182 fresh test calls
+make report       # replay the committed results, no inference
+```
+
+See the [evaluation protocol and results](benchmark/REPORT.md) for hashes, limits, sample size and interpretation. Use `make report RUN=runs/test-<id>` to score your own directory. A run writes a manifest before predictions. After interruption, ensure the old worker has stopped, then use `RESUME=test-<id> make eval` with the directory name alone. Only exact manifest matches resume. Completed attempts, including errors, remain in the ledger. Never run two writers on the same directory. A fresh run always creates a new directory.
+
+## How it works
+
+- [graph.py](graph.py) keeps original character offsets and creates a fresh namespace for each ingestion. A custom deterministic SelfGraph extractor runs inside insert.text. It recognizes numbered references, certain explicit definitions, retention exceptions, survival references, qualifications and list introductions. SelfGraph materializes the typed relations in HydraDB over Bolt. See the [reconnection proof](docs/proof.md).
+- [engine.py](engine.py) ranks BGE embeddings by cosine within one NDA. The graph arm queries persisted relationships from the same seeds and admits at most two linked passages. Both arms send only original passages and the original claim to Qwen. A shared verifier restricts citations to supplied IDs and checks the original text.
+- [app.py](app.py) serves the reader and the API. Interactive checks use three excerpts for close reading. The benchmark uses twelve, selected on development. The UI distinguishes model citations from linked passages and follow-up evidence. The UI's conflict warnings and supplemental survival lookup never enter the benchmark.
+- [benchmark/](benchmark/) keeps labels inside the offline scoring and audit paths. The benchmark measures contract inference, not legal safety, purchasing intent or time saved.
+
+## Operating limits
+
+This prototype cannot reliably resolve complex numbering, distant definitions, implicit exceptions, every party alias or conflicting amendments. The extractor can miss or misclassify links. A valid source range does not establish that a conclusion is correct. A neutral result means the inspected passages were inconclusive. Check the full agreement with counsel.
+
+The public demo transits Cloudflare. Inference runs on the host. Review requests have a 60 KB body limit, a 180-passage limit, a two-request concurrency ceiling and a 24-per-minute rate limit per observed client address. A tunnel can share this limit across visitors. No accounts, uploads or document archive. The app requests deletion of each temporary namespace after use. Failed cleanup, database history and model memory may retain data. Notes stay in the open tab until exported. Never send confidential material.
+
+[Deployment checklist](docs/deploy.md) · [Buyer pilot](docs/pilot.md) · [MIT license](LICENSE) · [Third-party terms](docs/licenses.md)
