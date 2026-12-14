@@ -1,0 +1,183 @@
+{
+  "metrics": {
+    "weighted": {
+      "jobs": "fec785bc29ec3ba858c8f7dc37513de749d543699d963a4f2854acb891bc1bf4",
+      "windows": 3428,
+      "batch_seconds": 376.758,
+      "device": "cpu"
+    }
+  },
+  "arms": {
+    "dense": {
+      "correct": 514,
+      "total": 850,
+      "accuracy": 0.6047058823529412,
+      "macro_f1": 0.5251490872441102,
+      "confusion": [
+        [
+          399,
+          17,
+          16,
+          0
+        ],
+        [
+          14,
+          69,
+          0,
+          0
+        ],
+        [
+          228,
+          61,
+          46,
+          0
+        ]
+      ],
+      "classes": [
+        432,
+        83,
+        335
+      ],
+      "mean_recall": 0.7549329634766528,
+      "with_evidence": 515,
+      "tokens": 490004
+    },
+    "graph": {
+      "correct": 513,
+      "total": 850,
+      "accuracy": 0.6035294117647059,
+      "macro_f1": 0.5217429959799135,
+      "confusion": [
+        [
+          400,
+          17,
+          15,
+          0
+        ],
+        [
+          15,
+          68,
+          0,
+          0
+        ],
+        [
+          229,
+          61,
+          45,
+          0
+        ]
+      ],
+      "classes": [
+        432,
+        83,
+        335
+      ],
+      "mean_recall": 0.7761303744798891,
+      "with_evidence": 515,
+      "tokens": 487181
+    },
+    "neighbor": {
+      "correct": 508,
+      "total": 850,
+      "accuracy": 0.5976470588235294,
+      "macro_f1": 0.5142941607857044,
+      "confusion": [
+        [
+          398,
+          18,
+          16,
+          0
+        ],
+        [
+          17,
+          65,
+          1,
+          0
+        ],
+        [
+          231,
+          59,
+          45,
+          0
+        ]
+      ],
+      "classes": [
+        432,
+        83,
+        335
+      ],
+      "mean_recall": 0.7411242102018801,
+      "with_evidence": 515,
+      "tokens": 482730
+    },
+    "narrow": {
+      "correct": 511,
+      "total": 850,
+      "accuracy": 0.6011764705882353,
+      "macro_f1": 0.5216745341491947,
+      "confusion": [
+        [
+          397,
+          18,
+          17,
+          0
+        ],
+        [
+          15,
+          68,
+          0,
+          0
+        ],
+        [
+          229,
+          60,
+          46,
+          0
+        ]
+      ],
+      "classes": [
+        432,
+        83,
+        335
+      ],
+      "mean_recall": 0.7811095700416089,
+      "with_evidence": 515,
+      "tokens": 485331
+    }
+  },
+  "against_dense": {
+    "graph": {
+      "wins": 3,
+      "losses": 4,
+      "ties": 843,
+      "changed_labels": 8,
+      "delta_pp": -0.1176470588235294,
+      "interval_pp": [
+        -0.5882352941176471,
+        0.3529411764705882
+      ]
+    },
+    "neighbor": {
+      "wins": 23,
+      "losses": 29,
+      "ties": 798,
+      "changed_labels": 63,
+      "delta_pp": -0.7058823529411765,
+      "interval_pp": [
+        -3.4117647058823533,
+        1.7647058823529411
+      ]
+    },
+    "narrow": {
+      "wins": 4,
+      "losses": 7,
+      "ties": 839,
+      "changed_labels": 12,
+      "delta_pp": -0.35294117647058826,
+      "interval_pp": [
+        -0.9411764705882352,
+        0.2352941176470588
+      ]
+    }
+  }
+}

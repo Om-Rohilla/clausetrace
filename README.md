@@ -39,6 +39,8 @@ The hosted workspace uses Qwen 3.5 9B. The original test above used Qwen 2.5 3B.
 
 [Following list introductions and qualifications](docs/scope-study.md) recovered every annotated span on 347 of 515 evidence-bearing development claims, versus 318 for dense. In a separate internal check on eight training agreements, the new traversal scored 104/136 against 105/136 dense. [Automatically rechecking inconclusive answers](docs/neutral-review.md) also reduced accuracy on the larger development group. Neither change shipped to the live reader. Run `make scope-report` after setup and corpus download to replay both studies offline. These experiments leave the original benchmark intact.
 
+A [specialized NDA reader](docs/specialist.md) scored 60.47% with dense retrieval and 60.12% with narrow traversal on 850 development claims. It missed simple rule reversals, so it stays out of the app. A [separate graph experiment](docs/governing-clauses.md) recovered every annotated span on 349 of 515 development claims with evidence, compared with 318 for dense. That measures evidence coverage. Run `make specialist-report evidence-report` to check both studies offline.
+
 ## Verify the headline result without a model
 
 From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.

@@ -53,3 +53,14 @@ scope-report:
 	$(PY) -m benchmark.scope.stability
 	$(PY) -m benchmark.scope.neutral_report benchmark/scope/records/neutral-pilot
 	$(PY) -m benchmark.scope.neutral_report benchmark/scope/records/neutral-confirmation
+
+.PHONY: specialist-report
+specialist-report:
+	$(PY) -m benchmark.specialist.score check benchmark/specialist/records
+	$(PY) -m benchmark.specialist.sensitivity check benchmark/specialist/records/safety
+	$(PY) -m benchmark.specialist.audit check
+
+.PHONY: evidence-report
+evidence-report:
+	$(PY) -m benchmark.specialist.evidence check benchmark/specialist/records/evidence.json
+	$(PY) -m benchmark.specialist.supplement check benchmark/specialist/records/supplement.json

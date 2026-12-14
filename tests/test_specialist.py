@@ -80,3 +80,50 @@ def test_directed_lists_and_preserved_links():
     sizes["parent"] = 350
     assert supplement(seeds, narrow, sizes, links) == (narrow, [])
     assert expand(seeds, sizes, [], "governing") == (seeds, [])
+
+
+def test_missing_duplicate_and_invalid_probability_rejected(tmp_path):
+    import json
+    from pathlib import Path
+
+    from benchmark.run import sha
+    from benchmark.specialist.model import MODELS
+    from benchmark.specialist.score import __file__ as score_file
+
+    header = {
+        "model": "weighted",
+        "revision": MODELS["weighted"][0],
+        "runner": sha(Path(score_file).with_name("infer.py")),
+        "device": "cpu",
+        "jobs": "example",
+    }
+    row = ["key", [0.1, 0.8, 0.1]]
+    for rows in (
+        [],
+        [row, row],
+        [["key", [0.1, 0.1, 0.1]]],
+        [["key", [-0.1, 0.8, 0.3]]],
+    ):
+        (tmp_path / "weighted.jsonl").write_text(
+            json.dumps(header) + "\n" + json.dumps({"ms": 1.0, "rows": rows}) + "\n"
+        )
+        with pytest.raises(ValueError):
+            ledger(tmp_path, "weighted", {"key"})
+
+
+def test_frozen_pilot_keeps_both_models():
+    import json
+    from pathlib import Path
+
+    from benchmark.specialist.model import MODELS
+    from benchmark.specialist.score import ledger
+
+    root = Path("benchmark/specialist/records/pilot")
+    tags = {
+        k
+        for line in (root / "weighted.jsonl").read_text().splitlines()[1:]
+        for k, p in json.loads(line)["rows"]
+    }
+    assert len(tags) == 2474
+    fingerprints = [ledger(root, name, tags)[1]["jobs"] for name in MODELS]
+    assert len(set(fingerprints)) == 1

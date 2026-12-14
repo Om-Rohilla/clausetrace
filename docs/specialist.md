@@ -46,3 +46,26 @@ The selected model determines which weights to run. Pass both names for a mean e
 With all 187 dense development claims, the best weighted model got 106 right (56.68%). It packed passages and required a probability above 0.8. The best standard classifier got 102 and the best mean ensemble got 104. The weighted model made 68 false decisive calls on 88 silent cases. On the same documents the saved 9B dense reader got 146 right. The specialist has no evidence of an advantage over the live model.
 
 On the six fictional pairs, **zero** predictions changed when the premise reversed. Overall it scored 8/18 including the unrelated controls. One example is a direct ban on sharing drawings with outside advisers. The model concluded sharing was permitted. Do not deploy this classifier for new claims. Finish the predeclared comparison to learn how the same classifier responds to real graph expansion.
+
+## Verify without inference
+
+Run `make specialist-report` after setup and corpus download. The verifier checks the recorded window identifiers, model revisions, probabilities, aggregate scores, file fingerprints and paired changes against the saved retrievals. When the pinned tokenizer is available it also rebuilds the exact input token arrays and checks their hashes. No contract text or token arrays are distributed with the predictions. Missing, duplicate or malformed windows fail the release check. No failed examples were removed.
+
+Model execution used float32 on CPU in a separate Python 3.12 environment. The runner can also use Apple Metal if available. Other hardware can produce different floating point outputs. Timings in the ledger cover local batches, including padding and device transfer, with repeated inputs shared between arms. They exclude setup, earlier ingestion and retrieval. No live response latency can be inferred from them. The score is exact three-class accuracy per agreement and claim. Confusion matrix rows are Entailment, Contradiction and NotMentioned. Columns follow the same order with an extra invalid column. Evidence recall uses the original half-span character overlap rule.
+
+## All 850 paired development claims
+
+| Retrieval | Correct | Accuracy | Macro F1 | Wins / losses / ties vs dense | Difference in points (95% interval) |
+|---|---:|---:|---:|---|---|
+| Dense | 514 | 60.47% | .5251 | — | — |
+| Original graph | 513 | 60.35% | .5217 | 3 / 4 / 843 | −0.12 (−0.59 to +0.35) |
+| Adjacent passages | 508 | 59.76% | .5143 | 23 / 29 / 798 | −0.71 (−3.41 to +1.76) |
+| Narrow traversal | 511 | 60.12% | .5217 | 4 / 7 / 839 | −0.35 (−0.94 to +0.24) |
+
+The CPU took 376.758 seconds across batches for 3,428 unique comparison windows. All 3,400 arm decisions are accounted for. No test predictions changed.
+
+**Better evidence rarely changed the decision.** Narrow retrieval changed the input for 328 claims and the predicted label for only 12. On the 40 claims with higher evidence recall, the prediction stayed the same 38 times and went from correct to wrong twice. On dense inputs the model identified only 46 of 335 silent cases. Even 765 correct answers, the 90% target here, would require 251 more than dense achieved. The input change alone is unlikely to solve this reader's tendency to overstate support.
+
+Keep the current live reader. A future candidate should pass the fictional reversal and silence checks before a larger study. Any new accuracy estimate needs an independent evaluation. The [separate list traversal study](governing-clauses.md) measures evidence coverage only.
+
+[Selection grid](../benchmark/specialist/records/selection.json) · [Window probabilities](../benchmark/specialist/records/compare/weighted.jsonl) · [Matrices and token counts](../benchmark/specialist/records/results.json) · [Every changed decision](../benchmark/specialist/records/changes.json) · [Fictional checks](../benchmark/specialist/records/safety/sensitivity.json)

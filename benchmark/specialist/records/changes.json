@@ -1,0 +1,776 @@
+{
+  "graph": {
+    "changed_inputs": 257,
+    "better_recall": 26,
+    "fixed_given_better": 0,
+    "broken_given_better": 0,
+    "unchanged_label_given_better": 25,
+    "changes": [
+      {
+        "doc": 27,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 37,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 37,
+        "key": "nda-17",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 56,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 406,
+        "key": "nda-1",
+        "dense": 2,
+        "other": 1,
+        "delta": 0,
+        "dense_recall": 0.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 411,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 478,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      },
+      {
+        "doc": 595,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      }
+    ]
+  },
+  "neighbor": {
+    "changed_inputs": 840,
+    "better_recall": 42,
+    "fixed_given_better": 0,
+    "broken_given_better": 2,
+    "unchanged_label_given_better": 40,
+    "changes": [
+      {
+        "doc": 20,
+        "key": "nda-10",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 27,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 27,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 28,
+        "key": "nda-11",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 28,
+        "key": "nda-18",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 29,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 29,
+        "key": "nda-18",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 32,
+        "key": "nda-17",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 37,
+        "key": "nda-10",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 37,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 37,
+        "key": "nda-17",
+        "dense": 2,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 39,
+        "key": "nda-16",
+        "dense": 0,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 39,
+        "key": "nda-3",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 39,
+        "key": "nda-5",
+        "dense": 0,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 45,
+        "key": "nda-17",
+        "dense": 0,
+        "other": 1,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 56,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 56,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 61,
+        "key": "nda-17",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 64,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 70,
+        "key": "nda-11",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 70,
+        "key": "nda-10",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 70,
+        "key": "nda-18",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 70,
+        "key": "nda-17",
+        "dense": 1,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-11",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-16",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-15",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-10",
+        "dense": 2,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 71,
+        "key": "nda-1",
+        "dense": 2,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-12",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-3",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-17",
+        "dense": 2,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-8",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 71,
+        "key": "nda-13",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 75,
+        "key": "nda-10",
+        "dense": 2,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 75,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 75,
+        "key": "nda-4",
+        "dense": 0,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 79,
+        "key": "nda-11",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 79,
+        "key": "nda-16",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 79,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 79,
+        "key": "nda-3",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 79,
+        "key": "nda-17",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 79,
+        "key": "nda-13",
+        "dense": 2,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 82,
+        "key": "nda-1",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 82,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 82,
+        "key": "nda-17",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 152,
+        "key": "nda-19",
+        "dense": 2,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 152,
+        "key": "nda-3",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 205,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": 0.8,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 381,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 381,
+        "key": "nda-5",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 405,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 406,
+        "key": "nda-15",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 406,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 406,
+        "key": "nda-17",
+        "dense": 1,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 411,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 456,
+        "key": "nda-16",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 456,
+        "key": "nda-10",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 456,
+        "key": "nda-13",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 486,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 507,
+        "key": "nda-17",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 575,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 595,
+        "key": "nda-15",
+        "dense": 0,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      },
+      {
+        "doc": 595,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.0,
+        "other_recall": 0.16666666666666666
+      }
+    ]
+  },
+  "narrow": {
+    "changed_inputs": 328,
+    "better_recall": 40,
+    "fixed_given_better": 0,
+    "broken_given_better": 2,
+    "unchanged_label_given_better": 38,
+    "changes": [
+      {
+        "doc": 27,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 27,
+        "key": "nda-7",
+        "dense": 1,
+        "other": 0,
+        "delta": 1,
+        "dense_recall": 1.0,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 33,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 2,
+        "delta": -1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      },
+      {
+        "doc": 37,
+        "key": "nda-10",
+        "dense": 0,
+        "other": 2,
+        "delta": 1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 37,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 37,
+        "key": "nda-17",
+        "dense": 2,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 56,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.5,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 82,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.5,
+        "other_recall": 0.5
+      },
+      {
+        "doc": 205,
+        "key": "nda-20",
+        "dense": 0,
+        "other": 1,
+        "delta": -1,
+        "dense_recall": 0.8,
+        "other_recall": 1.0
+      },
+      {
+        "doc": 381,
+        "key": "nda-5",
+        "dense": 1,
+        "other": 0,
+        "delta": 0,
+        "dense_recall": null,
+        "other_recall": null
+      },
+      {
+        "doc": 478,
+        "key": "nda-1",
+        "dense": 0,
+        "other": 1,
+        "delta": 1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      },
+      {
+        "doc": 595,
+        "key": "nda-20",
+        "dense": 1,
+        "other": 0,
+        "delta": -1,
+        "dense_recall": 0.0,
+        "other_recall": 0.0
+      }
+    ]
+  }
+}
