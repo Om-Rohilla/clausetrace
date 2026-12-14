@@ -38,6 +38,7 @@ Read the [ContractNLI download terms](https://stanfordnlp.github.io/contract-nli
 make corpus       # checks the official ZIP before extracting JSON
 make db           # unnecessary if make up is already running
 make smoke        # ingest, reconnect and answer a development probe
+make leakage      # eight live development calls with scrambled annotations
 make outage       # separate test database on 17687, stopped on purpose
 make eval-dev     # 255 fresh development calls
 make eval         # 4,182 fresh test calls

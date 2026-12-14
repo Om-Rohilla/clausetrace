@@ -32,3 +32,6 @@ browser:
 
 launch:
 	$(PY) scripts/launch.py
+
+leakage:
+	$(PY) -m tests.leakage

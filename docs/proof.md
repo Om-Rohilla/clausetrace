@@ -19,3 +19,9 @@ c38 [6271,6609)   restricted retention
 Qwen2.5 3B returned Contradiction and cited c37 in both arms. The graph found the exception but the model missed it in its citation. No accuracy improvement is established here. Run make smoke to repeat with a fresh namespace.
 
 Source adapted from [ContractNLI](https://stanfordnlp.github.io/contract-nli/), Koreeda and Manning (2021), Hitachi America, Ltd., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Segmentation and relationship annotations are ours.
+
+## Clean-clone check after prompt revision
+
+The initial trace above predates the constrained citation IDs and final source ordering. At revision 0b544dd an independent clone on a fresh HydraDB volume reproduced the same passage replacement. Dense run afbd667f2a1d46528317e6500588ab81 cited c16 and c37. Graph run eb3fb3fbf6ef4fdbb6cdd97d63923a48 cited c36 and c37. Both returned Contradiction. The missed exception citation persisted.
+
+A separate `make leakage` check changed all 17 reference choices and span lists on an isolated development copy, then ingested both versions in separate namespaces. The first two original hypotheses in each arm produced identical seeds, paths, selected units, labels and citations across eight real calls. This is a boundary regression test, not a new benchmark.
