@@ -1,56 +1,122 @@
 """Single-worker same-origin review service. Never accept a client-supplied namespace."""
 
-import asyncio, time, uuid
+import asyncio
+import re
+import time
+import uuid
 from collections import defaultdict, deque
 from dataclasses import asdict
+
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-from graph import edges, query
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from cases import CHECKS, SAMPLES
 from engine import Index
-from cases import SAMPLES, CHECKS
+from graph import edges, query
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 traffic = defaultdict(deque)
 slots = asyncio.Semaphore(2)
 
 
+HEADERS = {
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Content-Security-Policy": (
+        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; "
+        "base-uri 'none'; form-action 'self'; worker-src 'none'"
+    ),
+}
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request, exc):
+    # Framework validation details may contain the submitted agreement.
+    return JSONResponse(
+        {
+            "detail": "Use 20–12,000 characters of plain text and a statement of 8–350 characters. Remove hidden control characters."
+        },
+        422,
+    )
+
+
+async def screen(request):
+    headers = request.headers
+    length = headers.get("content-length", "")
+    if not re.fullmatch(r"[0-9]{1,5}", length) or int(length) > 60000:
+        return JSONResponse({"detail": "Use a shorter plain-text agreement."}, 413)
+    if (
+        headers.get("content-type", "").split(";")[0].strip().lower()
+        != "application/json"
+        or headers.get("content-encoding", "identity") != "identity"
+    ):
+        return JSONResponse({"detail": "Send plain JSON."}, 415)
+    origin = headers.get("origin")
+    host = headers.get("host")
+    allowed = {f"https://{host}"}
+    if request.url.hostname in {"localhost", "127.0.0.1", "::1", "testserver"}:
+        allowed.add(f"http://{host}")
+    if headers.get("sec-fetch-site", "same-origin") != "same-origin" or (
+        origin is not None and origin not in allowed
+    ):
+        return JSONResponse({"detail": "Open the workspace to run a check."}, 403)
+    now = time.monotonic()
+    key = request.client.host if request.client else "unknown"
+    if len(traffic) >= 2048 and key not in traffic:
+        key = "overflow"
+    window = traffic[key]
+    while window and window[0] < now - 60:
+        window.popleft()
+    if len(window) >= 24 or slots.locked():
+        return JSONResponse(
+            {"detail": "Review queue busy. Try again in a minute."},
+            429,
+            headers={"Retry-After": "60"},
+        )
+    window.append(now)
+    async with asyncio.timeout(10):
+        body = await request.body()
+    if len(body) != int(length):
+        return JSONResponse({"detail": "Incomplete request. Retry this check."}, 400)
+
+
 @app.middleware("http")
 async def protect(request: Request, call_next):
+    response = None
     if request.method == "POST":
-        length = request.headers.get("content-length", "")
-        if not length.isdigit() or int(length) > 60000:
-            return JSONResponse({"detail": "Use a shorter plain-text agreement."}, 413)
-        if request.headers.get("sec-fetch-site") == "cross-site":
-            return JSONResponse({"detail": "Open the workspace to run a check."}, 403)
-        now = time.monotonic()
-        key = request.client.host
-        if len(traffic) >= 2048 and key not in traffic:
-            key = "overflow"
-        window = traffic[key]
-        while window and window[0] < now - 60:
-            window.popleft()
-        if len(window) >= 24 or slots.locked():
-            return JSONResponse(
-                {"detail": "Review queue busy. Try again in a minute."}, 429
+        try:
+            response = await screen(request)
+        except TimeoutError:
+            response = JSONResponse(
+                {"detail": "Upload timed out. Retry this check."}, 408
             )
-        window.append(now)
-    response = await call_next(request)
-    response.headers.update(
-        {
-            "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff",
-            "Referrer-Policy": "no-referrer",
-            "Content-Security-Policy": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
-        }
-    )
+    if response is None:
+        response = await call_next(request)
+    response.headers.update(HEADERS)
     return response
 
 
 class Review(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
     text: str = Field(min_length=20, max_length=12000)
     claim: str = Field(min_length=8, max_length=350)
+
+    @field_validator("text", "claim")
+    @classmethod
+    def plain_text(cls, value):
+        # Preserve offsets. Reject directional overrides instead of silently rewriting.
+        if re.search(
+            r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]", value
+        ):
+            raise ValueError("Unsupported control character")
+        return value
 
 
 @app.get("/api/samples")
@@ -61,12 +127,17 @@ def samples():
 @app.post("/api/review")
 async def review(body: Review):
     if (
-        not body.text.strip()
-        or "\x00" in body.text
+        len(body.text.strip()) < 20
         or len(body.claim.strip()) < 8
         or body.claim.rstrip().endswith("?")
     ):
         raise HTTPException(422, "Use plain text and a declarative claim.")
+    if slots.locked():
+        raise HTTPException(
+            429,
+            "Review queue busy. Try again in a minute.",
+            headers={"Retry-After": "60"},
+        )
     async with slots:
         ns = "web" + uuid.uuid4().hex
         try:

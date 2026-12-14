@@ -9,7 +9,7 @@ setup:
 db:
 	$(COMPOSE) up -d db
 up: db
-	$(PY) -m uvicorn app:app --host 127.0.0.1 --port 8030 --no-access-log
+	$(PY) -m uvicorn app:app --host 127.0.0.1 --port 8030 --no-access-log --no-proxy-headers --no-server-header
 test:
 	$(PY) -m pytest -q
 smoke:
