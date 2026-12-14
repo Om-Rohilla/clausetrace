@@ -19,7 +19,7 @@ eval-dev:
 eval:
 	$(PY) -m benchmark.run test
 report:
-	$(PY) -m benchmark.report
+	$(PY) -m benchmark.audit $(RUN)
 
 corpus:
 	sh scripts/corpus.sh
