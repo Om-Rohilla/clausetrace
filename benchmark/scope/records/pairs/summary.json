@@ -1,0 +1,30 @@
+{
+  "n": 515,
+  "scores": {
+    "adjacent": {
+      "changed": 839,
+      "complete": 317,
+      "missed": 75,
+      "better": 48,
+      "worse": 51,
+      "recall": 0.7298312528895053
+    },
+    "linked": {
+      "changed": 439,
+      "complete": 348,
+      "missed": 58,
+      "better": 55,
+      "worse": 19,
+      "recall": 0.7805640314378177
+    },
+    "frontier_uncapped": {
+      "changed": 668,
+      "complete": 396,
+      "missed": 38,
+      "better": 96,
+      "worse": 0,
+      "recall": 0.8482015718908921
+    }
+  },
+  "sha256": "dbb1912ecf87a40086f5224ae788499a5a126a09048284f6ccd97406ad3ccf58"
+}

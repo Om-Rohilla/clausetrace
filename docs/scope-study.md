@@ -36,3 +36,31 @@ Narrow traversal wins the selection measure. It improved coverage for 40 claims 
 The one-hop graph can only retrieve what it links. An uncapped union of all incident links and the twelve dense passages covered 84.82% of annotated evidence on these same 50 development agreements. This is an upper bound on evidence coverage for this frontier, not a fair answer arm or an accuracy ceiling.
 
 To test which links deserve space, score the text at both endpoints together with the frozen BGE model. Compare against the same joint scoring of adjacent pairs. In both controls start from the same twelve dense passages, require a joint score above the sixth dense passage, and allow up to three replacements within the same two caps. Protect the first two seeds and the origin of any accepted link. Keep results separate from the frozen answer comparison, even if this development diagnostic scores better. No additional answer calls and no annotation fields during selection.
+
+Joint scoring linked passages recovered 78.06% of evidence, with 348 complete and 58 missed. Joint scoring adjacent passages recovered 72.98%, with 317 complete and 75 missed. Linked pairs improved 55 cases and worsened 19 relative to dense. Adjacent pairs improved 48 and worsened 51. Joint scoring cost about 275 seconds for the two controls together on the local machine under concurrent load. Pair text longer than 512 BGE tokens was ineligible. The simpler narrow traversal recovered slightly more evidence on average, so extra embedding calls are difficult to justify.
+
+## Reproduce this study
+
+Follow the repository setup and ContractNLI terms first. Use `make corpus` to obtain the verified data. Replaying the saved comparisons needs the local Python environment and the corpus, with no Ollama or database calls. For new inference start HydraDB and Ollama, install the 9B revision described in the README and run the following modules. Use the actual printed directories in place of the examples. The original test commands are separate.
+
+```sh
+.venv/bin/python -m benchmark.scope.prompt
+.venv/bin/python -m benchmark.scope.probe
+.venv/bin/python -m benchmark.scope.selection runs/scope-retrieval-<id> runs/scope-pilot-<id>
+.venv/bin/python -m benchmark.scope.run runs/scope-retrieval-<id> runs/scope-pilot-<id>
+```
+
+To resume a partial answer comparison after the writer stops, append `--resume scope-answer-<id>` to that last command. The directory name must match an incomplete run with the same manifest and an intact ledger prefix. A recorded failure stays in the denominator. For a local replay, copy your three run directories to a new directory under runs, renaming them pilot, probe and answers respectively. Use `.venv/bin/python -m benchmark.scope.audit runs/<new-directory> --write` to score those inputs.
+
+The independent pair diagnostic uses the committed development probe as its fixed graph input. Use `.venv/bin/python -m benchmark.scope.context` to regenerate the pair scores, then `.venv/bin/python -m benchmark.scope.context_report runs/scope-pairs-<id> --write` to score them. The [recorded eligible pairs](../benchmark/scope/records/pairs) include scores and IDs. The [retrieval probe](../benchmark/scope/records/probe) stores ranks, sizes and the returned link types, endpoints and offsets. The [alternate instruction screen](../benchmark/scope/records/pilot) stores the 51 dense predictions.
+
+## How often did the model get every required passage?
+
+On the 515 evidence-bearing development claims, narrow traversal recovered all annotated spans on 347 (67.38%), compared with 318 (61.75%) for dense. That is **29 additional complete evidence sets**, or +5.63 percentage points. Mean span recall increased by 2.62 points. Agreement-level bootstrap intervals were +3.17 to +8.22 points for complete recovery and +1.30 to +3.97 for mean recall. These descriptive intervals resample all 50 development agreements together with their evidence-bearing claims 5,000 times, seed 42. They do not correct for selecting a method on the same data.
+
+[First improvement and first regression in release order](../benchmark/scope/records/impact.json) · Recompute with `.venv/bin/python -m benchmark.scope.impact`.
+
+- Agreement 20, nda-12. Similarity found the list item about independently developed information. Traversal recovered its introductory exclusion at c9, so a reader can see what the list means.
+- Agreement 33, nda-8. The list item at c39 led back to a general exclusions heading at c36. That displaced c25, the introductory disclosure language. A real structural link can be unhelpful for the current statement.
+
+Both examples concern the supplied evidence. No classification win or loss is inferred from either example.

@@ -1,0 +1,142 @@
+{
+  "recall": {
+    "delta_pp": 2.6176606564956075,
+    "interval_pp": [
+      1.297953417196838,
+      3.967783274222613
+    ]
+  },
+  "complete": {
+    "delta_pp": 5.631067961165049,
+    "interval_pp": [
+      3.174289478637305,
+      8.22429906542056
+    ]
+  },
+  "first_examples": {
+    "gain": {
+      "doc": 20,
+      "key": "nda-12",
+      "seeds": [
+        "c13",
+        "c6",
+        "c8",
+        "c5",
+        "c18",
+        "c14",
+        "c15",
+        "c24",
+        "c7",
+        "c11",
+        "c17",
+        "c19"
+      ],
+      "narrow": [
+        "c13",
+        "c6",
+        "c9",
+        "c8",
+        "c5",
+        "c18",
+        "c14",
+        "c15",
+        "c24",
+        "c7",
+        "c11",
+        "c17"
+      ],
+      "paths": [
+        {
+          "src": "c11",
+          "dst": "c9",
+          "kind": "ITEM_OF",
+          "start": 1916,
+          "end": 1919,
+          "method": "clause-rules-1"
+        },
+        {
+          "src": "c13",
+          "dst": "c9",
+          "kind": "ITEM_OF",
+          "start": 2122,
+          "end": 2125,
+          "method": "clause-rules-1"
+        }
+      ],
+      "recovered": [
+        17
+      ],
+      "lost": []
+    },
+    "loss": {
+      "doc": 33,
+      "key": "nda-8",
+      "seeds": [
+        "c14",
+        "c11",
+        "c39",
+        "c28",
+        "c33",
+        "c10",
+        "c57",
+        "c38",
+        "c55",
+        "c40",
+        "c20",
+        "c25"
+      ],
+      "narrow": [
+        "c14",
+        "c11",
+        "c39",
+        "c36",
+        "c28",
+        "c33",
+        "c10",
+        "c57",
+        "c38",
+        "c55",
+        "c40",
+        "c20"
+      ],
+      "paths": [
+        {
+          "src": "c20",
+          "dst": "c36",
+          "kind": "REFERENCES",
+          "start": 2735,
+          "end": 2743,
+          "method": "clause-scope-2"
+        },
+        {
+          "src": "c38",
+          "dst": "c36",
+          "kind": "ITEM_OF",
+          "start": 5742,
+          "end": 5746,
+          "method": "clause-scope-2"
+        },
+        {
+          "src": "c39",
+          "dst": "c36",
+          "kind": "ITEM_OF",
+          "start": 6005,
+          "end": 6009,
+          "method": "clause-scope-2"
+        },
+        {
+          "src": "c40",
+          "dst": "c36",
+          "kind": "ITEM_OF",
+          "start": 6159,
+          "end": 6163,
+          "method": "clause-scope-2"
+        }
+      ],
+      "recovered": [],
+      "lost": [
+        35
+      ]
+    }
+  }
+}

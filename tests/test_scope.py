@@ -1,4 +1,5 @@
 import asyncio
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -73,10 +74,16 @@ def test_provenance_rejects_invalid_ranges(monkeypatch):
                 src="clause:c0",
                 dst="clause:c1",
                 kind="CONTINUES",
-                doc='{"properties_json":"{}"}',
+                doc=json.dumps(
+                    {
+                        "properties_json": json.dumps(
+                            {"start": 0, "end": 99999, "method": "clause-scope-2"}
+                        )
+                    }
+                ),
             )
         ]
 
     monkeypatch.setattr(graph, "query", bad)
-    with pytest.raises((KeyError, ValueError)):
+    with pytest.raises(ValueError, match="Invalid structural link"):
         asyncio.run(fetch("scope", {u.id: u for u in graph.units(TEXT)}, ["c0"]))

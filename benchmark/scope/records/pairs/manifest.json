@@ -1,0 +1,15 @@
+{
+  "files": {
+    "benchmark/scope/context.py": "7b776f06fe995b6aee7389e7bb60805ea381d885bd4311ec76b293a5464b9664",
+    "engine.py": "cf2f1d107718a01a62935641d7d3d535185655f59ab1c2a0d3a0eddef03037ba",
+    "graph.py": "fa30a7f05aba4e4c1e87732e982a983371a09dc344e859e1921726602a63216d",
+    "models/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "models/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "benchmark/scope/records/probe/retrieval.jsonl": "5cce40eb55bc4d1d4ee60437b07527e6e4d98fe98fc79914b0e3525d373de94d"
+  },
+  "threshold": 6,
+  "limit": 3,
+  "k": 12,
+  "cap": 640,
+  "split": "dev"
+}
