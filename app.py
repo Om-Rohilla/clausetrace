@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+import impact
 import review_reader
 from cases import CHECKS, SAMPLES
 from engine import Index
@@ -39,6 +40,13 @@ HEADERS = {
 
 @app.exception_handler(RequestValidationError)
 async def invalid_input(request, exc):
+    if request.url.path == "/api/impact":
+        return JSONResponse(
+            {
+                "detail": "Use 20–12,000 plain text characters per version without hidden controls."
+            },
+            422,
+        )
     # Framework validation details may contain the submitted agreement.
     return JSONResponse(
         {
@@ -192,6 +200,39 @@ async def review(body: Review):
                     503,
                     "Graph unavailable. Cleanup could not be confirmed. Retry later.",
                 ) from None
+
+
+class Change(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    before: str = Field(min_length=20, max_length=12000)
+    after: str = Field(min_length=20, max_length=12000)
+
+    @field_validator("before", "after")
+    @classmethod
+    def valid(cls, value):
+        if len(value.strip()) < 20:
+            raise ValueError("Empty agreement")
+        return Review.plain_text(value)
+
+
+@app.post("/api/impact")
+async def analyze(change: Change):
+    if slots.locked():
+        raise HTTPException(
+            429,
+            "Review queue busy. Try again in a minute.",
+            headers={"Retry-After": "60"},
+        )
+    async with slots:
+        try:
+            return await impact.trace(change.before, change.after)
+        except impact.Unsupported as exc:
+            raise HTTPException(422, str(exc)) from None
+        except Exception:
+            raise HTTPException(
+                503,
+                "HydraDB could not verify both versions. No impact report was issued. Retry later.",
+            ) from None
 
 
 app.mount("/", StaticFiles(directory="static", html=True))
