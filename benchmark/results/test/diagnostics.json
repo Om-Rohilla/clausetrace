@@ -1,0 +1,127 @@
+{
+  "counts": {
+    "identical_passages": 1541,
+    "recovered_gold_indices": 82,
+    "displaced_gold_indices": 29,
+    "changed_passages": 550,
+    "changed_selection_wins": 37,
+    "changed_selection_losses": 21
+  },
+  "first_examples_in_release_order": {
+    "loss": {
+      "doc": 1,
+      "key": "nda-8",
+      "dense_line": 28,
+      "graph_line": 27,
+      "dense": "Entailment",
+      "graph": "NotMentioned",
+      "added": [
+        "c17"
+      ],
+      "displaced": [
+        "c58"
+      ],
+      "recovered": [],
+      "lost": [],
+      "paths": [
+        {
+          "src": "c26",
+          "dst": "c17",
+          "kind": "ITEM_OF",
+          "end": 4479,
+          "method": "clause-rules-1",
+          "start": 4477
+        }
+      ]
+    },
+    "evidence_gain": {
+      "doc": 21,
+      "key": "nda-12",
+      "dense_line": 288,
+      "graph_line": 287,
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c22"
+      ],
+      "displaced": [
+        "c28"
+      ],
+      "recovered": [
+        24
+      ],
+      "lost": [],
+      "paths": [
+        {
+          "src": "c26",
+          "dst": "c22",
+          "kind": "ITEM_OF",
+          "end": 3182,
+          "method": "clause-rules-1",
+          "start": 3180
+        }
+      ]
+    },
+    "win": {
+      "doc": 21,
+      "key": "nda-20",
+      "dense_line": 289,
+      "graph_line": 290,
+      "dense": "NotMentioned",
+      "graph": "Entailment",
+      "added": [
+        "c38"
+      ],
+      "displaced": [
+        "c28"
+      ],
+      "recovered": [
+        43
+      ],
+      "lost": [],
+      "paths": [
+        {
+          "src": "c40",
+          "dst": "c38",
+          "kind": "ITEM_OF",
+          "end": 6066,
+          "method": "clause-rules-1",
+          "start": 6064
+        }
+      ]
+    },
+    "evidence_loss": {
+      "doc": 23,
+      "key": "nda-7",
+      "dense_line": 364,
+      "graph_line": 363,
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c30"
+      ],
+      "displaced": [
+        "c33"
+      ],
+      "recovered": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "lost": [
+        43
+      ],
+      "paths": [
+        {
+          "src": "c21",
+          "dst": "c30",
+          "kind": "USES_DEFINITION",
+          "end": 2264,
+          "method": "clause-rules-1",
+          "start": 2249
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{"time":"2026-12-14T06:34:14.828817+00:00","warm_ms":550.6932080024853,"input":165,"output":19}
+{"doc":1,"embedding_ms":308.02979099098593,"graph_ms":111.28620791714638,"tokens":3542,"edges":26,"warnings":["Unresolved Section 119.0713 in c10.","Unresolved section 1004.22 in c61."]}
+{"doc":2,"embedding_ms":419.7443750454113,"graph_ms":128.50600003730506,"tokens":3108,"edges":2,"warnings":["Unresolved \u00a71833 in c36."]}
+{"doc":4,"embedding_ms":94.95124989189208,"graph_ms":133.4397499449551,"tokens":588,"edges":2,"warnings":[]}
+{"doc":5,"embedding_ms":218.5165830887854,"graph_ms":95.90154094621539,"tokens":1579,"edges":5,"warnings":[]}
+{"doc":6,"embedding_ms":310.5269579682499,"graph_ms":113.1999579956755,"tokens":1847,"edges":6,"warnings":[]}
+{"doc":8,"embedding_ms":127.97195895109326,"graph_ms":92.54162502475083,"tokens":1315,"edges":1,"warnings":[]}
+{"doc":11,"embedding_ms":1106.221167021431,"graph_ms":174.165082979016,"tokens":2765,"edges":10,"warnings":["Unresolved Section 101 in c26.","Unresolved \u00a7 101 in c26."]}
+{"doc":18,"embedding_ms":279.5067089609802,"graph_ms":80.3980000782758,"tokens":1714,"edges":0,"warnings":[]}
+{"doc":21,"embedding_ms":484.0779580408707,"graph_ms":145.0394579442218,"tokens":2693,"edges":17,"warnings":[]}
+{"doc":22,"embedding_ms":266.5300000226125,"graph_ms":128.42016702052206,"tokens":1735,"edges":10,"warnings":[]}
+{"doc":23,"embedding_ms":830.1277500577271,"graph_ms":165.80408392474055,"tokens":3330,"edges":18,"warnings":[]}
+{"doc":24,"embedding_ms":457.5706660980359,"graph_ms":188.8008340029046,"tokens":2148,"edges":15,"warnings":[]}
+{"doc":25,"embedding_ms":1131.6167500335723,"graph_ms":321.7247090069577,"tokens":1342,"edges":5,"warnings":[]}
+{"doc":26,"embedding_ms":1273.7172909546643,"graph_ms":154.50404200237244,"tokens":1806,"edges":0,"warnings":[]}
+{"doc":30,"embedding_ms":855.1086660008878,"graph_ms":210.3570420295,"tokens":6785,"edges":26,"warnings":[]}
+{"doc":31,"embedding_ms":241.8342080200091,"graph_ms":83.7802910245955,"tokens":1344,"edges":0,"warnings":[]}
+{"doc":36,"embedding_ms":701.1538750957698,"graph_ms":154.63920799084008,"tokens":2819,"edges":14,"warnings":[]}
+{"doc":38,"embedding_ms":872.3622920224443,"graph_ms":290.17866705544293,"tokens":3473,"edges":15,"warnings":["Unresolved \u00a7 160.103 in c17."]}
+{"doc":40,"embedding_ms":163.63008390180767,"graph_ms":64.14612499065697,"tokens":731,"edges":0,"warnings":[]}
+{"doc":41,"embedding_ms":584.1432500164956,"graph_ms":140.48537507187575,"tokens":3795,"edges":8,"warnings":["Unresolved \u00a7 10 in c11."]}
+{"doc":42,"embedding_ms":896.1988330120221,"graph_ms":308.2055419217795,"tokens":1846,"edges":3,"warnings":[]}
+{"doc":43,"embedding_ms":445.4759999644011,"graph_ms":87.58783305529505,"tokens":2147,"edges":0,"warnings":[]}
+{"doc":46,"embedding_ms":632.8085840214044,"graph_ms":93.68145803455263,"tokens":2621,"edges":0,"warnings":[]}
+{"doc":47,"embedding_ms":241.00820906460285,"graph_ms":80.96833399031311,"tokens":902,"edges":0,"warnings":[]}
+{"doc":48,"embedding_ms":790.1287090498954,"graph_ms":173.31770795863122,"tokens":1262,"edges":0,"warnings":[]}
+{"doc":49,"embedding_ms":487.7429580083117,"graph_ms":207.29187491815537,"tokens":3134,"edges":79,"warnings":[]}
+{"doc":50,"embedding_ms":211.7127920500934,"graph_ms":107.79041692148894,"tokens":1039,"edges":10,"warnings":[]}
+{"doc":51,"embedding_ms":226.47770901676267,"graph_ms":116.92329193465412,"tokens":1295,"edges":4,"warnings":[]}
+{"doc":52,"embedding_ms":586.9910420151427,"graph_ms":113.26254101004452,"tokens":2728,"edges":1,"warnings":["Unresolved Section 552 in c12.","Unresolved Section 29.8 in c24.","Unresolved Section 7211 in c42.","Unresolved Section 1034 in c42.","Unresolved Section 2302 in c42."]}
+{"doc":53,"embedding_ms":501.3620409881696,"graph_ms":224.4233749806881,"tokens":3154,"edges":79,"warnings":[]}
+{"doc":55,"embedding_ms":473.03937503602356,"graph_ms":119.26750000566244,"tokens":2606,"edges":7,"warnings":[]}
+{"doc":57,"embedding_ms":135.309666977264,"graph_ms":133.83475004229695,"tokens":956,"edges":12,"warnings":[]}
+{"doc":58,"embedding_ms":1198.8737920764834,"graph_ms":344.81575002428144,"tokens":8746,"edges":136,"warnings":["Unresolved \u00a71833 in c41.","Unresolved \u00a7 1833 in c45.","Unresolved \u00a7 1798.81.5 in c119."]}
+{"doc":59,"embedding_ms":385.72204194497317,"graph_ms":87.3240000801161,"tokens":2331,"edges":0,"warnings":[]}
+{"doc":60,"embedding_ms":504.6723750419915,"graph_ms":77.06354197580367,"tokens":1246,"edges":0,"warnings":[]}
+{"doc":62,"embedding_ms":570.0379579793662,"graph_ms":145.10700001847,"tokens":4134,"edges":7,"warnings":["Unresolved \u00a7 388.113 in c20.","Unresolved \u00a7 388.112 in c45."]}
+{"doc":65,"embedding_ms":467.030540923588,"graph_ms":171.76029202528298,"tokens":2916,"edges":19,"warnings":[]}
+{"doc":66,"embedding_ms":206.50462503544986,"graph_ms":100.7671250263229,"tokens":1563,"edges":25,"warnings":[]}
+{"doc":67,"embedding_ms":148.6506670480594,"graph_ms":108.64720796234906,"tokens":1396,"edges":8,"warnings":[]}
+{"doc":68,"embedding_ms":517.0850000577047,"graph_ms":153.30870903562754,"tokens":4961,"edges":47,"warnings":[]}
+{"doc":74,"embedding_ms":166.58141696825624,"graph_ms":69.50424995739013,"tokens":1586,"edges":0,"warnings":["Unresolved Section 1232 in c6."]}
+{"doc":76,"embedding_ms":207.42900006007403,"graph_ms":149.95891693979502,"tokens":1831,"edges":46,"warnings":[]}
+{"doc":77,"embedding_ms":85.78816708177328,"graph_ms":67.37158296164125,"tokens":765,"edges":0,"warnings":[]}
+{"doc":78,"embedding_ms":251.9527500262484,"graph_ms":98.75449992250651,"tokens":2268,"edges":2,"warnings":[]}
+{"doc":80,"embedding_ms":250.8012920152396,"graph_ms":83.2006250275299,"tokens":2063,"edges":0,"warnings":["Unresolved \u00a7 3541 in c19.","Unresolved Section 5.11 in c27.","Unresolved Section 9.3.10.6 in c45.","Unresolved Section 9.4.7 in c45."]}
+{"doc":83,"embedding_ms":268.74541596043855,"graph_ms":117.8273749537766,"tokens":1349,"edges":6,"warnings":[]}
+{"doc":84,"embedding_ms":334.09799996297807,"graph_ms":136.0602080821991,"tokens":1649,"edges":17,"warnings":[]}
+{"doc":85,"embedding_ms":128.0613330891356,"graph_ms":118.89387504197657,"tokens":762,"edges":2,"warnings":[]}
+{"doc":90,"embedding_ms":168.79729204811156,"graph_ms":68.84295807685703,"tokens":1200,"edges":0,"warnings":[]}
+{"doc":97,"embedding_ms":656.64708300028,"graph_ms":158.9030419709161,"tokens":2728,"edges":1,"warnings":["Unresolved Section 552 in c12.","Unresolved Section 29.8 in c24.","Unresolved Section 7211 in c42.","Unresolved Section 1034 in c42.","Unresolved Section 2302 in c42."]}
+{"doc":99,"embedding_ms":365.9551660530269,"graph_ms":114.58341707475483,"tokens":1405,"edges":2,"warnings":[]}
+{"doc":117,"embedding_ms":152.1044580731541,"graph_ms":63.668958959169686,"tokens":1264,"edges":0,"warnings":[]}
+{"doc":127,"embedding_ms":114.36450004111975,"graph_ms":95.73070798069239,"tokens":1131,"edges":1,"warnings":[]}
+{"doc":129,"embedding_ms":199.49087500572205,"graph_ms":119.35375002212822,"tokens":2003,"edges":11,"warnings":["Unresolved Section 14 in c5.","Unresolved Article 31 in c19.","Unresolved Article 119 in c30.","Unresolved Section 15 in c32.","Unresolved Section 15 in c33."]}
+{"doc":138,"embedding_ms":435.5664999457076,"graph_ms":91.78566699847579,"tokens":1327,"edges":0,"warnings":[]}
+{"doc":157,"embedding_ms":583.471915917471,"graph_ms":97.21458400599658,"tokens":1348,"edges":0,"warnings":[]}
+{"doc":165,"embedding_ms":582.9709999961779,"graph_ms":84.6870830282569,"tokens":2036,"edges":0,"warnings":["Unresolved Section 11 in c38."]}
+{"doc":181,"embedding_ms":212.47954200953245,"graph_ms":113.38750005234033,"tokens":1925,"edges":7,"warnings":[]}
+{"doc":190,"embedding_ms":159.3024580506608,"graph_ms":116.50008300784975,"tokens":1756,"edges":20,"warnings":[]}
+{"doc":212,"embedding_ms":282.5794171076268,"graph_ms":99.66179192997515,"tokens":2021,"edges":2,"warnings":[]}
+{"doc":213,"embedding_ms":199.57725005224347,"graph_ms":105.92729097697884,"tokens":2140,"edges":10,"warnings":[]}
+{"doc":218,"embedding_ms":249.85920800827444,"graph_ms":100.1789589645341,"tokens":1928,"edges":3,"warnings":[]}
+{"doc":225,"embedding_ms":107.0215420331806,"graph_ms":69.47633309755474,"tokens":978,"edges":0,"warnings":[]}
+{"doc":227,"embedding_ms":504.8648329684511,"graph_ms":171.6745839221403,"tokens":4288,"edges":12,"warnings":["Unresolved section 1161 in c20."]}
+{"doc":228,"embedding_ms":144.86866700462997,"graph_ms":101.88037506304681,"tokens":1406,"edges":11,"warnings":["Unresolved Section 5.2.3.8 in c30."]}
+{"doc":289,"embedding_ms":158.6243340279907,"graph_ms":61.23649992514402,"tokens":1014,"edges":0,"warnings":[]}
+{"doc":293,"embedding_ms":44.31600007228553,"graph_ms":89.32708401698619,"tokens":336,"edges":1,"warnings":[]}
+{"doc":296,"embedding_ms":573.7582499859855,"graph_ms":103.96137495990843,"tokens":2343,"edges":0,"warnings":[]}
+{"doc":301,"embedding_ms":389.8992909817025,"graph_ms":176.32054211571813,"tokens":1090,"edges":18,"warnings":[]}
+{"doc":307,"embedding_ms":226.93087498191744,"graph_ms":147.64833298977464,"tokens":2026,"edges":30,"warnings":[]}
+{"doc":310,"embedding_ms":301.1759170331061,"graph_ms":103.54366700630635,"tokens":1179,"edges":11,"warnings":[]}
+{"doc":321,"embedding_ms":280.93970904592425,"graph_ms":107.18083393294364,"tokens":1213,"edges":0,"warnings":[]}
+{"doc":336,"embedding_ms":366.7612500721589,"graph_ms":277.12558291386813,"tokens":2448,"edges":91,"warnings":[]}
+{"doc":354,"embedding_ms":284.74475000984967,"graph_ms":131.84562500100583,"tokens":2010,"edges":6,"warnings":[]}
+{"doc":357,"embedding_ms":660.249084001407,"graph_ms":113.13816602341831,"tokens":1278,"edges":5,"warnings":[]}
+{"doc":361,"embedding_ms":463.5399580001831,"graph_ms":144.77995794732124,"tokens":2507,"edges":10,"warnings":["Unresolved \u00a7 552 in c4.","Unresolved \u00a7 388.113 in c4."]}
+{"doc":387,"embedding_ms":309.8042079946026,"graph_ms":171.1331669939682,"tokens":2023,"edges":39,"warnings":[]}
+{"doc":389,"embedding_ms":182.57787497714162,"graph_ms":119.71783300396055,"tokens":833,"edges":9,"warnings":[]}
+{"doc":392,"embedding_ms":269.0507909283042,"graph_ms":108.59399999026209,"tokens":1770,"edges":4,"warnings":[]}
+{"doc":395,"embedding_ms":692.5930000143126,"graph_ms":263.0442089866847,"tokens":4081,"edges":59,"warnings":[]}
+{"doc":400,"embedding_ms":574.2995420005172,"graph_ms":153.3749169902876,"tokens":2841,"edges":12,"warnings":["Unresolved Section 13 in c36."]}
+{"doc":401,"embedding_ms":456.7970409989357,"graph_ms":107.4797089677304,"tokens":1966,"edges":2,"warnings":[]}
+{"doc":408,"embedding_ms":461.8799169547856,"graph_ms":154.1195419849828,"tokens":2890,"edges":9,"warnings":["Unresolved Section 1.7 in c3."]}
+{"doc":412,"embedding_ms":650.4147500963882,"graph_ms":168.49145898595452,"tokens":4203,"edges":5,"warnings":["Unresolved ARTICLE 1 in c10.","Unresolved ARTICLE 2 in c21.","Unresolved ARTICLE 2 in c26.","Unresolved ARTICLE 3 in c27.","Unresolved ARTICLE 4 in c30.","Unresolved ARTICLE 5 in c33.","Unresolved ARTICLE 6 in c36.","Unresolved ARTICLE 7 in c39.","Unresolved section 499 in c42.","Unresolved Section 3426 in c43.","Unresolved ARTICLE 8 in c44.","Unresolved ARTICLE 9 in c51.","Unresolved ARTICLE 10 in c54.","Unresolved ARTICLE 11 in c58.","Unresolved ARTICLE 12 in c61.","Unresolved ARTICLE 10 in c97.","Unresolved ARTICLE 10 in c98."]}
+{"doc":413,"embedding_ms":282.38424996379763,"graph_ms":141.97875000536442,"tokens":1655,"edges":5,"warnings":[]}
+{"doc":429,"embedding_ms":384.7790410509333,"graph_ms":156.8097089184448,"tokens":1765,"edges":9,"warnings":[]}
+{"doc":432,"embedding_ms":717.2690420411527,"graph_ms":187.17320903670043,"tokens":4658,"edges":38,"warnings":[]}
+{"doc":433,"embedding_ms":320.641833008267,"graph_ms":107.51583299133927,"tokens":2117,"edges":1,"warnings":[]}
+{"doc":444,"embedding_ms":641.4245420601219,"graph_ms":290.8563340315595,"tokens":4113,"edges":59,"warnings":[]}
+{"doc":446,"embedding_ms":199.03949997387826,"graph_ms":69.92029095999897,"tokens":409,"edges":0,"warnings":[]}
+{"doc":451,"embedding_ms":297.7919999975711,"graph_ms":141.63916592951864,"tokens":1610,"edges":4,"warnings":[]}
+{"doc":452,"embedding_ms":263.9015410095453,"graph_ms":102.67908300738782,"tokens":958,"edges":3,"warnings":[]}
+{"doc":455,"embedding_ms":149.5704170083627,"graph_ms":66.69845804572105,"tokens":654,"edges":0,"warnings":[]}
+{"doc":465,"embedding_ms":536.5684169810265,"graph_ms":205.12862503528595,"tokens":3161,"edges":40,"warnings":["Unresolved ARTICLE 2 in c12.","Unresolved ARTICLE 3 in c23.","Unresolved ARTICLE 4 in c30.","Unresolved ARTICLE 5 in c32.","Unresolved Article 5 in c37.","Unresolved Article 5 in c37.","Unresolved Article 5 in c38.","Unresolved ARTICLE 6 in c50.","Unresolved ARTICLE 8 in c62.","Unresolved Article 8 in c63.","Unresolved paragraph 8 in c64.","Unresolved ARTICLE 9 in c79."]}
+{"doc":471,"embedding_ms":288.6342089623213,"graph_ms":118.23612498119473,"tokens":1648,"edges":5,"warnings":[]}
+{"doc":476,"embedding_ms":341.82887501083314,"graph_ms":86.16804098710418,"tokens":1934,"edges":0,"warnings":[]}
+{"doc":493,"embedding_ms":299.14233391173184,"graph_ms":156.17429208941758,"tokens":1681,"edges":16,"warnings":[]}
+{"doc":496,"embedding_ms":373.75183403491974,"graph_ms":128.060125047341,"tokens":2594,"edges":13,"warnings":[]}
+{"doc":497,"embedding_ms":331.3944999827072,"graph_ms":140.7001249026507,"tokens":1542,"edges":18,"warnings":[]}
+{"doc":498,"embedding_ms":328.43512494582683,"graph_ms":131.5169590525329,"tokens":2156,"edges":14,"warnings":[]}
+{"doc":521,"embedding_ms":1176.9574170466512,"graph_ms":313.5335409315303,"tokens":8202,"edges":70,"warnings":["Unresolved Section 7 in c69."]}
+{"doc":523,"embedding_ms":618.7775410944596,"graph_ms":192.55641603376716,"tokens":3283,"edges":18,"warnings":["Unresolved Section 13 in c46."]}
+{"doc":526,"embedding_ms":411.19250003248453,"graph_ms":131.39420899096876,"tokens":2479,"edges":11,"warnings":[]}
+{"doc":537,"embedding_ms":846.2339169345796,"graph_ms":175.68487499374896,"tokens":4808,"edges":11,"warnings":[]}
+{"doc":539,"embedding_ms":712.0013330131769,"graph_ms":167.80604096129537,"tokens":4811,"edges":11,"warnings":[]}
+{"doc":540,"embedding_ms":317.17670802026987,"graph_ms":160.99391703028232,"tokens":1840,"edges":3,"warnings":[]}
+{"doc":542,"embedding_ms":643.618916044943,"graph_ms":132.60291703045368,"tokens":3659,"edges":3,"warnings":[]}
+{"doc":543,"embedding_ms":380.7890829630196,"graph_ms":116.66695901658386,"tokens":1465,"edges":4,"warnings":[]}
+{"doc":544,"embedding_ms":626.7449579900131,"graph_ms":128.12908296473324,"tokens":2276,"edges":1,"warnings":[]}
+{"doc":546,"embedding_ms":965.998416999355,"graph_ms":285.22958303801715,"tokens":6548,"edges":78,"warnings":[]}
+{"doc":549,"embedding_ms":513.8922919286415,"graph_ms":235.216207918711,"tokens":5873,"edges":98,"warnings":[]}
+{"doc":552,"embedding_ms":308.3150000311434,"graph_ms":103.59762492589653,"tokens":3211,"edges":3,"warnings":[]}
+{"doc":555,"embedding_ms":328.60600005369633,"graph_ms":110.08254194166511,"tokens":2777,"edges":11,"warnings":[]}
+{"doc":558,"embedding_ms":243.46525000873953,"graph_ms":101.87349992338568,"tokens":1973,"edges":6,"warnings":[]}
+{"doc":564,"embedding_ms":383.50466708652675,"graph_ms":175.40837498381734,"tokens":3935,"edges":25,"warnings":[]}
+{"doc":565,"embedding_ms":808.6432919371873,"graph_ms":227.0212919684127,"tokens":4017,"edges":43,"warnings":["Unresolved Section 13 in c43."]}
+{"doc":584,"embedding_ms":369.16791601106524,"graph_ms":105.46591703314334,"tokens":3201,"edges":6,"warnings":["Unresolved Section 13 in c26."]}
+{"doc":585,"embedding_ms":235.6504169292748,"graph_ms":121.22299999464303,"tokens":2051,"edges":12,"warnings":[]}
+{"doc":591,"embedding_ms":632.3567080544308,"graph_ms":335.15025000087917,"tokens":5089,"edges":83,"warnings":[]}
+{"doc":596,"embedding_ms":495.35104201640934,"graph_ms":174.28762500640005,"tokens":3301,"edges":18,"warnings":[]}
+{"doc":600,"embedding_ms":269.8396670166403,"graph_ms":169.65762502513826,"tokens":1082,"edges":0,"warnings":[]}
+{"doc":606,"embedding_ms":588.772083981894,"graph_ms":143.2885000249371,"tokens":4477,"edges":23,"warnings":[]}
+{"doc":611,"embedding_ms":483.36520802695304,"graph_ms":151.67162497527897,"tokens":4588,"edges":15,"warnings":["Unresolved \u00a7 240.13 in c35."]}

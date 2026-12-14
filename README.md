@@ -16,6 +16,12 @@ The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake
 4. Select **Edit a copy**, remove the records exception and its references, then run the check. The app ingests a new version. Compare the two results and return to the original from the agreement menu.
 5. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
 
+## What changed on the official test split?
+
+[Full report and raw predictions](benchmark/REPORT.md) · [Win and loss examples](benchmark/REPORT.md#what-actually-changed)
+
+Graph expansion scored **55.09%** against **54.33%** dense over 2,091 paired cases. That is 16 more correct answers, or **+0.765 percentage points**. The agreement-level 95% interval touches zero. Evidence retrieval improved while citation recall fell slightly. This prototype still needs human review.
+
 ## Run locally
 
 Use Python 3.12, Docker with Compose, Ollama, curl, openssl, shasum and unzip. The verified host was an Apple M5 with 16 GB, Python 3.12.16, Ollama 0.40.5 and a Colima VM with three CPUs and 4 GB. On macOS, Homebrew's standalone docker-compose works too. Start Docker and Ollama first. Run these commands from the repository root.

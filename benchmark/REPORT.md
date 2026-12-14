@@ -1,6 +1,47 @@
 # ContractNLI evaluation
 
-The full test run is in progress. No test advantage is claimed. The following results are development only.
+## Official test result
+
+**55.09% with graph expansion versus 54.33% dense.** That is 16 additional correct predictions on 2,091 cases, or +0.765 percentage points. Across the 123 held-out agreements the graph arm had **37 wins, 21 losses and 2,033 ties**. A paired agreement bootstrap gives a 95% interval of approximately **0.00 to +1.58 points**. The interval touches zero. This is a modest observed gain in this run with this model, with insufficient evidence for a reliable advantage across settings.
+
+| Test metric | Dense | Dense + HydraDB |
+|---|---:|---:|
+| Correct / scheduled | 1,136 / 2,091 | 1,152 / 2,091 |
+| Accuracy | 54.328% | 55.093% |
+| Macro F1 | 0.4573 | 0.4629 |
+| Retrieved evidence recall | 75.602% | 77.486% |
+| Cited evidence recall | 28.643% | 28.494% |
+| Rejected predictions counted as errors | 7 | 7 |
+| Mean latency | 1,402.2 ms | 1,396.6 ms |
+| p50 / p95 latency | 1,283.3 / 2,510.7 ms | 1,285.8 / 2,512.2 ms |
+| Query embedding tokens | 53,013 | 53,013 |
+| Model input tokens | 1,510,146 | 1,505,111 |
+| Model output tokens | 52,805 | 52,438 |
+| API fees, local compute excluded | $0 | $0 |
+
+The verifier rejected seven ambiguous-party results in each arm. No cases were missing. Retrieval covered more gold evidence across 1,188 evidence-bearing cases. **Citation recall fell by 0.149 points.** The model did not reliably cite the passages it saw. Only 53 of 220 contradictions were correctly classified by the graph arm. Require counsel review.
+
+### What actually changed
+
+Passage selection changed on 550 pairs and stayed identical on 1,541. All 37 wins and 21 losses occurred on changed selections. The graph recovered 82 gold span indices and displaced 29, counted per document and claim. The following examples are the first win and first loss in release order.
+
+- [Win on agreement 21, nda-20](results/test/predictions.jsonl#L289-L290). The archival-copy list item c40 refers to copies that must be kept by law. Traversing ITEM_OF to c38 recovered the list introduction exempting those items from the preceding rule. Gold span 43 returned to the context. The prediction changed from NotMentioned to Entailment.
+- [Loss on agreement 1, nda-8](results/test/predictions.jsonl#L27-L28). On a compelled-disclosure notice question, the graph retrieved a broad definition via a list item. The overlapping gold evidence did not change, but the answer changed from the correct Entailment to NotMentioned. More context about the wrong subject can distract the model.
+
+[Full traces](results/test/predictions.jsonl) · [Manifest](results/test/manifest.json) · [Changes by pair](results/test/changes.json) · [Examples and links](results/test/diagnostics.json) · [Ingestion](results/test/overhead.jsonl) · [Scores and confusion matrices](results/test/summary.json)
+
+### Compute and provenance
+
+One original run on 14 December 2026, from approximately 12:04 to 19:21 IST. It ran to completion without restart. The host experienced a long suspension and network outage. The process measured 5,926 seconds of active runtime, about 99 minutes, including 97.54 minutes in the per-question calls. Do not treat this as uninterrupted wall time. Other local tasks, including the interactive demo, shared the host. Both arms used alternating order. The small latency difference is descriptive.
+
+Building the shared dense index took 52.63 seconds for 298,251 input tokens. Graph ingestion added 17.44 seconds and produced 1,859 relations. At 17 claims per NDA, amortized ingestion was 25.2 ms per dense prediction and 33.5 ms per graph prediction including the shared index. Warm-up took 551 ms. No retries or external provider charges. Hardware, electricity and hosting costs are unpriced.
+
+The manifest was written before inference. The [frozen prediction code](https://github.com/Om-Rohilla/clausetrace/tree/702a0ab) and scorer were unchanged throughout. SHA-256 values follow.
+
+```text
+98ca8e42f77aad8076eb11a155cd0d2dca918f94324f5a6369eb09b29ff7ca53  manifest.json
+c2455ed435e4d4f644f2a2eccae077efefc4122756600e2c1502f469b6b23c4f  predictions.jsonl
+```
 
 ## Development selection
 
