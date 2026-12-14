@@ -76,3 +76,7 @@ traversal-report:
 .PHONY: impact-browser
 impact-browser:
 	$(PY) -m tests.impact_browser
+
+.PHONY: impact-proof
+impact-proof:
+	$(PY) -m tests.impact_proof
