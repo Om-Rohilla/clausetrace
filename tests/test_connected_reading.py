@@ -27,3 +27,30 @@ def test_incomplete_reading_rejected(tmp_path: Path):
     (tmp_path / "manifest.json").write_text(json.dumps(manifest("pilot")))
     with pytest.raises(ValueError, match="Missing decisions"):
         audit(tmp_path, "pilot")
+
+
+def test_structural_replay_blocks_missing_requests(tmp_path):
+    from experiments import traversal, traversal_score
+
+    (tmp_path / "manifest.json").write_text(json.dumps(traversal.manifest()))
+    (tmp_path / "links.jsonl").write_text("")
+    with pytest.raises(ValueError):
+        traversal_score.materialize(tmp_path)
+
+
+def test_reject_unverifiable_pilot_changes(tmp_path):
+    from benchmark.run import lines
+    from experiments.reading_score import audit
+
+    root = Path("experiments/records/connected-pilot")
+    rows = lines(root / "calls.jsonl")
+    duplicate = next(row for row in rows if row["shared"])
+    duplicate["raw"] = (
+        '{"cite":[],"label":"NotMentioned"}'
+        if "Entailment" in duplicate["raw"]
+        else '{"cite":["c0"],"label":"Entailment"}'
+    )
+    (tmp_path / "calls.jsonl").write_text("\n".join(json.dumps(row) for row in rows))
+    (tmp_path / "manifest.json").write_bytes((root / "manifest.json").read_bytes())
+    with pytest.raises(ValueError, match="duplicate"):
+        audit(tmp_path, "pilot")
