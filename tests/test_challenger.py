@@ -32,3 +32,22 @@ def test_identical_challenger_messages_and_token_caps():
     for key in ["messages", "format", "options"]:
         assert a[key] == b[key]
     assert b["think"] is False
+
+
+def test_audit_rejects_duplicate_pairs(tmp_path):
+    import json
+    from shutil import copyfile
+    from pathlib import Path
+    from benchmark.reader_audit import audit
+
+    src = Path("benchmark/results/dev")
+    for name in ("manifest.json", "predictions.jsonl"):
+        copyfile(src / name, tmp_path / name)
+    ledger = tmp_path / "predictions.jsonl"
+    rows = ledger.read_text().splitlines()
+    row = json.loads(rows[0])
+    row["run"] = "another-attempt"
+    rows[1] = json.dumps(row)
+    ledger.write_text("\n".join(rows) + "\n")
+    with pytest.raises(ValueError, match="Duplicate claim"):
+        audit(tmp_path)

@@ -26,3 +26,13 @@ ollama pull qwen3.5:9b
 ```
 
 Each run writes a new manifest, per-document overhead, predictions and the original scorer's output under runs/reader-*. Confirm the digest in the manifest because Ollama tags can change. The warm-up call is separate from the timed responses. Inference is local with no model API charge. Electricity and hardware are unpriced.
+
+## Audit and interactive checks
+
+```sh
+.venv/bin/python -m benchmark.reader_audit benchmark/results/dev <candidate-pilot-directory>
+.venv/bin/python -m benchmark.reader_audit <original-confirmation-directory> <candidate-confirmation-directory>
+.venv/bin/python -m tests.reader_smoke original
+```
+
+The audit independently verifies the document groups, source hashes, row uniqueness, paired seeds, matching model input passages, validated source IDs, cost assumptions and regenerated scores. It resamples complete agreements, pairing the new reader's predictions with the original reader's on each retrieval method. The fictional smoke test exercises three-passage retrieval and flags extractor warnings for a reviewer. It includes both built-in agreements and additional cases. These cases are authored regressions, excluded from ContractNLI.
