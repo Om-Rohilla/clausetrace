@@ -70,13 +70,15 @@ def run():
                 if name == "review" and width == 1366:
                     expect(find(".graphChange")).to_be_in_viewport(ratio=1)
         assert calls == [{"claim": CHECKS[0][1], "text": SAMPLES[0]["text"]}]
-        find(".tryEdit").click()
+        expect(find(".tryEdit")).to_be_visible()
+        find("#edit").click()
+        find("#remove").click()
         expect(find("#editor")).to_be_visible()
         find("#changes summary").press("Enter")
         expect(find("#changes blockquote")).to_have_count(3)
         expect(find("#changes")).to_contain_text("encrypted archival copy")
         page.keyboard.press("Escape")
-        expect(find(".tryEdit")).to_be_focused()
+        expect(find("#edit")).to_be_focused()
         assert len(calls) == 1
         assert not errors, errors
         browser.close()

@@ -18,7 +18,16 @@ def run():
         if path == "api/samples":
             return request.fulfill(json={"samples": SAMPLES, "checks": CHECKS})
         if path != "api/review":
-            files = {"", "shared.js", "icons.svg", "review.js", "style.css", "mark.svg"}
+            files = {
+                "",
+                "shared.js",
+                "icons.svg",
+                "review.js",
+                "style.css",
+                "mark.svg",
+                "impact.css",
+                "impact.js",
+            }
             if path not in files:
                 return request.abort()
             return request.fulfill(path=Path("static") / (path or "index.html"))

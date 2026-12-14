@@ -18,4 +18,7 @@ from app import app,SAMPLES,CHECKS
 r=TestClient(app).post('/api/review',json={'text':SAMPLES[0]['text'],'claim':CHECKS[0][1]})
 print(r.status_code,r.text)
 assert r.status_code==503 and 'Graph unavailable' in r.text and 'label' not in r.text
+r=TestClient(app).post('/api/impact',json={'before':SAMPLES[0]['text'],'after':SAMPLES[1]['text']})
+print(r.status_code,r.text)
+assert r.status_code==503 and "No impact report" in r.text and "affected" not in r.text
 PY

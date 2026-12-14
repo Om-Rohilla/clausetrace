@@ -122,4 +122,5 @@ async def trace(before, after):
         "added": added,
         "edited": edited,
         "run": uuid.uuid4().hex,
+        "query": graph.QUERY,
     }

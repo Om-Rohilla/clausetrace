@@ -72,3 +72,7 @@ reading-report:
 .PHONY: traversal-report
 traversal-report:
 	$(PY) -m experiments.traversal_score experiments/records/qwen-traversal check
+
+.PHONY: impact-browser
+impact-browser:
+	$(PY) -m tests.impact_browser

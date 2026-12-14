@@ -556,18 +556,22 @@ function render(r) {
     block.append(quote(r.by[id], "Reviewer follow-up"));
   out.append(block, graphChange(r), inspect(r));
   if (doc === 0 && r.northstar && !r.unclear) {
-    const test = button(
-      "What changes without Section 6?",
-      () => {
-        edit("edit");
-        $("remove").click();
-      },
-      "tryEdit",
+    const launch = button("", () => openImpact(), "tryEdit");
+    launch.append(
+      icon("git-diff"),
+      el("strong", "What changes without Section 6?"),
+      icon("arrow-right"),
     );
-    test.prepend(icon("git-diff"));
-    out.append(test);
+    block.before(launch);
   }
-
+  if (d.impact && d.impact.draft.version === r.version) {
+    const show = button(
+      "View change impact",
+      () => showSaved(d.impact),
+      "link",
+    );
+    out.append(show);
+  }
   if (r.passage_limit === 3 && r.ids.length < r.units.length)
     out.append(additionalReview(r));
   $("search").disabled = $("toNote").disabled = false;
@@ -611,6 +615,9 @@ function comparison(a, b) {
       return column;
     }),
   );
+  const report = docs[doc].impact;
+  $("impactSummary").hidden = !report;
+  if (report) $("impactSummary").textContent = impactSummary(report);
   $("diff").showModal();
 }
 const pending = new Map();
@@ -730,6 +737,7 @@ function edit(which) {
   field.minLength = claim ? 8 : 20;
   field.classList.toggle("short", claim);
   field.setCustomValidity("");
+  $("previewImpact").hidden = !copy;
   $("remove").hidden = !copy || doc !== 0;
   $("activeClaim").textContent = claim
     ? ""
@@ -972,6 +980,9 @@ function noteText(r) {
       );
     }
   }
+  const report = docs[doc].impact;
+  if (report && r.version === report.draft.version)
+    parts.push(impactNote(report, docs[doc]));
   return parts.join("\n\n");
 }
 function download(records) {

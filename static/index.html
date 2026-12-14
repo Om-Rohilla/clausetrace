@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/shared.js"></script>
     <script defer src="/review.js"></script>
+    <link rel="stylesheet" href="/impact.css" />
+    <script defer src="/impact.js"></script>
   </head>
   <body class="workspace">
     <a class="skip" href="#result">Skip to finding</a>
@@ -322,6 +324,8 @@
         <small id="lengthHint"></small>
         <div class="row">
           <button type="button" id="remove">Remove records exception</button
+          ><button id="previewImpact" type="button" hidden>
+            Preview impact</button
           ><button class="primary" id="submit">Run check</button>
         </div>
       </form>
@@ -331,7 +335,20 @@
         <h2 id="compareTitle">Compare versions</h2>
         <button class="close" aria-label="Close comparison">×</button>
       </div>
+      <div id="impactSummary" hidden></div>
       <div id="compare"></div>
+      <button class="primary" id="compareNote">Prepare counsel note</button>
+    </dialog>
+    <dialog id="impact" aria-labelledby="impactTitle">
+      <div class="row impactHead">
+        <h2 id="impactTitle" data-icon="tree-structure">Change impact</h2>
+        <button class="close" data-icon="x" aria-label="Close impact"></button>
+      </div>
+      <div id="impactBody"></div>
+      <div class="impactFoot">
+        <span id="impactState" role="status"></span>
+        <div id="impactActions"></div>
+      </div>
     </dialog>
     <div id="toast" role="status"></div>
   </body>

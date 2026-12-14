@@ -1,0 +1,243 @@
+button.tryEdit {
+  margin: 0 0 18px;
+  border: 1px solid #d6d4c5;
+  background: #fff9db;
+  border-radius: 7px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-height: 46px;
+}
+button.tryEdit:hover {
+  background: #ffed97;
+}
+.tryEdit svg:last-child {
+  margin-left: auto;
+}
+.tryEdit strong {
+  font-weight: 560;
+}
+#impact {
+  max-width: min(965px, 96vw);
+  width: 100%;
+  padding: 0;
+}
+.impactHead,
+.impactFoot {
+  display: flex;
+  padding: 14px 26px;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  justify-content: space-between;
+}
+.impactHead {
+  border-bottom: 1px solid var(--rule);
+}
+#impactTitle {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#impactBody {
+  padding: 24px 30px 10px;
+}
+#impactBody h2 {
+  font-size: 1.75rem;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+#impactBody > p {
+  margin: 9px 0 22px;
+  max-width: 78ch;
+}
+.impactGrid {
+  display: grid;
+  grid-template-columns: 36% 64%;
+  border: 1px solid #deded8;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.impactList {
+  background: var(--desk);
+  border-right: 1px solid var(--rule);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 390px;
+  overflow: auto;
+}
+.impactRow {
+  padding: 12px;
+  text-align: left;
+  justify-content: start;
+  gap: 12px;
+  min-height: 66px;
+  flex-shrink: 0;
+}
+.impactRow:hover {
+  background: #eeeee9;
+}
+.impactRow[aria-pressed="true"] {
+  border-color: #d5d5ce;
+  background: white;
+  box-shadow: 0 1px 2px #1717100d;
+}
+.impactRow > span {
+  display: grid;
+  gap: 4px;
+}
+.impactRow strong {
+  font-weight: 570;
+}
+.impactRow.broken small,
+.impactRow.broken svg:first-child {
+  color: #9d3420;
+}
+.impactRow svg:last-child {
+  margin-left: auto;
+  width: 15px;
+}
+#impactDetail {
+  padding: 23px 26px;
+  max-height: 390px;
+  overflow: auto;
+  min-width: 0;
+}
+#impactDetail h3 {
+  font-size: 1.16rem;
+  margin: 0 0 12px;
+}
+#impactDetail p {
+  margin: 6px 0 14px;
+}
+#impactDetail blockquote {
+  border-left: 3px solid #ffce32;
+  padding: 1px 0 1px 15px;
+  line-height: 1.5;
+  font-size: 1.05rem;
+}
+#impactDetail mark {
+  background: var(--marker);
+}
+#impactDetail > strong,
+.impactProof {
+  font-size: 0.84rem;
+}
+.edge {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  margin: 6px 0;
+}
+.edge b {
+  font-weight: 550;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  background: var(--desk);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+#impact details {
+  margin: 12px 0 0;
+}
+.impactFoot {
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  position: sticky;
+  bottom: 0;
+}
+#impactState {
+  font-size: 0.85rem;
+  color: var(--copy);
+}
+#impactActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.impactProof strong {
+  display: block;
+  margin: 12px 0;
+}
+.impactProof small {
+  display: block;
+  margin-top: 10px;
+}
+#impactSummary {
+  padding: 13px 15px;
+  background: var(--desk);
+  font-size: 0.91rem;
+  margin: 15px 0;
+  border-radius: 6px;
+}
+#compareNote {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  #impactBody,
+  .impactHead,
+  .impactFoot {
+    padding: 14px;
+  }
+  #impactBody h2 {
+    font-size: 1.35rem;
+  }
+  .impactGrid {
+    display: block;
+  }
+  .impactList {
+    max-height: 194px;
+    padding: 5px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .impactRow {
+    min-height: 50px;
+    padding: 7px 9px;
+  }
+  .impactRow > span {
+    gap: 1px;
+  }
+  #impactDetail {
+    padding: 15px;
+    max-height: none;
+  }
+  .impactFoot {
+    gap: 6px;
+  }
+  #impactActions {
+    width: 100%;
+    gap: 4px;
+  }
+  #impactActions button {
+    flex: 1;
+    padding: 6px;
+    font-size: 0.81rem;
+  }
+  #impactState {
+    font-size: 0.78rem;
+  }
+  .edge {
+    gap: 5px;
+  }
+}
+.impactProof pre {
+  background: var(--desk);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#editor .row:last-child {
+  flex-wrap: wrap;
+}

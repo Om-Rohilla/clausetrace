@@ -132,7 +132,9 @@ def run():
             print(title, find("#result .status").inner_text(), flush=True)
         expect(find("#note")).to_have_value("Which statutory rule applies?")
         expect(find("#flag")).to_be_checked()
-        find(".tryEdit").click()
+        expect(find(".tryEdit")).to_be_visible()
+        find("#edit").click()
+        find("#remove").click()
         expect(find("#changes")).to_contain_text(
             "Section 6 and references in Sections 2 and 7"
         )
