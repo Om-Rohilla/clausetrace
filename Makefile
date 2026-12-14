@@ -23,3 +23,6 @@ report:
 
 corpus:
 	sh scripts/corpus.sh
+
+outage:
+	sh scripts/outage.sh
