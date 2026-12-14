@@ -1,0 +1,9 @@
+{"warm_ms":802.2824160289019,"input":329,"output":15}
+{"doc":10,"embedding_ms":214.37983389478177,"graph_ms":175.61625002417713,"tokens":2834,"edges":18,"warnings":["Unresolved ARTICLE 1 in c11.","Unresolved ARTICLE 2 in c19.","Unresolved ARTICLE 3 in c35.","Unresolved Article 2 in c57."]}
+{"doc":12,"embedding_ms":234.477708931081,"graph_ms":132.02762498985976,"tokens":1724,"edges":3,"warnings":[]}
+{"doc":13,"embedding_ms":458.08237500023097,"graph_ms":262.74137501604855,"tokens":4562,"edges":48,"warnings":["Unresolved section 18 in c14.","Unresolved \u00a7 358 in c14."]}
+{"doc":14,"embedding_ms":213.16104102879763,"graph_ms":94.71670805942267,"tokens":1137,"edges":0,"warnings":[]}
+{"doc":15,"embedding_ms":303.2235000282526,"graph_ms":157.9032080480829,"tokens":1200,"edges":12,"warnings":[]}
+{"doc":16,"embedding_ms":327.454415964894,"graph_ms":104.6154999639839,"tokens":2114,"edges":0,"warnings":[]}
+{"doc":17,"embedding_ms":1131.981165963225,"graph_ms":201.88845903612673,"tokens":3676,"edges":8,"warnings":[]}
+{"doc":19,"embedding_ms":295.24691705591977,"graph_ms":217.06904203165323,"tokens":1932,"edges":44,"warnings":[]}

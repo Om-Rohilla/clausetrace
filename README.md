@@ -31,6 +31,10 @@ For a second look at a short agreement, select **Check more passages** below the
 
 Graph expansion scored **55.09%** against **54.33%** dense over 2,091 paired cases. That is 16 more correct answers, or **+0.765 percentage points**. The agreement-level 95% interval touches zero. Evidence retrieval improved while citation recall fell slightly. This prototype still needs human review.
 
+## Which reader runs in the demo?
+
+The hosted workspace uses Qwen 3.5 9B. The original test above used Qwen 2.5 3B. On a **separate development check** with 136 claims from eight agreements, moving to the new reader and instructions increased graph accuracy from 53.68% to 77.94%. With 9B, dense scored 77.21%. Most of the gain came from the reader. It still missed half of the eight contradictions. [See the study, failed candidate and raw results](docs/reader-study.md). After setup and corpus download, run `make study-report` to check these results offline.
+
 ## Verify the headline result without a model
 
 From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.
@@ -52,6 +56,13 @@ cd clausetrace
 make setup
 make test
 make up
+```
+
+The commands above use the original 3B reader. To match the demo, review the [model notices](docs/licenses.md) and use the following in place of `make up` after setup. The verified 9B build uses Ollama's Apple MLX runner. Other platforms may serve different weights for the same tag. The app checks the [studied digest](review_reader.py) and returns an error on mismatch. The default benchmark always uses 3B.
+
+```sh
+ollama pull qwen3.5:9b
+CLAUSETRACE_READER=qwen make up
 ```
 
 Visit [localhost on port 8030](http://127.0.0.1:8030). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.

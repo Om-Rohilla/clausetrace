@@ -11,11 +11,11 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from engine import validate
+from engine import CAP, K, validate
 from graph import digest, units
 
 from .challenge import STAGES
-from .corpus import load
+from .corpus import HASH, load
 from .report import report
 from .run import lines, sha
 
@@ -28,6 +28,10 @@ def require(value, description):
 def audit(path):
     m = json.loads((path / "manifest.json").read_text())
     require(m["split"] == "dev", "This tool only handles development runs")
+    require(
+        m["corpus"] == HASH["dev"] and m["cap"] == CAP and m["k"] == K,
+        "Protocol changed",
+    )
     docs, claims = load("dev")
     selected = docs[STAGES[m.get("stage", "pilot")]]
     require(
@@ -37,7 +41,11 @@ def audit(path):
     for file, h in m["files"].items():
         if file.startswith("models/") and not Path(file).exists():
             continue
-        if file == "challenger.py" and m.get("reader") in ("original", "gemma"):
+        if (
+            file == "challenger.py"
+            and sha(file) != h
+            and m.get("reader") in ("original", "gemma")
+        ):
             file = "benchmark/protocol_v1/challenger.py.txt"
         require(sha(file) == h, "Protocol mismatch " + file)
     texts = dict(selected)
@@ -51,8 +59,15 @@ def audit(path):
         require(d in by and k in claims and a in m["arms"], "Unknown pair")
         require((d, k, a) not in index, "Duplicate claim and arm")
         require(r["version"] == digest(texts[d]), "Source changed")
+        mode, limit = {"dense4": ("dense", 4), "dense8": ("dense", 8)}.get(
+            a, (a, m["k"])
+        )
         require(
-            r["context"] <= m["cap"] and set(r["ids"]) <= by[d].keys(), "Bad context"
+            r["context"] <= m["cap"]
+            and set(r["ids"]) <= by[d].keys()
+            and len(set(r["ids"])) == len(r["ids"]) <= limit
+            and mode == r["mode"],
+            "Bad context",
         )
         require(r["attempts"] == 1 and r["usd"] == 0, "Unexpected cost")
         if r["error"]:
@@ -83,6 +98,12 @@ def audit(path):
             copyfile(path / file, Path(tmp) / file)
         report(Path(tmp))
         summary = json.loads((Path(tmp) / "summary.json").read_text())
+        if (path / "changes.json").exists():
+            require(
+                json.loads((Path(tmp) / "changes.json").read_text())
+                == json.loads((path / "changes.json").read_text()),
+                "Change ledger mismatch",
+            )
         require(
             summary == json.loads((path / "summary.json").read_text()), "Score mismatch"
         )

@@ -43,7 +43,4 @@ accessibility:
 
 .PHONY: study-report
 study-report:
-	$(PY) -m benchmark.reader_audit benchmark/results/dev benchmark/readers/gemma-pilot
-	$(PY) -m benchmark.reader_audit benchmark/results/dev benchmark/readers/qwen-pilot
-	$(PY) -m benchmark.reader_audit benchmark/readers/original-confirmation
-	$(PY) -m benchmark.coverage_audit
+	$(PY) -m benchmark.study_release

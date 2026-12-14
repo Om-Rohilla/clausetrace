@@ -204,3 +204,14 @@ thead {
     margin: 0 3px;
   }
 }
+.study {
+  margin-top: 20px;
+  border-left: 4px solid var(--blue);
+}
+.study table {
+  margin-top: 18px;
+}
+.study td small {
+  display: block;
+  margin-top: 3px;
+}

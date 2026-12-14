@@ -7,3 +7,5 @@
 5. Stop the tunnel before stopping the app. Stop only this project's database with `docker compose stop db` or `docker-compose stop db`. Keep the graph volume for reproduction. The benchmark uses local files under runs and needs the database running for inference.
 
 For a durable pilot, first acquire model rights, a dedicated always-on host, audited TLS and access controls, encrypted storage and a tested retention policy. Budget for compute, monitoring and legal review. None of that infrastructure is included in the free demo.
+
+For the hosted configuration use `CLAUSETRACE_READER=qwen make up` after downloading the specified 9B revision. The original local setup remains available for the released test. The server serializes 9B generation and checks the digest before every call. Verify the export names the expected reader. The rate limit and two in-flight request cap still apply. Avoid running sustained evaluation and a live walkthrough on the same 16 GB host. The MLX runner consumed substantially more memory during hundreds of calls than during a five-check session. Allow time for a cold start after idle periods.

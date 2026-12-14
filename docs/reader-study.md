@@ -21,8 +21,8 @@ ollama pull qwen3.5:9b
 .venv/bin/python -m benchmark.challenge gemma pilot
 .venv/bin/python -m benchmark.challenge qwen pilot
 .venv/bin/python -m benchmark.challenge original confirmation
-# For the last run use the selected reader name, gemma or qwen.
-.venv/bin/python -m benchmark.challenge <reader> confirmation
+# Qwen was selected on the pilot.
+.venv/bin/python -m benchmark.challenge qwen confirmation
 ```
 
 Each run writes a new manifest, per-document overhead, predictions and the original scorer's output under runs/reader-*. Confirm the digest in the manifest because Ollama tags can change. The warm-up call is separate from the timed responses. Inference is local with no model API charge. Electricity and hardware are unpriced.
@@ -71,3 +71,22 @@ Qwen 3.5 9B advanced. On graph retrieval it corrected 13 original errors, introd
 On [twelve fictional checks](../tests/reader_smoke.py) the [original](../benchmark/readers/reader-original.jsonl) passed 11, getting the second sample's deletion duty wrong. [Qwen 3.5](../benchmark/readers/reader-qwen.jsonl) passed all 12, including both cases where the extractor warning requires a person to review the text. It cited both the rule and the exception in the first sample. These are product regressions, excluded from all accuracy calculations. Recreate them with `.venv/bin/python -m tests.reader_smoke qwen`.
 
 Run `make study-report` after setup and corpus download to replay the development scores without making model calls. The original test comparison is verified separately with `make verify`.
+
+## Confirmation and release decision
+
+On eight reserved development agreements, the new reader got **106 of 136** graph answers right. The original got **73 of 136**. Graph macro F1 also increased. This satisfies both selection criteria. The demo now offers the 9B reader. The measured gain applies to this small comparison of model and instruction packages, with the same retrieved passages for each reader. The product's warning logic and optional wider check are separate.
+
+| Reader | Retrieval | Correct | Accuracy | Macro F1 | Citation recall | Mean ms | Rejected |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Qwen 2.5 3B](../benchmark/readers/original-confirmation) | Dense | 74 | 54.41% | .399 | 27.51% | 766 | 1 |
+| Qwen 2.5 3B | Graph | 73 | 53.68% | .394 | 30.05% | 771 | 0 |
+| [Qwen 3.5 9B](../benchmark/readers/qwen-confirmation) | Dense | 105 | 77.21% | .679 | 50.79% | 1,696 | 1 |
+| Qwen 3.5 9B | Graph | 106 | 77.94% | .690 | 51.32% | 1,668 | 1 |
+
+The new reader fixed 35 graph errors and introduced 2, with 99 ties. The gain was 24.26 percentage points, with a paired agreement bootstrap interval of 18.38 to 30.15 points. On dense retrieval the new reader fixed 35 errors, introduced 4 and tied 97 times. Its gain was 22.79 points with an interval of 16.91 to 29.41. Each interval uses 5,000 resamples and seed 42. Only eight agreements contribute independent clusters. Timings reflect separate local runs under different memory pressure.
+
+**What did the graph contribute?** Holding the 9B reader fixed, graph retrieval won twice, lost once and tied 133 times. The difference was +0.735 points with an interval of −1.47 to +2.94. With the original reader, graph lost one and tied 135. On the 63 claims with evidence, retrieval recall was 77.25% dense and 79.63% graph. Every rejection involved an ambiguous party. The reader accounted for most of the accuracy gain.
+
+**Where did it fail?** The 9B graph reader was right on 34 of 55 supported claims, 4 of 8 contradictions and 68 of 73 neutral claims. Of 30 errors, 21 were false neutral answers. Eleven of those 21 had all annotated spans retrieved under the overlap rule. Seven had none and three had only partial coverage. This makes an inconclusive answer especially important to double-check. A larger context alone will leave some errors unresolved. The 90% target remains unmet.
+
+For a future iteration, compare an independent check of neutral predictions with the same extra compute in each arm. Predeclare the decision rule and use fresh agreements. The sample here has already been examined and cannot serve as a new blind test. The 2,091-pair official comparison remains unchanged.

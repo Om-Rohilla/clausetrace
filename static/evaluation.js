@@ -82,3 +82,53 @@ load().catch(() => {
   $("loading").textContent =
     "Could not load the results. Refresh this page or open the full report.";
 });
+
+async function development() {
+  const response = await fetch("/development.json");
+  if (!response.ok) return;
+  const data = await response.json();
+  if (
+    data.split !== "dev" ||
+    data.agreements !== 8 ||
+    data.readers.length !== 2
+  )
+    return;
+  for (const r of data.readers) {
+    const row = node("tr", "");
+    const name = node(
+      "th",
+      r.model.replace("qwen", "Qwen ").replace(":", " ").replace("b", "B"),
+    );
+    name.scope = "row";
+    row.append(name);
+    for (const m of [r.dense, r.graph]) {
+      const cell = node("td", pct(m.accuracy));
+      cell.append(node("small", Math.round(m.accuracy * m.n) + " / " + m.n));
+      row.append(cell);
+    }
+    $("devRows").append(row);
+  }
+  const [first, next] = data.readers;
+  const delta = Math.round(
+    (next.graph.accuracy - first.graph.accuracy) * next.graph.n,
+  );
+  const graphDelta = Math.round(
+    (next.graph.accuracy - next.dense.accuracy) * next.graph.n,
+  );
+  $("devScope").textContent =
+    "Changing the reader with graph retrieval gave " +
+    Math.abs(delta) +
+    (delta >= 0 ? " more" : " fewer") +
+    " correct answers. " +
+    (graphDelta
+      ? "With the 9B reader, adding graph links gave " +
+        Math.abs(graphDelta) +
+        (graphDelta > 0 ? " more" : " fewer") +
+        " correct " +
+        (Math.abs(graphDelta) === 1 ? "answer." : "answers.")
+      : "With the 9B reader, both retrieval methods got the same number right.");
+  $("study").hidden = false;
+}
+development().catch(() => {
+  $("study").hidden = true;
+});

@@ -1,6 +1,6 @@
 # Counsel review · Northstar × Finch
 
-2026-12-14T14:16:05.054Z
+2026-12-14T14:50:01.630Z
 
 SHA-256 1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10
 
@@ -21,7 +21,7 @@ Can we promise deletion except for the copy allowed by §6? Please confirm the p
 > §2. Deletion
 > When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to §6.
 
-§6 · 678–800 · c6 · linked evidence
+§6 · 678–800 · c6 · model citation
 
 > §6. Records
 > The Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to §2.
@@ -35,4 +35,4 @@ c6 → EXCEPTION_TO → c2
 
 c7 → SURVIVES → c6
 
-Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run c1c531618f6d4b8f900e8694e90e6567. For review only.
+Reader qwen3.5:9b. Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run 9c0eeefc9d474668ae6cf5a048a34f1f. For review only.

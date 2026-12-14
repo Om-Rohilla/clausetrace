@@ -65,3 +65,19 @@ def test_coverage_rejects_repeated_rows(tmp_path, monkeypatch):
     monkeypatch.setattr(coverage, "lines", lambda *_: [row] * 4)
     with pytest.raises(ValueError, match="duplicate retrieval"):
         coverage.score(tmp_path)
+
+
+def test_development_table_matches_confirmation_only():
+    from pathlib import Path
+
+    from benchmark.study_release import PUBLIC, aggregate, read
+    from review_reader import QWEN_DIGEST
+
+    data = aggregate()
+    assert data == read(PUBLIC)
+    assert data["split"] == "dev" and data["agreements"] == 8
+    assert [m["model"] for m in data["readers"]] == ["qwen2.5:3b", "qwen3.5:9b"]
+    assert (
+        read(Path("benchmark/readers/qwen-confirmation/manifest.json"))["digest"]
+        == QWEN_DIGEST
+    )

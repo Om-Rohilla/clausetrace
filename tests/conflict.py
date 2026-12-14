@@ -3,7 +3,7 @@
 from dataclasses import asdict
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
 from cases import CHECKS, SAMPLES
 from graph import digest, units

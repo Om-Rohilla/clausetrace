@@ -101,14 +101,46 @@
           </table>
           <p>
             Both arms used the same 123 agreements, 17 claims, BGE seeds,
-            640-token passage budget and local Qwen model. Rejected predictions
-            count as errors. Evidence averages use the 1,188 cases with gold
-            spans. Local compute and electricity are unpriced.
+            640-token passage budget and local Qwen 2.5 3B model. Rejected
+            predictions count as errors. Evidence averages use the 1,188 cases
+            with gold spans. Local compute and electricity are unpriced.
           </p>
           <p>
             The original run took about 99 active minutes on 14 December 2026. A
             host suspension extended elapsed wall time. These scores measure
             inference on fixed claims. They cannot establish legal safety.
+          </p>
+        </section>
+        <section class="metrics study" id="study" hidden>
+          <h2>What happened with a different reader?</h2>
+          <p>
+            Separate development check · 8 agreements, 136 claims per method
+          </p>
+          <p>
+            We selected a new reader on three pilot agreements, then compared
+            both readers on eight other agreements. Each saw the same passages
+            as its counterpart. Compare across a row to see the effect of
+            following links. Compare down a column to see the effect of changing
+            the model and instructions.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Local reader</th>
+                <th scope="col">Dense accuracy</th>
+                <th scope="col">Graph accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="devRows"></tbody>
+          </table>
+          <p id="devScope"></p>
+          <p>
+            The official test above used Qwen 2.5 3B. These smaller development
+            results cannot predict performance on a new agreement.
+            <a
+              href="https://github.com/Om-Rohilla/clausetrace/blob/main/docs/reader-study.md"
+              >Read the study and replay the scores ↗</a
+            >
           </p>
         </section>
       </div>
