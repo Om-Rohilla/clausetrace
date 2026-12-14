@@ -22,3 +22,4 @@ node_modules/
 *.sqlite*
 output/
 .playwright-cli/
+!static/launch.mp4
