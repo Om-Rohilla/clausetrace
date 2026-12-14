@@ -20,3 +20,5 @@ node_modules/
 *.webm
 *.zip
 *.sqlite*
+output/
+.playwright-cli/

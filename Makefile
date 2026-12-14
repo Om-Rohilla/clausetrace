@@ -1,0 +1,22 @@
+PY=.venv/bin/python
+COMPOSE=$(shell command -v docker-compose >/dev/null && echo docker-compose || echo docker compose)
+.PHONY: setup db up test smoke eval-dev eval report
+setup:
+	python3.12 -m venv .venv
+	$(PY) -m pip install -r requirements.txt
+	sh scripts/assets.sh
+	ollama show qwen2.5:3b >/dev/null || ollama pull qwen2.5:3b
+db:
+	$(COMPOSE) up -d db
+up: db
+	$(PY) -m uvicorn app:app --host 127.0.0.1 --port 8030 --no-access-log
+test:
+	$(PY) -m pytest -q
+smoke:
+	$(PY) -m tests.smoke
+eval-dev:
+	$(PY) -m benchmark.run dev
+eval:
+	$(PY) -m benchmark.run test
+report:
+	$(PY) -m benchmark.report
