@@ -37,6 +37,8 @@ def audit(path):
     for file, h in m["files"].items():
         if file.startswith("models/") and not Path(file).exists():
             continue
+        if file == "challenger.py" and m.get("reader") in ("original", "gemma"):
+            file = "benchmark/protocol_v1/challenger.py.txt"
         require(sha(file) == h, "Protocol mismatch " + file)
     texts = dict(selected)
     by = {d: {u.id: u for u in units(text)} for d, text in selected}

@@ -19,18 +19,20 @@ def test_reader_only_sees_excerpt_text_and_neutral_ids(reader):
     excerpt = SimpleNamespace(text="Drawings require insurance.", gold="hidden")
     body = payload(reader, claim, {"c19": excerpt})
     assert "hidden" not in str(body)
-    assert body["format"]["properties"]["cite"]["items"]["enum"] == ["c19"]
+    if reader == "gemma":
+        assert body["format"]["properties"]["cite"]["items"]["enum"] == ["c19"]
     prompt = body["messages"][1]["content"]
     assert claim in prompt and "[c19] Drawings require insurance." in prompt
     assert "EXCEPTION_TO" not in prompt
 
 
-def test_identical_challenger_messages_and_token_caps():
+def test_identical_excerpts_and_token_caps_with_mlx_schema_instructions():
     text = "Files must be returned to the vendor."
     inputs = {u.id: u for u in units(text)}
     a, b = [payload(name, "The vendor can keep files.", inputs) for name in MODELS]
-    for key in ["messages", "format", "options"]:
-        assert a[key] == b[key]
+    assert a["messages"][1] == b["messages"][1] and a["options"] == b["options"]
+    assert b["messages"][0]["content"].startswith(a["messages"][0]["content"])
+    assert "format" not in b and '"cite"' in b["messages"][0]["content"]
     assert b["think"] is False
 
 

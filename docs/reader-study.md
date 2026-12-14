@@ -36,3 +36,7 @@ Each run writes a new manifest, per-document overhead, predictions and the origi
 ```
 
 The audit independently verifies the document groups, source hashes, row uniqueness, paired seeds, matching model input passages, validated source IDs, cost assumptions and regenerated scores. It resamples complete agreements, pairing the new reader's predictions with the original reader's on each retrieval method. The fictional smoke test exercises three-passage retrieval and flags extractor warnings for a reviewer. It includes both built-in agreements and additional cases. These cases are authored regressions, excluded from ContractNLI.
+
+### Runtime amendment before the first 9B score
+
+The Qwen 3.5 MLX runner on this machine returned HTTP 501 during the synthetic warm-up. Homebrew Ollama 0.40.5 lacked its structured output library. No development claims were processed in that attempt. For 9B only, the same JSON fields are requested in plain text with thinking off. The same application validator checks IDs and labels, with no output repair or retries. Gemma used native schema enforcement. This difference further limits attribution to the model alone. The [pre-amendment reader](../benchmark/protocol_v1/challenger.py.txt) is preserved byte for byte for the Gemma pilot and original confirmation manifests. The confirmation group, decision thresholds and evidence budgets are unchanged.

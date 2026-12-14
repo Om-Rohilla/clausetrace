@@ -50,6 +50,13 @@ def payload(model, claim, passages):
         "options": OPTIONS,
     }
     if model == "qwen":
+        # MLX in Homebrew Ollama 0.40.5 returns HTTP 501 for native schemas.
+        # Request the same fields explicitly and keep the strict validator below.
+        body.pop("format")
+        body["messages"][0]["content"] += (
+            ' Use exactly two fields: "cite" (array of zero to four passage IDs such as "c0")'
+            ' and "label" (one of "Entailment", "Contradiction", "NotMentioned"). No Markdown.'
+        )
         body["think"] = False
     return body
 
