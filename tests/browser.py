@@ -133,7 +133,12 @@ def run():
         expect(find("#note")).to_have_value("Which statutory rule applies?")
         expect(find("#flag")).to_be_checked()
         find(".tryEdit").click()
-        expect(find("#changes")).to_contain_text("Section 7")
+        expect(find("#changes")).to_contain_text(
+            "Section 6 and references in Sections 2 and 7"
+        )
+        find("#changes summary").click()
+        expect(find("#changes blockquote")).to_have_count(3)
+        expect(find("#changes")).to_contain_text("solely for statutory recordkeeping")
         expect(find("#field")).not_to_have_value(original)
         assert "§6" not in find("#field").input_value()
         find("#submit").click()
