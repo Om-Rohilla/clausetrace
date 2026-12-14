@@ -1,0 +1,60 @@
+from copy import deepcopy
+
+import pytest
+
+from benchmark.corpus import strip
+from benchmark.specialist.inputs import windows
+from benchmark.specialist.score import ledger, paired, predict
+
+
+def test_windows_preserve_source_order_and_every_token():
+    sizes = {"c10": 120, "c2": 509, "c4": 4}
+    for style in ("single", "packed"):
+        groups = list(windows(list(sizes), sizes, 23, style))
+        assert all(26 + sum(n for _, _, n in w) <= 512 for w in groups)
+        assert [
+            (i, j) for w in groups for i, start, n in w for j in range(start, start + n)
+        ] == [(i, j) for i in ("c2", "c4", "c10") for j in range(sizes[i])]
+        if style == "single":
+            assert all(len(w) == 1 for w in groups)
+
+
+def test_no_annotation_or_identifier_shortcut():
+    raw = {
+        "documents": [
+            {
+                "id": 30,
+                "text": "Restricted copies.",
+                "annotation_sets": [
+                    {"annotations": {"q": {"choice": "Contradiction", "spans": [4]}}}
+                ],
+            }
+        ],
+        "labels": {"q": {"hypothesis": "All copies are allowed."}},
+    }
+    other = deepcopy(raw)
+    other["documents"][0]["annotation_sets"] = [
+        {"annotations": {"q": {"choice": "Entailment", "spans": []}}}
+    ]
+    assert strip(raw) == strip(other)
+    p = {"w1": [0.1, 0.5, 0.4], "w2": [0.3, 0.1, 0.6]}
+    assert predict(p, ["w1", "w2"], 0.5) == 2
+    assert predict(p, ["w1", "w2"], 0.4) == 1
+    assert predict(p, [], 0.5) == 3
+
+
+def test_disagreements_are_paired_per_agreement():
+    dense = {(i, j): (0, 0) for i in range(2) for j in range(17)}
+    graph = {(i, j): (1, i) for i, j in dense}
+    r = paired(dense, graph)
+    assert (r["wins"], r["ties"], r["changed_labels"]) == (17, 17, 34)
+    assert r["interval_pp"] == [0, 100]
+    graph.pop((0, 0))
+    with pytest.raises(ValueError):
+        paired(dense, graph)
+
+
+def test_untrusted_ledger_rejected(tmp_path):
+    (tmp_path / "weighted.jsonl").write_text('{"model":"other"}\n')
+    with pytest.raises(ValueError, match="checkpoint"):
+        ledger(tmp_path, "weighted", set())
