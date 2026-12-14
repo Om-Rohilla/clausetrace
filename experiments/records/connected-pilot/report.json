@@ -1,0 +1,288 @@
+{
+  "stage": "pilot",
+  "arms": {
+    "dense": {
+      "accuracy": 0.7843137254901961,
+      "macro_f1": 0.6900939216728691,
+      "confusion": [
+        [
+          23,
+          3,
+          6,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0
+        ]
+      ],
+      "classes": [
+        32,
+        4,
+        15
+      ],
+      "correct": 40,
+      "total": 51,
+      "invalid": 0,
+      "evidence_n": 36,
+      "recall": 0.7851851851851852,
+      "citation_recall": 0.5444444444444445
+    },
+    "graph": {
+      "accuracy": 0.803921568627451,
+      "macro_f1": 0.7041327041327041,
+      "confusion": [
+        [
+          24,
+          3,
+          5,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0
+        ]
+      ],
+      "classes": [
+        32,
+        4,
+        15
+      ],
+      "correct": 41,
+      "total": 51,
+      "invalid": 0,
+      "evidence_n": 36,
+      "recall": 0.8268518518518518,
+      "citation_recall": 0.5398148148148149
+    }
+  },
+  "paired": {
+    "wins": 1,
+    "losses": 0,
+    "ties": 50,
+    "changed_labels": 1,
+    "delta_pp": 1.9607843137254901,
+    "interval_pp": [
+      0.0,
+      5.88235294117647
+    ]
+  },
+  "changed_inputs": 14,
+  "better_evidence": 3,
+  "corrected_with_better_evidence": 1,
+  "regressed_with_better_evidence": 0,
+  "cited_new_gold": 0,
+  "fresh_calls": 65,
+  "usage": {
+    "ms": 276945.36,
+    "input_tokens": 68818,
+    "output_tokens": 1023
+  },
+  "changes": [
+    {
+      "doc": 3,
+      "key": "nda-11",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c25"
+      ],
+      "recovered": [
+        33
+      ],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 3,
+      "key": "nda-16",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c38"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 3,
+      "key": "nda-2",
+      "dense": "Contradiction",
+      "graph": "Contradiction",
+      "added": [
+        "c25"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 3,
+      "key": "nda-12",
+      "dense": "NotMentioned",
+      "graph": "Entailment",
+      "added": [
+        "c18"
+      ],
+      "recovered": [
+        25
+      ],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 1
+    },
+    {
+      "doc": 3,
+      "key": "nda-17",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c37"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 7,
+      "key": "nda-12",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c21"
+      ],
+      "recovered": [
+        30
+      ],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 7,
+      "key": "nda-7",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c2"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 7,
+      "key": "nda-5",
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c2"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-2",
+      "dense": "Contradiction",
+      "graph": "Contradiction",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-1",
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-12",
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-3",
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-17",
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    },
+    {
+      "doc": 9,
+      "key": "nda-13",
+      "dense": "NotMentioned",
+      "graph": "NotMentioned",
+      "added": [
+        "c42"
+      ],
+      "recovered": [],
+      "lost": [],
+      "cited_recoveries": [],
+      "delta": 0
+    }
+  ],
+  "advance": false
+}

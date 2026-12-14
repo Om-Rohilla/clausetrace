@@ -64,3 +64,7 @@ specialist-report:
 evidence-report:
 	$(PY) -m benchmark.specialist.evidence check benchmark/specialist/records/evidence.json
 	$(PY) -m benchmark.specialist.supplement check benchmark/specialist/records/supplement.json
+
+.PHONY: reading-report
+reading-report:
+	$(PY) -m experiments.reading_score pilot experiments/records/connected-pilot check

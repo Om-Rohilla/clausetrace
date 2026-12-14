@@ -22,3 +22,17 @@ After the README setup and `make corpus`, run the following to obtain new local 
 A blank line in the prompt denotes a gap in source order. Original wording and passage IDs are retained. Neither method sees an earlier answer. Every decision is revalidated using the original label and citation checks. Evidence recall and citation recall are averaged over claims that have supporting spans. A recovered span is counted as cited only if the graph answer's cited text covers at least half of it and the dense input did not meet that threshold. Coverage does not imply a correct interpretation.
 
 Saved records contain source identifiers, input hashes, token counts, validated model responses and timing. They omit contract text. A shared response has no incremental inference tokens or time. Costs are local CPU/GPU time and electricity, unpriced. Model API charges were zero. Other local work can affect elapsed time. This is a reading experiment on saved retrievals. It does not measure live latency, ingestion or indexing. Published scores and website claims remain tied to the original run.
+
+## Pilot result
+
+| 51 claims per method | Dense | Graph |
+|---|---:|---:|
+| Correct | 40 | 41 |
+| Accuracy | 78.43% | 80.39% |
+| Macro F1 | .6901 | .7041 |
+| Retrieved evidence recall | 78.52% | 82.69% |
+| Cited evidence recall | 54.44% | 53.98% |
+
+The graph won once, lost zero times and tied 50 times (+1.96 percentage points, descriptive 95% interval 0 to +5.88 points from only three agreements). Of 14 different requests, three had better evidence coverage. On agreement 3, claim nda-12, the graph recovered span 25 and the answer changed from NotMentioned to Entailment. The model did not cite the newly recovered span in any of the three cases. Changing a passage changed a decision, but direct reliance on the recovered language is unproven.
+
+We made 65 local calls for 102 decisions with no invalid outputs. The fresh calls took 276.95 seconds in total with 68,818 input tokens and 1,023 output tokens. Both methods fell one correct answer short of the existing 9B reader. Citation recall also fell. Reject this instruction and skip confirmation. [Full results](../experiments/records/connected-pilot/report.json) can be audited with `make reading-report`.
