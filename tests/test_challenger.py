@@ -1,0 +1,34 @@
+from types import SimpleNamespace
+
+import pytest
+
+from benchmark.challenge import STAGES
+from challenger import MODELS, payload
+from graph import units
+
+
+def test_two_disjoint_development_groups():
+    indices = list(range(61))
+    assert indices[STAGES["pilot"]] == [0, 1, 2]
+    assert indices[STAGES["confirmation"]] == list(range(3, 11))
+
+
+@pytest.mark.parametrize("reader", MODELS)
+def test_reader_only_sees_excerpt_text_and_neutral_ids(reader):
+    claim = "The vendor must insure sketches."
+    excerpt = SimpleNamespace(text="Drawings require insurance.", gold="hidden")
+    body = payload(reader, claim, {"c19": excerpt})
+    assert "hidden" not in str(body)
+    assert body["format"]["properties"]["cite"]["items"]["enum"] == ["c19"]
+    prompt = body["messages"][1]["content"]
+    assert claim in prompt and "[c19] Drawings require insurance." in prompt
+    assert "EXCEPTION_TO" not in prompt
+
+
+def test_identical_challenger_messages_and_token_caps():
+    text = "Files must be returned to the vendor."
+    inputs = {u.id: u for u in units(text)}
+    a, b = [payload(name, "The vendor can keep files.", inputs) for name in MODELS]
+    for key in ["messages", "format", "options"]:
+        assert a[key] == b[key]
+    assert b["think"] is False
