@@ -1,0 +1,33 @@
+{
+  "split": "dev",
+  "stage": "confirmation",
+  "corpus": "310af7d661d2ab50ee3700169cef524c75f39fb296bbf5a515c229eb0f42e68e",
+  "docs": [
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19
+  ],
+  "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "model": "qwen3.5:9b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 128
+  },
+  "checks": 175,
+  "files": {
+    "benchmark/scope/recheck.py": "6e1ecd048d9b9543b258c21cfaf38b27e091a7e4a6be33a85712935f5e3d842f",
+    "challenger.py": "9d864ccf73ddd7521decaa277f8ac3c484b9b97803d8c2a3c4988a48500f7b10",
+    "engine.py": "cf2f1d107718a01a62935641d7d3d535185655f59ab1c2a0d3a0eddef03037ba",
+    "graph.py": "fa30a7f05aba4e4c1e87732e982a983371a09dc344e859e1921726602a63216d",
+    "review_reader.py": "b3fa04e450bc238b9fbda76c94ade1309ec9a4eb17fe13f6ca52e4a07adfd836",
+    "benchmark/readers/qwen-confirmation/predictions.jsonl": "b650206216b5a9c206bc62d54998b94de7a2c727754d98e1af7321412f95d12e"
+  },
+  "system": "bce0f526c952b847215f18a5e11d9c4f9555632e9a34743bcf13079d67dafb0d"
+}

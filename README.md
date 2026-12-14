@@ -35,6 +35,10 @@ Graph expansion scored **55.09%** against **54.33%** dense over 2,091 paired cas
 
 The hosted workspace uses Qwen 3.5 9B. The original test above used Qwen 2.5 3B. On a **separate development check** with 136 claims from eight agreements, moving to the new reader and instructions increased graph accuracy from 53.68% to 77.94%. With 9B, dense scored 77.21%. Most of the gain came from the reader. It still missed half of the eight contradictions. [See the study, failed candidate and raw results](docs/reader-study.md). After setup and corpus download, run `make study-report` to check these results offline.
 
+## What did the next experiments show?
+
+[Following list introductions and qualifications](docs/scope-study.md) recovered every annotated span on 347 of 515 evidence-bearing development claims, versus 318 for dense. In a separate internal check on eight training agreements, the new traversal scored 104/136 against 105/136 dense. [Automatically rechecking inconclusive answers](docs/neutral-review.md) also reduced accuracy on the larger development group. Neither change shipped to the live reader. Run `make scope-report` after setup and corpus download to replay both studies offline. These experiments leave the original benchmark intact.
+
 ## Verify the headline result without a model
 
 From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.

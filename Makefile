@@ -51,3 +51,5 @@ scope-report:
 	$(PY) -m benchmark.scope.context_report benchmark/scope/records/pairs
 	$(PY) -m benchmark.scope.impact | cmp - benchmark/scope/records/impact.json
 	$(PY) -m benchmark.scope.stability
+	$(PY) -m benchmark.scope.neutral_report benchmark/scope/records/neutral-pilot
+	$(PY) -m benchmark.scope.neutral_report benchmark/scope/records/neutral-confirmation
