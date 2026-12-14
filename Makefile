@@ -30,8 +30,5 @@ outage:
 browser:
 	$(PY) -m tests.browser
 
-launch:
-	$(PY) scripts/launch.py
-
 leakage:
 	$(PY) -m tests.leakage

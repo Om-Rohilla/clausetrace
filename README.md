@@ -2,7 +2,7 @@
 
 Can we promise the customer that every copy will be deleted when the deal ends?
 
-[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Watch the 40-second launch](https://sen-finally-over-lyric.trycloudflare.com/launch.mp4) · [Download the video](https://raw.githubusercontent.com/Om-Rohilla/clausetrace/main/static/launch.mp4) · [Read a real export](docs/example.md)
+[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Read a real export](docs/example.md)
 
 The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
 
@@ -28,7 +28,7 @@ make up
 
 Visit [localhost on port 8030](http://127.0.0.1:8030). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.
 
-To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. To record the fictional case with captions, install FFmpeg with libx264 and run `make launch`. Outputs stay under output/playwright. The browser check reads back the exported file. Its timings are automated and do not measure how fast a person understands an agreement.
+To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. Outputs stay under output/playwright. The browser check reads back the exported file. Its timings are automated and do not measure how fast a person understands an agreement.
 
 ## Reproduce the comparison
 
