@@ -1,0 +1,49 @@
+{
+  "split": "dev",
+  "corpus": "310af7d661d2ab50ee3700169cef524c75f39fb296bbf5a515c229eb0f42e68e",
+  "docs": [
+    3,
+    7,
+    9
+  ],
+  "keys": [
+    "nda-11",
+    "nda-16",
+    "nda-15",
+    "nda-10",
+    "nda-2",
+    "nda-1",
+    "nda-19",
+    "nda-12",
+    "nda-20",
+    "nda-3",
+    "nda-18",
+    "nda-7",
+    "nda-17",
+    "nda-8",
+    "nda-13",
+    "nda-5",
+    "nda-4"
+  ],
+  "arms": [
+    "dense"
+  ],
+  "cap": 640,
+  "k": 12,
+  "files": {
+    "benchmark/scope/prompt.py": "ac370cf7bcb391f9e73c212d0aa0f3b085efddfbd0e3227ae2fae905c1f99695",
+    "engine.py": "cf2f1d107718a01a62935641d7d3d535185655f59ab1c2a0d3a0eddef03037ba",
+    "challenger.py": "9d864ccf73ddd7521decaa277f8ac3c484b9b97803d8c2a3c4988a48500f7b10",
+    "graph.py": "fa30a7f05aba4e4c1e87732e982a983371a09dc344e859e1921726602a63216d",
+    "review_reader.py": "b3fa04e450bc238b9fbda76c94ade1309ec9a4eb17fe13f6ca52e4a07adfd836",
+    "models/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "models/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "model": "qwen3.5:9b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 128
+  }
+}

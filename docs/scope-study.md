@@ -30,3 +30,9 @@ Of 850 development claims, 515 had annotated spans. Complete means every annotat
 | Broad traversal | 77.88% | 348 | 57 | 62 | 40 |
 
 Narrow traversal wins the selection measure. It improved coverage for 40 claims and reduced coverage for 9. Compared with the original graph, it also missed all evidence on three more claims. Broad traversal displaced too much evidence. These are tuning results and say nothing by themselves about answer accuracy. Freeze narrow traversal and the current instructions for the first eight training agreements.
+
+## Separate development diagnostic
+
+The one-hop graph can only retrieve what it links. An uncapped union of all incident links and the twelve dense passages covered 84.82% of annotated evidence on these same 50 development agreements. This is an upper bound on evidence coverage for this frontier, not a fair answer arm or an accuracy ceiling.
+
+To test which links deserve space, score the text at both endpoints together with the frozen BGE model. Compare against the same joint scoring of adjacent pairs. In both controls start from the same twelve dense passages, require a joint score above the sixth dense passage, and allow up to three replacements within the same two caps. Protect the first two seeds and the origin of any accepted link. Keep results separate from the frozen answer comparison, even if this development diagnostic scores better. No additional answer calls and no annotation fields during selection.
