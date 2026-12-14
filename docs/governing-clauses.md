@@ -9,3 +9,21 @@ This retrieval experiment is separate from all answer scores. We inspected relat
 Using the same actual HydraDB links, compare two policies on those first 20 agreements. Both search forward from every retrieved list item to its introduction. Prefer earlier seeds. Also follow continuations in either direction and explicit exception links from the first three seeds. The second policy adds explicit forward references and qualifications near the top. Protect the first two seeds and both link endpoints. Add at most two passages and displace at most two, with the same twelve passages and 640 token cap. With no links, output must be identical to dense. No added document text or answers.
 
 Select by number of completely recovered claims, then mean evidence recall, then prefer the simpler policy. Compare that choice against dense, the original graph, positional neighbors and narrow on the remaining 30 agreements. These documents were already used in previous development work. Report both groups and combined results. Keep every evidence-bearing claim, including those with no match. Resample whole agreements 5,000 times with seed 42. These are exploratory evidence measures only. No modification to the live app, official benchmark or specialist protocol.
+
+## Observed results
+
+Both variants recovered all evidence on 143/205 calibration claims with 80.44% mean recall. The simpler policy won the tie. On the next 30 agreements, it recovered 197/310 complete cases versus 188 for dense and 205 for narrow. Mean recall was 75.17%, 74.18% and 76.42% respectively. The gain over dense in mean recall had an agreement bootstrap interval of −0.51 to +2.84 percentage points.
+
+| All 515 evidence-bearing claims | All spans recovered | No spans recovered | Mean recall |
+|---|---:|---:|---:|
+| Dense | 318 | 58 | 75.49% |
+| Neighbor | 316 | 66 | 74.11% |
+| Original graph | 337 | 52 | 77.61% |
+| Narrow | 347 | 55 | 78.11% |
+| Governing clause | 340 | 61 | 77.27% |
+
+The list policy recovered 34 spans and lost 10 against dense. Following a heading can cost a useful passage even when the edge is real. Standalone list traversal is weaker than narrow. [Detailed changes](../benchmark/specialist/records/evidence.json) give document ID, claim ID, recovered span IDs and lost span IDs. Run `make evidence-report` after setup and corpus download.
+
+## One further development check
+
+Keep narrow's accepted links. Use any remaining allowance of the two replacements for a missing list introduction from a surviving seed. Preserve narrow's additions, their origins and the top three dense passages still present. Never displace more than two dense passages overall. This is a post hoc exploration across the same 50 agreements. Compare with narrow as well as dense and disclose all losses. Any benefit requires independent replication.
