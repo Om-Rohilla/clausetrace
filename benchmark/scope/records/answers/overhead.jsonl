@@ -1,0 +1,9 @@
+{"warm_ms":5693.007374997251,"input":329,"output":15}
+{"doc":34,"embedding_ms":387.2973748948425,"graph_ms":148.99566699750721,"tokens":1932,"edges":9}
+{"doc":86,"embedding_ms":639.4534579012543,"graph_ms":213.65862502716482,"tokens":4241,"edges":10}
+{"doc":87,"embedding_ms":706.5201670629904,"graph_ms":334.135124925524,"tokens":2767,"edges":17}
+{"doc":88,"embedding_ms":550.7946249563247,"graph_ms":185.9202500199899,"tokens":1696,"edges":0}
+{"doc":89,"embedding_ms":1431.130375014618,"graph_ms":458.30266701523215,"tokens":5406,"edges":13}
+{"doc":91,"embedding_ms":417.04041603952646,"graph_ms":184.72629191819578,"tokens":3072,"edges":2}
+{"doc":92,"embedding_ms":373.26166592538357,"graph_ms":289.9498339975253,"tokens":2094,"edges":16}
+{"doc":93,"embedding_ms":130.4668749216944,"graph_ms":119.77954104077071,"tokens":694,"edges":1}

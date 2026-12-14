@@ -44,3 +44,10 @@ accessibility:
 .PHONY: study-report
 study-report:
 	$(PY) -m benchmark.study_release
+
+.PHONY: scope-report
+scope-report:
+	$(PY) -m benchmark.scope.audit benchmark/scope/records
+	$(PY) -m benchmark.scope.context_report benchmark/scope/records/pairs
+	$(PY) -m benchmark.scope.impact | cmp - benchmark/scope/records/impact.json
+	$(PY) -m benchmark.scope.stability

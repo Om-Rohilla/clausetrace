@@ -1,0 +1,397 @@
+[
+  {
+    "doc": 34,
+    "key": "nda-10",
+    "added": [],
+    "delta": -1,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 34,
+    "key": "nda-4",
+    "added": [
+      "c11"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-16",
+    "added": [
+      "c62"
+    ],
+    "delta": 1,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-10",
+    "added": [
+      "c85"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-2",
+    "added": [
+      "c68"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-1",
+    "added": [
+      "c62"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-19",
+    "added": [
+      "c85"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-20",
+    "added": [
+      "c62"
+    ],
+    "delta": 0,
+    "recovered": [
+      72
+    ],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-3",
+    "added": [
+      "c68"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-7",
+    "added": [
+      "c62"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-17",
+    "added": [
+      "c62"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-8",
+    "added": [
+      "c70"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 86,
+    "key": "nda-5",
+    "added": [
+      "c84"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-11",
+    "added": [
+      "c7"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-2",
+    "added": [
+      "c7"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-1",
+    "added": [
+      "c40",
+      "c7"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-17",
+    "added": [
+      "c38",
+      "c41"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-8",
+    "added": [
+      "c24"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 87,
+    "key": "nda-4",
+    "added": [
+      "c7"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-15",
+    "added": [
+      "c59"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-10",
+    "added": [
+      "c59"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-20",
+    "added": [
+      "c60",
+      "c72"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": [
+      34
+    ]
+  },
+  {
+    "doc": 89,
+    "key": "nda-3",
+    "added": [
+      "c72"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-18",
+    "added": [
+      "c59"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-17",
+    "added": [
+      "c60"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-8",
+    "added": [
+      "c72"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-13",
+    "added": [
+      "c60"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 89,
+    "key": "nda-4",
+    "added": [
+      "c59"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-2",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-12",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-3",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-7",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-17",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-13",
+    "added": [
+      "c9"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 91,
+    "key": "nda-4",
+    "added": [],
+    "delta": -1,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 92,
+    "key": "nda-12",
+    "added": [
+      "c25"
+    ],
+    "delta": 0,
+    "recovered": [
+      36
+    ],
+    "lost": []
+  },
+  {
+    "doc": 92,
+    "key": "nda-18",
+    "added": [
+      "c25"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 92,
+    "key": "nda-7",
+    "added": [
+      "c24"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  },
+  {
+    "doc": 92,
+    "key": "nda-13",
+    "added": [
+      "c23"
+    ],
+    "delta": 0,
+    "recovered": [],
+    "lost": []
+  }
+]

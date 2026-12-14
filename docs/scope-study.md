@@ -64,3 +64,29 @@ On the 515 evidence-bearing development claims, narrow traversal recovered all a
 - Agreement 33, nda-8. The list item at c39 led back to a general exclusions heading at c36. That displaced c25, the introductory disclosure language. A real structural link can be unhelpful for the current statement.
 
 Both examples concern the supplied evidence. No classification win or loss is inferred from either example.
+
+## Decision on the 136 paired training claims
+
+**Keep the deployed retriever.** In this internal check, the new traversal lost one net answer and had lower macro F1. The original official result and working demo remain unchanged. The comparison includes all 272 new predictions on training agreements 34, 86, 87, 88, 89, 91, 92 and 93, each with 17 claims. This group differs from the previous eight development agreements. It cannot support a comparison of graph versions across experiments.
+
+| Measure | Dense | Narrow graph |
+|---|---:|---:|
+| Correct | 105 / 136 | 104 / 136 |
+| Exact accuracy | 77.21% | 76.47% |
+| Macro F1 | .6993 | .6918 |
+| Evidence recall on 82 claims | 82.05% | 82.46% |
+| Citation recall on 82 claims | 57.42% | 54.98% |
+| Malformed / ambiguous party | 2 / 2 | 1 / 2 |
+| Mean answer time | 2,983 ms | 3,176 ms |
+| Median / p95 | 3,126 / 5,424 ms | 3,333 / 5,483 ms |
+| Model input / output tokens | 128,107 / 2,067 | 127,773 / 2,060 |
+
+The graph won once, lost twice and tied 133 times. The observed −0.735 point difference has an agreement bootstrap interval of −2.94 to +1.47 points. All invalid answers counted as incorrect. The common embedding pass took 4.64 seconds and graph construction took 1.94 seconds, about 34 and 14 ms per claim respectively. Model warm-up took 5.69 seconds. Total elapsed time was about 852 seconds, including other local activity during the run. Both arms had zero API fees. Machine time and electricity were unpriced.
+
+### Were the changes really caused by traversal?
+
+Reconstructing each pair of model requests found 99 identical inputs and 37 different inputs. Both losses came on identical requests (34, nda-10 and 91, nda-4). Even with temperature zero, the runner issued different labels. The single win (86, nda-16) had different inputs and a malformed dense response. It is weak evidence of better reasoning. On 86, nda-20, the graph recovered a list introduction but the model still returned NotMentioned. No pairs were removed or re-scored.
+
+For comparison the prior 9B development confirmation had 96 identical inputs, including one win and one loss. The other 40 had different inputs and one win. Treat small deltas cautiously. In a future independent study, predeclare repeated inference or explicitly share a single decision for byte-identical inputs, with separate latency accounting. The current ledgers keep both original calls.
+
+[Manifest and predictions](../benchmark/scope/records/answers) · [Full matrices and costs](../benchmark/scope/records/summary.json) · [Recovered and lost spans](../benchmark/scope/records/changes.json). Run `make scope-report` for offline verification including the reconstructed inputs and the retrieval diagnostics.
