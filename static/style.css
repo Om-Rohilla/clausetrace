@@ -1053,3 +1053,63 @@ li {
     transition: none !important;
   }
 }
+#compact {
+  display: none;
+}
+@media (max-width: 1030px) {
+  .navigation {
+    width: 100%;
+    gap: 8px;
+  }
+  #checks {
+    display: none;
+  }
+  #compact {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    max-width: 280px;
+    background: var(--ice);
+    color: #2046bd;
+    font-size: 14px;
+    padding: 8px 6px;
+  }
+  .saved {
+    margin-left: auto;
+  }
+  nav button > svg {
+    display: inline;
+  }
+}
+@media (max-width: 560px) {
+  .navText {
+    display: none;
+  }
+  nav button {
+    padding: 6px;
+    gap: 4px;
+  }
+  .saved,
+  .navigation {
+    gap: 4px;
+  }
+  #compact {
+    font-size: 13px;
+  }
+  #flagged {
+    padding-inline: 6px;
+  }
+  #guide {
+    padding-inline: 6px;
+  }
+  #searchbar {
+    margin-inline: 10px;
+    gap: 1px;
+  }
+  #find {
+    width: 100px;
+  }
+  #searchbar button {
+    padding: 4px;
+  }
+}

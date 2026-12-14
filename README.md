@@ -6,11 +6,13 @@ Can we promise the customer that every copy will be deleted when the deal ends?
 
 The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
 
+![Agreement reader and linked evidence for the fictional Northstar NDA](docs/workspace.png)
+
 ## Try it
 
-1. Open Northstar × Finch. Select the deletion rule in §2 and follow its exception to §6. Check the continuing duty in §7.
+1. Open Northstar × Finch. Use the magnifier to find a phrase, or select the deletion rule in §2 and follow its exception to §6. Check the continuing duty in §7.
 2. Expand **Compare retrieval**. The model saw three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
-3. Flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
+3. Choose **Counsel note**, flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
 4. Select **Edit a copy**, remove the records exception and its references, then run the check. The app ingests a new version. Compare the two results and return to the original from the agreement menu.
 5. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
 

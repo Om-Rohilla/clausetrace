@@ -56,6 +56,29 @@ def run():
             "s",
             flush=True,
         )
+        original = find("#reader").text_content()
+        find("#search").click()
+        find("#find").fill("Recipient")
+        expect(find("mark.hit")).to_have_count(1)
+        find("#next").click()
+        expect(find("#matches")).to_contain_text("2 /")
+        find("#prev").click()
+        find("#find").fill("missing-term-421")
+        expect(find("#matches")).to_have_text("No matches")
+        find("#clear").click()
+        assert find("#reader").text_content() == original
+        find("#plus").click()
+        expect(find("#reset")).to_have_text("110%")
+        find("#minus").click()
+        expect(find("#reset")).to_have_text("100%")
+        find("#guide").click()
+        expect(find("#guideDialog")).to_be_visible()
+        page.keyboard.press("Escape")
+        find("#flagged").click()
+        expect(find(".savedItem")).to_have_count(1)
+        find(".savedItem").click()
+        find("#toNote").click()
+        expect(find("#note")).to_be_focused()
         find("summary").click()
         expect(find("details")).to_contain_text("EXCEPTION_TO")
         find("summary").click()
@@ -114,6 +137,16 @@ def run():
         expect(mobile.locator(".selected")).to_be_in_viewport()
         mobile.locator("#back").click()
         expect(mobile.locator("h1")).to_be_in_viewport()
+        mobile.locator("#compact").select_option("1")
+        expect(mobile.locator("#result .status")).to_have_text("Supported")
+        for width in [320, 375, 768, 851, 1024, 1040, 1280, 1536]:
+            page.set_viewport_size({"width": width, "height": 800})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
+                width
+            )
+            assert page.locator("nav").evaluate("n=>n.scrollWidth<=n.clientWidth+1"), (
+                width
+            )
         assert not errors, errors
         browser.close()
         print("Browser flow passed", URL)

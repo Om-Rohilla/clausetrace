@@ -19,7 +19,9 @@
         ><span id="kind"></span>
       </div>
       <div class="tools">
-        <button id="paste" class="outline" data-icon="plus">Paste NDA</button>
+        <button id="paste" disabled class="outline" data-icon="plus">
+          Paste NDA
+        </button>
         <button id="export" class="primary" data-icon="download" disabled>
           Export handoff
         </button>
@@ -33,13 +35,16 @@
             <span id="counter"></span>
           </div>
           <progress id="progress" aria-label="Checks run"></progress>
+          <select id="compact" aria-label="Select a review check"></select>
           <div id="checks"></div>
-          <button id="custom" data-icon="plus">New claim</button>
+          <button id="custom" disabled data-icon="plus">New claim</button>
           <div class="saved">
-            <button id="flagged" data-icon="flag">
-              Flagged <span id="flagCount">0</span>
+            <button id="flagged" aria-label="Flagged findings" data-icon="flag">
+              <span class="navText">Flagged</span> <span id="flagCount">0</span>
             </button>
-            <button id="guide" data-icon="help">Review guide</button>
+            <button id="guide" aria-label="Review guide" data-icon="help">
+              <span class="navText">Review guide</span>
+            </button>
           </div>
         </div>
         <div class="navbottom">
@@ -53,6 +58,7 @@
           <div class="actions">
             <button
               id="search"
+              disabled
               data-icon="search"
               aria-label="Find in agreement"
               title="Find in agreement"

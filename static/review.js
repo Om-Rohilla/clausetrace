@@ -72,10 +72,14 @@ function notify(msg) {
   toast = setTimeout(() => ($("toast").textContent = ""), 3500);
 }
 function menu() {
+  $("paste").disabled = $("custom").disabled = false;
   $("case").replaceChildren(
     ...docs.map((d, i) => new Option(d.name, i, false, i === doc)),
   );
   $("kind").textContent = doc < 2 ? "Sample NDA" : "Session copy";
+  $("compact").replaceChildren(
+    ...checks.map(([title], i) => new Option(title, i, false, i === check)),
+  );
   $("checks").replaceChildren(
     ...checks.map(([title], i) => {
       const b = button(title, () => {
@@ -182,6 +186,11 @@ function prepare(r, claim) {
     : r.unclear
       ? r.ids
       : r.cite;
+  const permission =
+    limited &&
+    r.by[limited.src].text.match(
+      /\bmay (?:retain|keep|maintain|preserve) [^.;\n]{3,115}?(?= as an exception to|\.|;|$)/i,
+    );
   r.reason =
     r.warnings[0] ||
     (r.error
@@ -189,7 +198,9 @@ function prepare(r, claim) {
       : r.label === "NotMentioned"
         ? "The passages inspected do not settle this claim. Silence does not grant permission."
         : limited
-          ? "The recipient can keep a copy under the conditions below. A promise to delete every copy would overlook that exception."
+          ? permission && /recipient may/i.test(r.by[limited.src].text)
+            ? "The recipient " + permission[0] + "."
+            : "A promise to delete every copy would overlook the retention exception."
           : r.label === "Entailment"
             ? "The cited wording supports this claim within the conditions stated below."
             : "The cited wording conflicts with the claim as written.");
@@ -336,13 +347,10 @@ function render(r) {
     block.append(quote(r.by[id], "Continuing duty"));
   if (r.supplement.length)
     block.append(
-      el(
-        "small",
-        "The continuing duty is a follow-up link outside the model input.",
-      ),
+      el("small", "The model did not see the follow-up on continuing duties."),
     );
   out.append(block, inspect(r));
-  $("toNote").disabled = false;
+  $("search").disabled = $("toNote").disabled = false;
   $("counsel").hidden = false;
   progress();
   $("note").value = r.note;
@@ -390,7 +398,7 @@ async function run() {
   const d = docs[doc],
     claim = checks[check][1];
   if (!$("searchbar").hidden) $("clear").click();
-  $("toNote").disabled = true;
+  $("search").disabled = $("toNote").disabled = true;
   $("findings").scrollTop = 0;
   if (matchMedia("(max-width:850px)").matches) window.scrollTo(0, 0);
   if (states.has(key())) return render(states.get(key()));
@@ -400,7 +408,12 @@ async function run() {
   $("anchor").textContent = "";
   $("export").disabled = $("edit").disabled = $("counsel").hidden = true;
   $("result").replaceChildren(
-    el("h1", checks[check][0]),
+    el(
+      "h1",
+      check === 0
+        ? "Can we promise to delete every copy when the deal ends?"
+        : checks[check][0],
+    ),
     el("p", claim),
     el("p", "Checking clauses and following references…", "status"),
   );
@@ -411,7 +424,11 @@ async function run() {
       body: JSON.stringify({ claim, text: d.text }),
       signal: AbortSignal.timeout(85000),
     });
-    const data = await response.json();
+    const data = await response
+      .json()
+      .catch(() => ({
+        detail: "The service did not return a finding. Retry shortly.",
+      }));
     if (token !== generation) return;
     if (!response.ok)
       throw new Error(
@@ -429,7 +446,9 @@ async function run() {
       el(
         "p",
         navigator.onLine
-          ? error.message
+          ? error.name === "TimeoutError"
+            ? "This review timed out. Retry when the service is available."
+            : error.message
           : "You’re offline. Reconnect to check the agreement.",
       ),
       button("Retry", () => run(), "link"),
@@ -495,6 +514,10 @@ $("entry").onsubmit = (e) => {
       }) - 1;
   }
   $("editor").close();
+  run();
+};
+$("compact").onchange = (e) => {
+  check = Number(e.target.value);
   run();
 };
 $("case").onchange = (e) => {
