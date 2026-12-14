@@ -3,56 +3,158 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClauseTrace · Agreement review</title>
     <link rel="icon" href="/mark.svg" />
-    <title>ClauseTrace · NDA review</title>
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/review.js"></script>
   </head>
   <body>
     <header>
       <div class="brand">
-        <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
-          <path fill="#9dede0" d="M3 1h24v7H10v16h17v7H3z" />
-          <path fill="#fff" d="M14 12h13l-5 4 5 4H14z" /></svg
-        >ClauseTrace
+        <img src="/mark.svg" alt="" width="34" height="34" />ClauseTrace
       </div>
-      <select id="case" aria-label="Agreement"></select>
+      <div class="case-area">
+        <span class="crumb">Agreements</span><span class="slash">/</span>
+        <select id="case" aria-label="Agreement"></select
+        ><span id="kind"></span>
+      </div>
       <div class="tools">
-        <button id="paste">Paste NDA</button
-        ><button id="export" disabled>
-          Export handoff <span aria-hidden="true">↓</span>
+        <button id="paste" class="outline" data-icon="plus">Paste NDA</button>
+        <button id="export" class="primary" data-icon="download" disabled>
+          Export handoff
         </button>
       </div>
     </header>
-    <nav aria-label="Review checks">
-      <div id="checks"></div>
-      <button id="custom">+ New claim</button>
-    </nav>
     <main>
-      <section class="review" aria-label="Finding">
-        <div id="result" aria-live="polite">Opening the agreement…</div>
-        <section id="counsel" hidden>
-          <div class="row">
-            <label for="note">Question for counsel</label
-            ><label class="flag"
-              ><input type="checkbox" id="flag" /> Flag for review</label
-            >
+      <nav aria-label="Review checks">
+        <div class="navigation">
+          <div class="row queueTitle">
+            <h2>Review checks</h2>
+            <span id="counter"></span>
           </div>
-          <textarea id="note" rows="3" maxlength="1800"></textarea>
-          <small>Notes stay in this tab. Export before closing.</small><small>Research demo · <a href="/qwen-license.txt" target="_blank" rel="noopener">Qwen 2.5 license</a> · <a href="/Notice.txt" target="_blank" rel="noopener">Notice</a></small>
-        </section>
-      </section>
+          <progress id="progress" aria-label="Checks run"></progress>
+          <div id="checks"></div>
+          <button id="custom" data-icon="plus">New claim</button>
+          <div class="saved">
+            <button id="flagged" data-icon="flag">
+              Flagged <span id="flagCount">0</span>
+            </button>
+            <button id="guide" data-icon="help">Review guide</button>
+          </div>
+        </div>
+        <div class="navbottom">
+          <div data-icon="shield">Evaluation workspace</div>
+          <small>Public or synthetic text only</small>
+        </div>
+      </nav>
       <section class="source" aria-label="Source agreement">
         <div class="row bar">
-          <span id="sourceName">Agreement</span
-          ><button id="edit">Edit a copy</button>
+          <h2 data-icon="file">Agreement</h2>
+          <div class="actions">
+            <button
+              id="search"
+              data-icon="search"
+              aria-label="Find in agreement"
+              title="Find in agreement"
+            ></button>
+            <button id="edit" disabled data-icon="edit">Edit a copy</button>
+          </div>
+        </div>
+        <div id="searchbar" hidden>
+          <input
+            id="find"
+            type="search"
+            aria-label="Search agreement"
+            placeholder="Find a phrase"
+          /><span id="matches"></span>
+          <button data-icon="up" aria-label="Previous match" id="prev"></button>
+          <button data-icon="down" aria-label="Next match" id="next"></button>
+          <button data-icon="x" id="clear" aria-label="Close search"></button>
         </div>
         <div id="reader" tabindex="0" aria-label="Original text"></div>
         <div class="row foot">
           <span id="anchor"></span><button id="back">Back to finding ↑</button>
+          <div class="actions zoom">
+            <button
+              id="minus"
+              aria-label="Decrease text size"
+              data-icon="minus"
+            ></button
+            ><button id="reset" title="Reset text size">100%</button
+            ><button
+              id="plus"
+              aria-label="Increase text size"
+              data-icon="plus"
+            ></button>
+          </div>
+        </div>
+      </section>
+      <section class="review" aria-label="Finding">
+        <div class="row bar">
+          <h2 data-icon="trace">Claim review</h2>
+          <button id="toNote" data-icon="note" disabled>Counsel note</button>
+        </div>
+        <div id="findings">
+          <div id="result" aria-live="polite">
+            Opening the sample agreement…
+          </div>
+          <section id="counsel" hidden>
+            <div class="row">
+              <label for="note">Question for counsel</label
+              ><label class="flag"
+                ><input type="checkbox" id="flag" /> Flag for review</label
+              >
+            </div>
+            <textarea id="note" rows="4" maxlength="1800"></textarea>
+            <div class="row">
+              <small>Saved in this tab until reload</small
+              ><button id="copy" data-icon="copy">Copy note</button>
+            </div>
+          </section>
         </div>
       </section>
     </main>
+    <dialog id="guideDialog" aria-labelledby="guideTitle">
+      <div class="row">
+        <h2 id="guideTitle">How to review a claim</h2>
+        <button class="close" aria-label="Close guide">×</button>
+      </div>
+      <ol>
+        <li>
+          Choose a check or write a claim. Each check runs when you open it.
+        </li>
+        <li>
+          Select an evidence passage to read the original. The active passage is
+          highlighted. Follow-up links provide context outside the model input.
+        </li>
+        <li>
+          Use <b>Edit a copy</b> to try a change without losing your first
+          review. Compare the findings before sending a question to counsel.
+        </li>
+        <li>
+          Flag the finding, edit your question and export the selected claim.
+          Use the Flagged list to return to saved questions.
+        </li>
+      </ol>
+      <p>
+        Silence does not grant permission. An exact quote can still be
+        misunderstood. Check the agreement with counsel.
+      </p>
+      <small
+        >Research use only ·
+        <a href="/qwen-license.txt" target="_blank" rel="noopener"
+          >Qwen license</a
+        >
+        · <a href="/Notice.txt" target="_blank" rel="noopener">Notice</a></small
+      >
+    </dialog>
+    <dialog id="savedDialog" aria-labelledby="savedTitle">
+      <div class="row">
+        <h2 id="savedTitle">Flagged for review</h2>
+        <button class="close" aria-label="Close flagged list">×</button>
+      </div>
+      <div id="savedList"></div>
+    </dialog>
     <dialog id="editor">
       <form id="entry">
         <div class="row">
