@@ -1,39 +1,79 @@
-# ClauseTrace demo
+# ClauseTrace · What breaks if we delete one clause?
 
-Start at the [overview](https://sen-finally-over-lyric.trycloudflare.com/overview.html) in a clean tab. Use a desktop window and keep the lower left of the paper clear for your camera. Record your own screen, face and voice. Use fictional text throughout. The public URL is temporary. Keep the host awake and confirm the link before sharing.
+Open the [live demo](https://sen-finally-over-lyric.trycloudflare.com/overview.html). Use Northstar × Finch, a fictional NDA. The public link is temporary. Keep the host awake. A local copy starts at `http://127.0.0.1:8030/overview.html` after [setup](../README.md#run-locally).
 
-## Opening · 15 seconds
+## Technical walkthrough · 3 minutes 40 seconds
 
-Select **Open sample review**. Point to Section 2, then select Section 6.
+### 0:00–0:13 · Open sample review
 
-> A customer wants us to promise that every copy will be deleted. I’d like to say yes. But there’s a line in the records section I’d want our lawyer to see first.
+> I’m Om Rohilla. A customer wants me to promise we’ll delete every copy of their data when the deal ends. I’m going to try making that promise in ClauseTrace.
 
-## Walkthrough · 60 to 90 seconds
+### 0:13–0:31 · Select Sections 2, 6 and 7
 
-**First 20 seconds** — Select the deletion rule, the records exception and then the continuing duty. Return to the finding on a phone.
+> Section two sounds like a yes, until you get to “subject to section six.” Finch can keep one encrypted archive for statutory recordkeeping. Section seven says confidentiality continues for that copy. So I wouldn’t send that promise yet.
 
-> Section 2 says to delete the copies, subject to Section 6. Finch can keep one encrypted archive for statutory recordkeeping. That last row is a follow-up for me. The model cited the first two sections. I can also check the original wording.
+### 0:31–0:48 · Compare passages
 
-**Next 20 seconds** — Open **Compare passages**. Point to both lists, then the direction of the stored link. Close the comparison.
+> These lists start with the same search. On the left, similarity missed the exception. On the right, following links in HydraDB brought section six into the three passages Qwen read. Section seven dropped out. I show it separately for the reviewer.
 
-> The similarity search missed the exception. SelfGraph extracted the reference. HydraDB let me follow it back to the records clause before Qwen read the passages. With only three slots, the continuing duty dropped out. I bring that back separately for a human to check.
+### 0:48–1:08 · What changes without Section 6?
 
-**Next 15 seconds** — Choose **What changes without Section 6?** Show the proposed removals, then **Run check**. Read the two actual results. Return to Northstar using the agreement selector.
+> The customer asks us to strike section six. Look what breaks. Section two still points to it. So does section seven. But why is section three here? I never touched it. Section seven connects the archive to the confidentiality rule in section three. That’s the part I’d want someone to check.
 
-> I can test an edit without changing the original. I’ve also removed the references that would point to a missing section. Here are the two versions and the evidence for each.
+### 1:08–1:28 · How HydraDB traced this edit
 
-**Final 15 seconds** — Open **Counsel note**, flag the finding and type the question. Download Markdown and open the file.
+> SelfGraph runs my extractor on each version. I query HydraDB and follow the links in either direction in Python. Five links before, one after. A text scan finds the broken references. The stored path brings section three back for review.
 
-> Which law requires this copy, and when can we destroy it? That’s the question I’d take to counsel. The note includes the quotes and the document fingerprint. Nothing gets emailed automatically.
+### 1:28–1:41 · Preview reference edits, then select Section 7
 
-If a verdict differs from rehearsal, describe the actual result. Never claim a change if the two reads agree. If a conflict needs review, show that warning.
+> Now the references are gone. Read the new section seven. We’ve taken out the words limiting confidentiality to the archived copy. Did we mean to do that?
 
-## Research caveat
+### 1:41–1:56 · Run check on copy
 
-Open [Evaluation](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html). For a longer technical recording show the [extractor and query](../graph.py), [reconnection proof](proof.md), and run `make verify`.
+> I’ll run the same claim on the revised copy. The original contradicts the promise. The revision supports it. Each version has its own fingerprint. That change in the answer still leaves a question about scope.
 
-> On 2,091 claims, the graph got 16 more answers right. It helped 37 times and hurt 21 times. The interval reaches zero. The official run used Qwen 2.5 3B. The 77.94% number comes from a separate 9B development check on only eight agreements. A person still has to verify the contract.
+### 1:56–2:18 · Prepare counsel note and open the download
 
-## Backup
+> I’m flagging this for counsel. Can we drop the archive exception? Which duties should survive? Here’s the file I just downloaded. It includes my question, the source wording and both document fingerprints. The reviewer can trace each link back to the words that triggered it.
 
-Open the [recorded fictional example](https://sen-finally-over-lyric.trycloudflare.com/example.html) before recording and keep it in a separate tab. If inference fails, show the failure and say “I’m switching to a saved Northstar response.” Show the recorded citations and [sample export](example.md). If the tunnel expires, use the local server at `http://127.0.0.1:8030/overview.html` and identify it as local. Do not claim the backup is live.
+### 2:18–2:29 · Citation checks in engine.py
+
+> The model once gave me a whole passage instead of a citation ID. I now verify IDs and source text. Interpretation can still fail.
+
+### 2:29–2:51 · Evaluation, graph win and loss, evidence
+
+> I tested seventeen claims on each of 123 agreements. Same Qwen 2.5 3B model, same passage budget. The graph got sixteen more answers right. It helped 37 times and hurt 21. Here it missed a notice requirement. Evidence retrieval improved a little. Citation recall slipped.
+
+### 2:51–3:00 · Replay the saved predictions
+
+> Make verify checks the counts. We gained about three quarters of a percentage point. The interval reaches zero.
+
+### 3:00–3:12 · Separate development check
+
+> Our 9B demo reader scored 106 against 105 on eight development agreements. Most of that improvement came from changing the reader.
+
+### 3:12–3:31 · Proposed buying test
+
+> I’d pilot twenty NDAs privately with legal operations. I’d measure missed exceptions, citation quality and time to an accepted note. At ninety-nine dollars a month and sixty dollars an hour, break-even takes about five minutes saved per agreement.
+
+### 3:31–3:40 · Return to the sample
+
+> That’s a hypothesis. Try deleting section six yourself, follow the links, and check the predictions in the public repo.
+
+## Separate launch take · 42 seconds
+
+| Time | Screen | Suggested words |
+| --- | --- | --- |
+| 0:00–0:08 | Open Northstar, click Section 2 | A customer asks if every copy of their data will be deleted. This line sounds like a yes. |
+| 0:08–0:16 | Section 6 | But look at “subject to section six.” One encrypted archive can stay for statutory recordkeeping. |
+| 0:16–0:21 | Section 7 | And that copy still has to stay confidential. |
+| 0:21–0:32 | Counsel note, flag and download | ClauseTrace follows those links with HydraDB. Here’s what I’d ask counsel. Which law requires the archive, and how long can we keep it? |
+| 0:32–0:37 | Downloaded note | The question and the exact wording travel together. |
+| 0:37–0:42 | Overview | Try the sample. See what breaks when you remove that exception. |
+
+## Evidence and fallbacks
+
+- [Actual revision export](revision.md) · [Graph trace and control](impact.md) · [Extractor and query](../graph.py) · [Persistence check](proof.md) · [Citation verifier](../engine.py)
+- [Official results](../benchmark/REPORT.md) · [Separate reader study](reader-study.md) · [Proposed pilot](pilot.md)
+- For a live retake, describe the actual labels. If the service fails, identify the [saved example](https://sen-finally-over-lyric.trycloudflare.com/example.html) as a recorded response. It covers the original finding only.
+- Use your own face and voice for the technical presentation. Check the current organizer requirements before sharing either video.
