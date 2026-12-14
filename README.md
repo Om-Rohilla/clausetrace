@@ -1,47 +1,58 @@
 # ClauseTrace
 
-Can we promise the customer that every copy will be deleted when the deal ends?
+**What else changes when you delete one clause from an NDA?**
 
-ClauseTrace helps deal teams check a promise against a non-disclosure agreement. Remove one records exception in a fictional NDA. Two references break, and a third section needs a second look. Follow the links, compare a proposed edit and prepare a question for counsel with the original wording.
+A customer wants every copy of their data deleted. The agreement lets the recipient keep one encrypted archive. Strike that exception and two references break. An unchanged confidentiality clause also needs review. ClauseTrace shows the path to it and gives you the exact wording to take to counsel.
 
-[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com/overview.html) · [Explore the comparison](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html) · [Read the revision export](docs/revision.md)
+[Open the live demo](https://sen-finally-over-lyric.trycloudflare.com/overview.html) · [Download the 65-second tour](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-demo.mp4) · [Read the example handoff](docs/revision.md) · [Inspect the benchmark](benchmark/REPORT.md)
 
-The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
+Use fictional or public English text only. The demo runs through a temporary Cloudflare tunnel. The [illustrated walkthrough](docs/hackathon-demo.md) and local checks below work independently of that host.
 
-![Review of the references left behind after removing Section 6](docs/missing.png)
-
-**[Follow the change through HydraDB](docs/impact.md)** · Select **What changes without Section 6?** in the sample. Open Section 3 to see how an unchanged clause connects through Section 7. Run `make impact-proof` after database setup to remove that link and see the follow-up disappear.
+![Deleting Section 6 leaves two broken references and brings Section 3 into review](docs/missing.png)
 
 ## Try it
 
-Start at `/overview.html` for the hackathon. The workspace remains at `/`, the report at `/evaluation.html` and a saved response at `/example.html`. [Recording walkthrough](docs/hackathon-demo.md).
+1. Choose **Open sample review**. Read Section 2’s deletion rule and the Section 6 exception. **Compare passages** shows how following a link brought the exception into the model’s reading window.
+2. Choose **What changes without Section 6?** Sections 2 and 7 still mention the deleted text. Select **Section 3**. Section 7 connects it to Section 6, even though Section 3 was never edited.
+3. Select **Preview reference edits**. The dangling references disappear. Does the new Section 7 extend confidentiality beyond the archived copy? Choose **Run check on copy**, then **Prepare counsel note** to flag that question and export both versions’ evidence.
 
-![Agreement reader and linked evidence for the fictional Northstar NDA](docs/workspace.png)
+[Full reader guide](docs/guide.md) · [How the graph works](docs/architecture.md) · [What a pilot would measure](docs/pilot.md)
 
-1. Choose **Open sample review** for Northstar × Finch. Use the magnifier to find a phrase, or select the deletion rule in Section 2 and follow its exception to Section 6. Check the continuing duty in Section 7.
-2. Expand **Compare passages**. The first check on this short agreement used three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
-3. Choose **What changes without Section 6?** Inspect both broken references and Section 3. **Preview reference edits** shows how the continuing duty changes. **Run check on copy** compares both versions. Choose **Prepare counsel note**, flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
-4. Return to Northstar in the agreement selector. Choose **Run all 5 checks**. The summary reuses completed checks in the tab, then checks each remaining statement in turn. Open a row to read its evidence or download all five notes together. A pause preserves completed findings. Custom claims stay separate.
-5. For your own change, select **Edit a copy**, change a numbered clause, then choose **Preview impact**. You can go back to the draft or check it as a new version.
-6. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
+## Reproduce the graph result without a language model
 
-For a second look at a short agreement, select **Check more passages** below the comparison. The wider check reads up to twelve passages. It keeps your first result, flags and notes. A disagreement changes the finding to **Needs review**. Both checks appear in the export. Agreements with more than twelve passages start at the wider limit automatically. The 640-token evidence cap still applies.
+With Python 3.12, Make, OpenSSL and Docker Compose installed and Docker running, start in a fresh clone.
 
-**How it works** explains each status. Press Tab on entry to skip to the finding. On a phone, tap a quote and use **Back to finding** to return. **Clear session** discards in-tab notes and resets the sample after confirmation.
+```sh
+git clone https://github.com/Om-Rohilla/clausetrace.git
+cd clausetrace
+make graph-demo
+```
 
-![Five statements reviewed on the fictional sample](docs/summary.png)
+SelfGraph extracts links and writes each version to HydraDB. A new connection reads them back. A text scan finds the broken references. Traversing the stored links finds **§6 ← §7 → §3**. The test removes the §7 → §3 link from both versions and repeats the deletion. Section 3 drops out. Both broken references remain.
+
+[Inspect the control](docs/impact.md) · [See the database query](docs/proof.md) · [Run the full app](#run-locally)
 
 ## What changed on the official test split?
 
-[Full report and raw predictions](benchmark/REPORT.md) · [Win and loss examples](benchmark/REPORT.md#what-actually-changed)
+The separate ContractNLI experiment checks claims against 123 agreements with the same Qwen 2.5 3B reader on both sides.
 
-Graph expansion scored **55.09%** against **54.33%** dense over 2,091 paired cases. That is 16 more correct answers, or **+0.765 percentage points**. The agreement-level 95% interval touches zero. Evidence retrieval improved while citation recall fell slightly. This prototype still needs human review.
+| Measure | Dense retrieval | Dense + HydraDB links |
+| --- | ---: | ---: |
+| Correct out of 2,091 | 1,136 | 1,152 |
+| Accuracy | 54.33% | 55.09% |
+| Evidence retrieved, recall | 75.60% | 77.49% |
+| Evidence cited, recall | 28.64% | 28.49% |
+
+Graph expansion helped on 37 claims and hurt on 21. The remaining 2,033 tied. The net gain was **16 correct answers (+0.765 percentage points)**. The agreement-level 95% interval includes zero. Citation recall fell slightly. This experiment measures claim classification. The quality of change reviews still needs human evaluation.
+
+[Full report and predictions](benchmark/REPORT.md) · [One win and one loss](benchmark/REPORT.md#what-actually-changed) · [Interactive results](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html)
 
 ## Which reader runs in the demo?
 
 The hosted workspace uses Qwen 3.5 9B. The original test above used Qwen 2.5 3B. On a **separate development check** with 136 claims from eight agreements, moving to the new reader and instructions increased graph accuracy from 53.68% to 77.94%. With 9B, dense scored 77.21%. Most of the gain came from the reader. It still missed half of the eight contradictions. [See the study, failed candidate and raw results](docs/reader-study.md). After setup and corpus download, run `make study-report` to check these results offline.
 
-## What did the next experiments show?
+<details>
+<summary>Development studies, unsuccessful approaches and replay commands</summary>
 
 [Following list introductions and qualifications](docs/scope-study.md) recovered every annotated span on 347 of 515 evidence-bearing development claims, versus 318 for dense. In a separate internal check on eight training agreements, the new traversal scored 104/136 against 105/136 dense. [Automatically rechecking inconclusive answers](docs/neutral-review.md) also reduced accuracy on the larger development group. Neither change shipped to the live reader. Run `make scope-report` after setup and corpus download to replay both studies offline. These experiments leave the original benchmark intact.
 
@@ -49,9 +60,15 @@ A [specialized NDA reader](docs/specialist.md) scored 60.47% with dense retrieva
 
 With the current 9B prompt, [narrow traversal](docs/qwen-traversal.md) got 148/187 right versus 146/187 for dense on eleven previously studied development agreements. Its answers never cited an added passage. The small difference cannot establish that Qwen used the recovered language. A [separate pilot instruction](docs/connected-reading.md) regressed on both methods. Run `make reading-report traversal-report` to reproduce both analyses offline.
 
+</details>
+
 ## Verify the headline result without a model
 
-From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.
+Run `make check-release` from a fresh clone with Python 3 and Make. It works offline and checks the frozen source files, prediction and report hashes, 2,091 matched inputs, website data and linked local files. The manual **Release integrity** workflow runs the same command on GitHub.
+
+To recount the scores, you also need the original annotations.
+
+Review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.
 
 ```sh
 make corpus
@@ -111,6 +128,8 @@ The read-only results view loads only aggregated metrics. Regenerate its data wi
 See the [evaluation protocol and results](benchmark/REPORT.md) for hashes, limits, sample size and interpretation. Use `make report RUN=runs/test-<id>` to score your own directory. A run writes a manifest before predictions. After interruption, ensure the old worker has stopped, then use `RESUME=test-<id> make eval` with the directory name alone. Only exact manifest matches resume. Completed attempts, including errors, remain in the ledger. Never run two writers on the same directory. A fresh run always creates a new directory.
 
 ## How it works
+
+[Architecture, API boundaries and failure handling](docs/architecture.md)
 
 - [graph.py](graph.py) keeps original character offsets and creates a fresh namespace for each ingestion. A custom deterministic SelfGraph extractor runs inside insert.text. It recognizes numbered references, certain explicit definitions, retention exceptions, survival references, qualifications and list introductions. SelfGraph materializes the typed relations in HydraDB over Bolt. See the [reconnection proof](docs/proof.md).
 - [impact.py](impact.py) compares two graphs read back from HydraDB. It traces connected sections and separately checks references to missing section numbers. [Trace details and control](docs/impact.md).
