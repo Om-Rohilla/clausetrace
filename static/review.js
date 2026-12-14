@@ -531,7 +531,8 @@ function render(r) {
   $("reviewAll").disabled = false;
   $("announcement").textContent =
     checks[check][0] + ". " + r.status + ". " + r.reason;
-  out.replaceChildren(question, el("p", r.reason, "reason"), line); if(check<5) out.append(wording);
+  out.replaceChildren(question, el("p", r.reason, "reason"), line);
+  if (check < 5) out.append(wording);
   if (r.warnings.length > 1)
     out.append(el("small", reference.spell(r.warnings.slice(1).join(" "))));
   const block = el("section");
@@ -669,6 +670,7 @@ async function run() {
   $("announcement").textContent = "Checking " + checks[check][0] + "…";
   $("note").value = "";
   $("flag").checked = false;
+  $("reader").setAttribute("aria-label", "Original wording");
   $("reader").textContent = d.text;
   $("reader").scrollTop = 0;
   $("anchor").textContent = "";
@@ -737,17 +739,46 @@ function edit(which) {
   field.focus();
 }
 $("remove").onclick = () => {
-  $("field").value = $("field")
-    .value.replace(", subject to §6", "")
-    .replace(/\n\n§6\. Records\n[^\n]+/, "")
-    .replace("for any copy kept under §6 ", "");
-  rawField = $("field").value;
-  $("changes").hidden = false;
-  $("changes").textContent =
-    "Proposed removals from the reading copy — “, subject to Section 6” in Section 2, all of Section 6 (Records) and “for any copy kept under Section 6 ” in Section 7. The original stays available.";
+  const removed = [];
+  const draft = rawField.replace(
+    /, subject to §6|\n\n§6\. Records\n[^\n]+|for any copy kept under §6 /g,
+    (phrase) => {
+      removed.push(phrase);
+      return "";
+    },
+  );
+  const diff = $("changes");
+  diff.hidden = false;
+  if (!removed.length) {
+    diff.textContent =
+      "No matching wording remains. Check the copy before continuing.";
+    return;
+  }
+  rawField = draft;
+  $("field").value = draft;
+  const details = el("details");
+  details.append(el("summary", "Show removed original wording"));
+  for (const phrase of removed) details.append(el("blockquote", phrase));
+  diff.replaceChildren(
+    el(
+      "p",
+      "Proposed changes to Section 6 and references in Sections 2 and 7. Check the draft before running it. Your original stays available.",
+    ),
+    details,
+  );
   $("remove").hidden = true;
   showLength();
 };
+// Textarea selections use LF-normalized UTF-16 positions. Keep raw line endings
+// in the unchanged prefix and suffix, including when editing a pasted copy.
+function rawOffset(position) {
+  let i = 0;
+  while (position-- > 0 && i < rawField.length) {
+    if (rawField[i] === "\r" && rawField[i + 1] === "\n") i++;
+    i++;
+  }
+  return i;
+}
 let rawField = "";
 const limit = () => (mode === "custom" ? 350 : 12000);
 $("field").onpaste = (e) => {
@@ -757,7 +788,8 @@ $("field").onpaste = (e) => {
   e.preventDefault();
   const start = field.selectionStart,
     end = field.selectionEnd;
-  rawField = field.value.slice(0, start) + clip + field.value.slice(end);
+  rawField =
+    rawField.slice(0, rawOffset(start)) + clip + rawField.slice(rawOffset(end));
   field.value = rawField;
   const pos = start + clip.replace(/\r\n?/g, "\n").length;
   field.setSelectionRange(pos, pos);
@@ -775,7 +807,20 @@ function showLength() {
     f.minLength;
 }
 $("field").oninput = () => {
-  rawField = $("field").value;
+  const before = rawField.replace(/\r\n?/g, "\n"),
+    after = $("field").value;
+  let left = 0,
+    right = 0;
+  while (left < before.length && before[left] === after[left]) left++;
+  while (
+    right < Math.min(before.length, after.length) - left &&
+    before.at(-1 - right) === after.at(-1 - right)
+  )
+    right++;
+  rawField =
+    rawField.slice(0, rawOffset(left)) +
+    after.slice(left, after.length - right) +
+    rawField.slice(rawOffset(before.length - right));
   $("changes").hidden = true;
   $("field").setCustomValidity("");
   showLength();
@@ -834,9 +879,7 @@ $("case").onchange = (e) => {
 };
 for (const name of ["paste", "edit", "custom"])
   $(name).onclick = () => edit(name);
-document
-  .querySelectorAll(".close")
-  .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+
 $("note").oninput = (e) => (current.note = e.target.value);
 $("flag").onchange = (e) => {
   current.flag = e.target.checked;
