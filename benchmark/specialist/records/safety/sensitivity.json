@@ -1,0 +1,37 @@
+{
+  "correct": 8,
+  "flips": 0,
+  "all_three": 0,
+  "predictions": [
+    [
+      "Entailment",
+      "Entailment",
+      "Contradiction"
+    ],
+    [
+      "Entailment",
+      "Entailment",
+      "NotMentioned"
+    ],
+    [
+      "Entailment",
+      "Entailment",
+      "Entailment"
+    ],
+    [
+      "Entailment",
+      "Entailment",
+      "Entailment"
+    ],
+    [
+      "Entailment",
+      "Entailment",
+      "NotMentioned"
+    ],
+    [
+      "Entailment",
+      "Entailment",
+      "Contradiction"
+    ]
+  ]
+}
