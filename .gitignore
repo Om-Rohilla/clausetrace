@@ -22,3 +22,36 @@ node_modules/
 *.sqlite*
 output/
 .playwright-cli/
+
+# Local recordings, narration, editing projects and transcripts
+*.mov
+*.m4v
+*.mkv
+*.mp3
+*.wav
+*.aac
+*.m4a
+*.aiff
+*.srt
+*.vtt
+*.screenflow/
+*.fcpbundle/
+Narration/
+Rehearse.html
+recording.html
+
+# Private tooling, credentials, caches and model weights
+.codex*/
+.agents/
+.ruff_cache/
+.coverage
+*.p12
+*.pfx
+*.jks
+*.onnx
+*.gguf
+*.safetensors
+credentials*.json
+client_secret*.json
+token
+token.json

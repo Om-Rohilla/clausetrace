@@ -80,3 +80,8 @@ impact-browser:
 .PHONY: impact-proof
 impact-proof:
 	$(PY) -m tests.impact_proof
+
+.PHONY: check-release
+check-release:
+	python3 -m unittest tests.test_integrity
+	python3 -m scripts.check_release
