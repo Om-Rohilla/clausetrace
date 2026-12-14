@@ -24,12 +24,13 @@ Select **Run check on copy** for a fresh model read. Compare the two results, th
 
 ## Test the dependency
 
-After the [local setup](../README.md#run-locally), start the database and run the integration check. No model calls or benchmark inputs are needed for this check.
+From the repository root, with Python 3.12, Make, OpenSSL and Docker Compose available and Docker running, run the following. This installs the graph dependencies in a virtual environment, creates a private token if needed, starts HydraDB on loopback and waits for an authenticated query. It needs no model weights, Ollama or ContractNLI data.
 
 ```sh
-make db
-make impact-proof
+make graph-demo
 ```
+
+With the database still running, use `make impact-proof` to repeat just the check. Use `docker compose stop db` when finished if the app is no longer using it. The default Bolt port is 7687. To use a separate port, set both `BOLT_PORT` and `BOLT_URI` in the same shell, for example `export BOLT_PORT=28687 BOLT_URI=bolt://127.0.0.1:28687`.
 
 The [test](../tests/impact_proof.py) builds three pairs of graphs through SelfGraph and reads the results from HydraDB. These are observations from one scripted sample.
 

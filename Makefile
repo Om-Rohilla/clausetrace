@@ -85,3 +85,12 @@ impact-proof:
 check-release:
 	python3 -m unittest tests.test_integrity
 	python3 -m scripts.check_release
+
+.PHONY: graph-demo
+graph-demo:
+	python3.12 -m venv .venv
+	$(PY) -m pip install -c requirements.txt selfgraph neo4j
+	sh scripts/token.sh
+	$(MAKE) db
+	$(PY) -m scripts.wait_for_graph
+	$(MAKE) impact-proof
