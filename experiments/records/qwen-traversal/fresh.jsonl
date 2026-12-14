@@ -1,0 +1,77 @@
+{"request":"13e709b5ca7ffd590c88c1688c6dafaec9d0fe326ac98ace21b6ba731cc4d0fd","raw":"{\"cite\": [\"c37\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":940,"output_tokens":16,"ms":5363.31}
+{"request":"40eec4751575c46946d1147f6d037b3bd275a700c164b0c51f33fa55fc77583b","raw":"{\"cite\": [\"c12\", \"c13\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":814,"output_tokens":21,"ms":4087.32}
+{"request":"ea82e8610f0f6e54604672654f98b7897f7cdd9083d88923f529a07db3816b5f","raw":"{\"cite\": [\"c12\", \"c13\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":814,"output_tokens":21,"ms":4270.42}
+{"request":"fb003069e958037e990cd6cd8cd11da2a410a2163149860a07255fa23aa89337","raw":"{\"cite\": [\"c38\"], \"label\": \"Entailment\"}","error":null,"input_tokens":892,"output_tokens":16,"ms":4109.12}
+{"request":"47fa8a6178146ffde1eef5b6573b9d694bc5e4681c2f96a02177452ac9101f72","raw":"{\"cite\": [\"c13\"], \"label\": \"Entailment\"}","error":null,"input_tokens":926,"output_tokens":16,"ms":4671.08}
+{"request":"703cba296f9af85cb8fd11fdc139f20c7db106802c76ae6c4d54fdcbe750d4b6","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":803,"output_tokens":13,"ms":3548.21}
+{"request":"a97daa245159b45757c51052bbad2b64330ac648fbb7b42d72066b4598d27dfc","raw":"{\"cite\": [\"c34\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":943,"output_tokens":17,"ms":4507.84}
+{"request":"fbf198f424bf29948642685407bcedf5611247fa3532b5f24e14ab723cb7f429","raw":"{\"cite\": [\"c38\"], \"label\": \"Entailment\"}","error":null,"input_tokens":925,"output_tokens":16,"ms":4059.35}
+{"request":"a27f07f4b2c551a13a1b39664b5c78d5560c8d1eaa8b926cc4dc296426adc973","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":895,"output_tokens":13,"ms":4100.65}
+{"request":"e35d47e6c3416071e3968318efd92304abad5ed0b2904f1874ddabfa395da900","raw":"{\"cite\": [\"c21\"], \"label\": \"Entailment\"}","error":null,"input_tokens":921,"output_tokens":16,"ms":4179.1}
+{"request":"2eeadf7111a243746d47fe6043a990edf54d155d3dd7a3b7ec271a9144576dc1","raw":"{\"cite\": [\"c34\"], \"label\": \"Entailment\"}","error":null,"input_tokens":902,"output_tokens":16,"ms":4144.11}
+{"request":"784d8b12bf206c6a4832d3917ec6efee04e0b05b54aa1cb0f7b3fdd0eae2a6a4","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":845,"output_tokens":13,"ms":4001.2}
+{"request":"1fdba0cc2e8411c87fcf8e6d8a2ba21edf6635a1e2a89979cd36edd663f76bd0","raw":"{\"cite\": [\"c19\", \"c51\"], \"label\": \"Entailment\"}","error":null,"input_tokens":1027,"output_tokens":21,"ms":5602.05}
+{"request":"36f725051cf329e8e2befbdd2a5e421e65150d1651462b614a213a69f14e37da","raw":"{\"cite\": [\"c60\"], \"label\": \"Entailment\"}","error":null,"input_tokens":968,"output_tokens":16,"ms":5488.48}
+{"request":"93b069a0c9a4970020b4aeaf2bad237d182039706bc7298bdf41001adb1bb342","raw":"{\"cite\": [\"c60\"], \"label\": \"Entailment\"}","error":null,"input_tokens":968,"output_tokens":16,"ms":6474.82}
+{"request":"13d2e6d16a683aee4df82f37dd52ac9d6d6ad56113b29d905375c3e6943f229b","raw":"{\"cite\": [\"c14\", \"c17\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":1000,"output_tokens":21,"ms":7247.15}
+{"request":"9310429a31a90c8489ab905ff1d0679718b48b48fb7565c4c4d26fae60fbcc70","raw":"{\"cite\": [\"c14\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":960,"output_tokens":17,"ms":6919.6}
+{"request":"8efceffff159577f4aa07dd3465e6adff037c1188a2e2345a9666e9cac592660","raw":"{\"cite\": [\"c75\"], \"label\": \"Entailment\"}","error":null,"input_tokens":996,"output_tokens":16,"ms":5514.07}
+{"request":"246ae7094a174979c96107eaa082bf7eba261ce5107181cc3ede3cd1f82480d8","raw":"{\"cite\": [\"c23\"], \"label\": \"Entailment\"}","error":null,"input_tokens":860,"output_tokens":16,"ms":5523.56}
+{"request":"32aa467a5c4760a66fa1f5ca8a1c9152442284038ec177916728ef82297e8617","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":953,"output_tokens":13,"ms":5713.09}
+{"request":"572f3f104df15dce2582b27fa40a6785fdfa26947b262f137ca38c954221bfec","raw":"{\"cite\": [\"c5\", \"c14\"], \"label\": \"Entailment\"}","error":null,"input_tokens":995,"output_tokens":20,"ms":4969.62}
+{"request":"a4ff9ec9cd5cf9eba733e27d07bfe0531621334ef98621034d843738f29782af","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":985,"output_tokens":13,"ms":4107.87}
+{"request":"ee975972716b3f03567aad38fb96f3d41bf5f0ae4e8b8f2a742352fbbe2b0d19","raw":"{\"cite\": [\"c37\"], \"label\": \"Entailment\"}","error":null,"input_tokens":1016,"output_tokens":16,"ms":4754.34}
+{"request":"0d043286ac77dd0716690fe1517be4228714b3bc980451f2181f95ea1ca7ef09","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":905,"output_tokens":13,"ms":4103.88}
+{"request":"adfc1274bbef1b271a19ca43d53dd564d5c292d827367f3cfd35430540debdd4","raw":"{\"cite\": [\"c44\"], \"label\": \"Entailment\"}","error":null,"input_tokens":1010,"output_tokens":16,"ms":4747.43}
+{"request":"99aaae0253064da5d816d24297908a56dfe2dfdbd74d0e89e38ed302e1b8440a","raw":"{\"cite\": [\"c24\"], \"label\": \"Entailment\"}","error":null,"input_tokens":1018,"output_tokens":16,"ms":4484.06}
+{"request":"42735c6f3ddf9a5ec852ec00dddc2abf612f2e1b95d5a2bf2f7aaf7573b8bef3","raw":"{\"cite\": [\"c24\"], \"label\": \"Entailment\"}","error":null,"input_tokens":953,"output_tokens":16,"ms":3958.7}
+{"request":"82ca25f2f35f73a05b4277aa0afce05700e7447d2afb3091144ce6ab4dda42fe","raw":"{\"cite\": [\"c37\"], \"label\": \"Entailment\"}","error":null,"input_tokens":987,"output_tokens":16,"ms":4275.12}
+{"request":"0c3ef565d9fb637b2939646bc0a589410495f40f503eb2fc130900c41199a7f9","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":950,"output_tokens":13,"ms":3941.37}
+{"request":"bc84b02f090935f655c0b1ed7613de7b9239fbc15cc5218bc477ac1d33453973","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":949,"output_tokens":13,"ms":3996.2}
+{"request":"1296822e4fe2b26bb936d93b0c1cb41e6b7d51930dd6471468529a0bfd74abde","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":865,"output_tokens":13,"ms":3317.98}
+{"request":"371da1c012a2fe3ba68184afe21306ff6ae65a2eb0697018bf43207f2069ef86","raw":"{\"cite\": [\"c20\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":941,"output_tokens":16,"ms":4006.02}
+{"request":"e9f74bd9d9c8421919ae8daf5d8d3c6978f0e87840ca9c6bb0b849837e1e577f","raw":"{\"cite\": [\"c30\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":949,"output_tokens":17,"ms":4131.4}
+{"request":"68fb0bc264e15c593f4fa9e604aed23fb16ab115f8dce95a4e9e40fe757f6bfd","raw":"{\"cite\": [\"c22\"], \"label\": \"Entailment\"}","error":null,"input_tokens":948,"output_tokens":16,"ms":4331.12}
+{"request":"fb34ab5babac7025052728f2abfe2f5017fb606bee4136781b530122708665b7","raw":"{\"cite\": [\"c25\"], \"label\": \"Entailment\"}","error":null,"input_tokens":901,"output_tokens":16,"ms":5695.06}
+{"request":"804bcb29ab0e6554e7b88974b83dd4a509cc23c5fa90686a61d7cea90e4ec5a7","raw":"{\"cite\": [\"c25\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":903,"output_tokens":17,"ms":5317.59}
+{"request":"40e4fb4f330723ef372a44842fa3d5ad0353d34027297c68f42eb9660282e909","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":874,"output_tokens":13,"ms":5093.32}
+{"request":"c448806820f2e2ecc22b975a5ab336e5121ec7e656b203b4dae6c6b55e0d5946","raw":"{\"cite\": [\"c15\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":923,"output_tokens":17,"ms":5313.84}
+{"request":"27d4260a0135a3b62506a659d3e04b113e2ece30f42fe630dc02c29b2f93708f","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":866,"output_tokens":13,"ms":4452.48}
+{"request":"f80954ecee57cc18e9923c8d8e7a7cd3a904cf26bdd8f4ff311be91945f70b7f","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":902,"output_tokens":13,"ms":5796.36}
+{"request":"280c7e8c10afe73fe10b5c9e7997c420322e910781c74fbe9a8efde10fde759d","raw":"{\"cite\": [\"c21\", \"c22\"], \"label\": \"Entailment\"}","error":null,"input_tokens":906,"output_tokens":21,"ms":6302.45}
+{"request":"698b01719610fa2a35dc8cf7a0e470d893ff281bc6349620afc1cb70cfa9cb97","raw":"{\"cite\": [\"c16\"], \"label\": \"Entailment\"}","error":null,"input_tokens":980,"output_tokens":16,"ms":5682.48}
+{"request":"1a94747a5ed1b20e189677cffe16a6d2cd5773efc65da91f9188dc20d29e23ba","raw":"{\"cite\": [\"c9\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":888,"output_tokens":15,"ms":5765.18}
+{"request":"4d064a1cf4fed807ba189b6610d501833111ba7291e9f97dd944dec2eb9e07ed","raw":"{\"cite\": [\"c121\"], \"label\": \"Entailment\"}","error":null,"input_tokens":993,"output_tokens":17,"ms":5870.16}
+{"request":"38c88c9d90b040aa135c06edd6b321ce84415a6b8f2e2bebed7e76bd0db5e4a7","raw":"{\"cite\": [\"c89\"], \"label\": \"Entailment\"}","error":null,"input_tokens":832,"output_tokens":16,"ms":5042.78}
+{"request":"d70a8b80551ffe35bbb00118ca13e66adae718cb68bae63c690bfcb9017d2e46","raw":"{\"cite\": [\"c74\", \"c77\"], \"label\": \"Entailment\"}","error":null,"input_tokens":954,"output_tokens":21,"ms":6296.79}
+{"request":"e921aadc8f8e1318b51f3e95eb5ea3e1bf3c959c5e12931c5ae40797e968f7cb","raw":"{\"cite\": [\"c57\", \"c81\", \"c121\"], \"label\": \"Entailment\"}","error":null,"input_tokens":923,"output_tokens":27,"ms":7216.15}
+{"request":"16a0f90687344cb162752ea18d2ce9a6f16bcf869755dec176ff895592f56d5b","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":999,"output_tokens":13,"ms":6365.19}
+{"request":"58e3620299e59eaa717c4ee61a1d98d2ee2c609ae5e2cfacf4f8f60c191ff638","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":937,"output_tokens":13,"ms":5344.16}
+{"request":"7c041e4e3908cb256af9a5cc0879f44345157dbde16b3265af946dcf5bb421ac","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":870,"output_tokens":13,"ms":4613.42}
+{"request":"0c0ba7da5158317b7430c914b607655ccb319a0c875fcbe3456879c9ab405f84","raw":"{\"cite\": [\"c71\"], \"label\": \"Entailment\"}","error":null,"input_tokens":869,"output_tokens":16,"ms":5688.31}
+{"request":"b44f5722fb8af0f5b12ef058ed4ecb1d33c0b0fe233df276eb1d368250c331c7","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":804,"output_tokens":13,"ms":4575.67}
+{"request":"a0f5ef4ec29cd31ba307f21ffb1819c8b11347a5f6cd9f9fbfb656061eb9022b","raw":"{\"cite\": [\"c3\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":763,"output_tokens":15,"ms":4519.15}
+{"request":"21c42d7f3832a038feb32a2c417200ff3006281aa4e904c90d91ce456f200164","raw":"{\"cite\": [\"c8\"], \"label\": \"Entailment\"}","error":null,"input_tokens":779,"output_tokens":15,"ms":4752.23}
+{"request":"bae274b8a20ad852fd4e020b5d536c50e558e63c277925d562f69ef0e08dcf58","raw":"{\"cite\": [\"c13\"], \"label\": \"NotMentioned\"}","error":null,"input_tokens":804,"output_tokens":17,"ms":3761.25}
+{"request":"66507a53a62bce271facc2834c81161062cb60a0b26a7a1765c66186a7617ac4","raw":"{\"cite\": [\"c12\"], \"label\": \"Entailment\"}","error":null,"input_tokens":841,"output_tokens":16,"ms":3645.44}
+{"request":"8c7ff91060cc6cad03f634d02f5b52185d638693b44329b9b38fb31878607e72","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":898,"output_tokens":13,"ms":3738.16}
+{"request":"fbcd5da37a5b4deb1413173ca9dbd60207528bd2ac06d629ca537e8a079d74c7","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":823,"output_tokens":13,"ms":3409.7}
+{"request":"446816052b4af2302e1066b5a888bccb26eb7a03cf37c2df03ac86affc1d5b25","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":887,"output_tokens":13,"ms":3658.94}
+{"request":"15dbd7a11fccdbf358a3b35a5b0a9cfc65afb2da16afd3499ad9d8af7b0212b2","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":864,"output_tokens":13,"ms":3393.44}
+{"request":"5094fdd6c7e1d800a01e49c82222158ae679fe61fc46e0c7decea36619f3a3a0","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":854,"output_tokens":13,"ms":3592.72}
+{"request":"074b1339a844da31fd93a27e5729dfa70dc2a1a6bbd4ece4704f9e78cdb91195","raw":"{\"cite\": [\"c15\"], \"label\": \"Entailment\"}","error":null,"input_tokens":891,"output_tokens":16,"ms":3722.14}
+{"request":"242fd8b5c731b9b6bde2bc0357c4959d59f7dddf924101a767ebb540a6e40754","raw":"{\"cite\": [\"c19\", \"c20\"], \"label\": \"Entailment\"}","error":null,"input_tokens":911,"output_tokens":21,"ms":4372.53}
+{"request":"717a1ee1125c5e7568b246f3ecaf23565cf7c7c5578a208ec6d449a8472e8bf7","raw":"{\"cite\": [\"c17\"], \"label\": \"Entailment\"}","error":null,"input_tokens":863,"output_tokens":16,"ms":3440.78}
+{"request":"1f388d40bf8925e674a0f4cd4ea370db75521f85bbfbe5e1be2a7a9b07a52909","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":883,"output_tokens":13,"ms":3497.95}
+{"request":"4c05dc28991c8340a45fe62887d66be998b2ded2982f3487f41891d8e13912e4","raw":"{\"cite\": [\"c24\"], \"label\": \"Entailment\"}","error":null,"input_tokens":861,"output_tokens":16,"ms":3924.96}
+{"request":"259f011278466cd3ff98cb03ec98547d54a066c360911f3e4c2b73d242334d2a","raw":"{\"cite\": [\"c11\"], \"label\": \"Contradiction\"}","error":null,"input_tokens":846,"output_tokens":16,"ms":3887.98}
+{"request":"9c80a19b320928eaa99ab87840f5abf647d101027690d59c4d4661fdc17216cb","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":852,"output_tokens":13,"ms":3403.06}
+{"request":"f4a86c06bc39b082e3e35d0f7c8bb829b06b938a1a66d4e4ea27a62b6e83f810","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":855,"output_tokens":13,"ms":3502.88}
+{"request":"33af7d5c34b14a112cdabb15a188e85c779b1a29eef5aa45f2b11905f9aa535b","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":896,"output_tokens":13,"ms":3931.55}
+{"request":"cffe6c3ec849e0d8f3cebbbbfa20989bd3e5e584bc5928b62cab4255fc2814d7","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":796,"output_tokens":13,"ms":3280.5}
+{"request":"305fed6553df6b19d455428044c1e67b79881c22752fbe4c5e9ee946cabb4489","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":813,"output_tokens":13,"ms":3437.0}
+{"request":"466e2da6fa0a494c10a3a033513a52973f61cf23acc18b6b58d9dbbf19f4b8d5","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":880,"output_tokens":13,"ms":3467.48}
+{"request":"edfd3cd27bef958ccf74d5c91a55b2042aed8d936c9045d692734388c19bc50e","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":865,"output_tokens":13,"ms":3471.78}
+{"request":"78a781a64f236382c2e97a77bd45d28db45e91f8b6b260d3ba80cf3acdd594d4","raw":"{\"cite\": [], \"label\": \"NotMentioned\"}","error":null,"input_tokens":881,"output_tokens":13,"ms":4005.25}
+{"request":"dcb5a754500723724222b5cff8a4b878aa4bd258c2f31943167cc37e2549e46f","raw":"{\"cite\": [\"c19\"], \"label\": \"Entailment\"}","error":null,"input_tokens":806,"output_tokens":16,"ms":3529.46}
+{"request":"b807ce74d06083f69d8ed37177aecd9f95ab9f582fc82713849fff52108ba9f2","raw":"{\"cite\": [\"c15\"], \"label\": \"Entailment\"}","error":null,"input_tokens":859,"output_tokens":16,"ms":3361.42}

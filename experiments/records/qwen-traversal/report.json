@@ -1,0 +1,2738 @@
+{
+  "arms": {
+    "dense": {
+      "accuracy": 0.7807486631016043,
+      "macro_f1": 0.6859245713253638,
+      "confusion": [
+        [
+          60,
+          7,
+          19,
+          1
+        ],
+        [
+          0,
+          6,
+          6,
+          0
+        ],
+        [
+          6,
+          2,
+          80,
+          0
+        ]
+      ],
+      "classes": [
+        87,
+        12,
+        88
+      ],
+      "total": 187,
+      "correct": 146,
+      "invalid": 1,
+      "origins": {
+        "dense": 187
+      },
+      "evidence_n": 99,
+      "recall": 0.777104377104377,
+      "citation_recall": 0.5351851851851852
+    },
+    "narrow": {
+      "accuracy": 0.7914438502673797,
+      "macro_f1": 0.6934674122174123,
+      "confusion": [
+        [
+          61,
+          8,
+          17,
+          1
+        ],
+        [
+          0,
+          6,
+          6,
+          0
+        ],
+        [
+          6,
+          1,
+          81,
+          0
+        ]
+      ],
+      "classes": [
+        87,
+        12,
+        88
+      ],
+      "total": 187,
+      "correct": 148,
+      "invalid": 1,
+      "origins": {
+        "graph": 40,
+        "dense": 116,
+        "fresh": 31
+      },
+      "evidence_n": 99,
+      "recall": 0.8158249158249157,
+      "citation_recall": 0.5621212121212121
+    },
+    "supplement": {
+      "accuracy": 0.7807486631016043,
+      "macro_f1": 0.6679935521657777,
+      "confusion": [
+        [
+          60,
+          8,
+          18,
+          1
+        ],
+        [
+          0,
+          5,
+          7,
+          0
+        ],
+        [
+          6,
+          1,
+          81,
+          0
+        ]
+      ],
+      "classes": [
+        87,
+        12,
+        88
+      ],
+      "total": 187,
+      "correct": 146,
+      "invalid": 1,
+      "origins": {
+        "graph": 33,
+        "fresh": 72,
+        "dense": 82
+      },
+      "evidence_n": 99,
+      "recall": 0.836026936026936,
+      "citation_recall": 0.5385521885521886
+    }
+  },
+  "against_dense": {
+    "narrow": {
+      "wins": 3,
+      "losses": 1,
+      "ties": 183,
+      "changed_labels": 5,
+      "delta_pp": 1.06951871657754,
+      "interval_pp": [
+        0.0,
+        2.6737967914438503
+      ],
+      "changed_inputs": 71,
+      "cited_additions": 0,
+      "recovered_any": 9,
+      "cited_recoveries": 0,
+      "changes": [
+        {
+          "doc": 3,
+          "key": "nda-11",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c25"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            33
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-16",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c38"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c25"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-1",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c17"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "Entailment",
+          "delta": 1,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            25
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-17",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c37"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-10",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c97"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c35",
+            "c74"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            30
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-7",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-4",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c97"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-3",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21",
+            "c58"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            26
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "Entailment",
+          "delta": 1,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-10",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "NotMentioned",
+          "delta": -1,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            18
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13",
+            "c40"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-7",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13",
+            "c40"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            18
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-5",
+          "dense": "NotMentioned",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-16",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-15",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c27",
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            31
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-17",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c27",
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-8",
+          "dense": null,
+          "other": null,
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-4",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            20
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-7",
+          "dense": "Contradiction",
+          "other": "NotMentioned",
+          "delta": 1,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-8",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            20
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-2",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-19",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c46"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-5",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-11",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c12",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c12"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-15",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c12"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c10"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-3",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c12"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [
+            23
+          ],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-8",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-4",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c12",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        }
+      ]
+    },
+    "supplement": {
+      "wins": 4,
+      "losses": 4,
+      "ties": 179,
+      "changed_labels": 9,
+      "delta_pp": 0.0,
+      "interval_pp": [
+        -2.13903743315508,
+        2.13903743315508
+      ],
+      "changed_inputs": 105,
+      "cited_additions": 1,
+      "recovered_any": 13,
+      "cited_recoveries": 1,
+      "changes": [
+        {
+          "doc": 3,
+          "key": "nda-11",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c25"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            33
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-16",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c18",
+            "c38"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c25"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-1",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "Entailment",
+          "delta": 1,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            25
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-20",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-3",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-7",
+          "dense": "Entailment",
+          "other": "NotMentioned",
+          "delta": -1,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-17",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c18",
+            "c37"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-8",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "Entailment",
+          "delta": 1,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            25
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 3,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c18"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-11",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-16",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c37"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-10",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c32",
+            "c97"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c2"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-1",
+          "dense": "Entailment",
+          "other": "NotMentioned",
+          "delta": -1,
+          "added": [
+            "c2",
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c35",
+            "c74"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            30
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c37"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-3",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-7",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21",
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            30
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c2",
+            "c32"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 7,
+          "key": "nda-4",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c32",
+            "c97"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            43
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-3",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 9,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c42"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c6"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21",
+            "c6"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21",
+            "c58"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            26
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 10,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c21"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13",
+            "c29"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-10",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "NotMentioned",
+          "delta": -1,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            18
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13",
+            "c40"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-7",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c13",
+            "c40"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            18
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 12,
+          "key": "nda-5",
+          "dense": "NotMentioned",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c13"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-16",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-15",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-1",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c77"
+          ],
+          "cited_additions": [
+            "c77"
+          ],
+          "recovered": [
+            93,
+            94
+          ],
+          "displaced": [],
+          "cited_recoveries": [
+            93,
+            94
+          ]
+        },
+        {
+          "doc": 13,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c27",
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c77"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28",
+            "c77"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            31
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-17",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c27",
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-8",
+          "dense": null,
+          "other": null,
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-5",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c77"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 13,
+          "key": "nda-4",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c28"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-11",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-12",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            20
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-3",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-7",
+          "dense": "Contradiction",
+          "other": "NotMentioned",
+          "delta": 1,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-17",
+          "dense": "Contradiction",
+          "other": "NotMentioned",
+          "delta": -1,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-8",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-13",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [
+            20
+          ],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 15,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c16"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-11",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-2",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-19",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c46"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-3",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "Entailment",
+          "delta": 1,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-8",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-5",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 17,
+          "key": "nda-4",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c4"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-11",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c12",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-16",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c12"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-15",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c12",
+            "c17"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-2",
+          "dense": "Contradiction",
+          "other": "Contradiction",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-1",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-19",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c10"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-12",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-20",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-3",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c12"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-18",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-7",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [
+            23
+          ],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-17",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-8",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-13",
+          "dense": "NotMentioned",
+          "other": "NotMentioned",
+          "delta": 0,
+          "added": [
+            "c10",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-5",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c17",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        },
+        {
+          "doc": 19,
+          "key": "nda-4",
+          "dense": "Entailment",
+          "other": "Entailment",
+          "delta": 0,
+          "added": [
+            "c12",
+            "c8"
+          ],
+          "cited_additions": [],
+          "recovered": [],
+          "displaced": [],
+          "cited_recoveries": []
+        }
+      ]
+    }
+  },
+  "fresh_calls": 77,
+  "fresh_usage": {
+    "input_tokens": 69418,
+    "output_tokens": 1196,
+    "ms": 351788.78
+  }
+}

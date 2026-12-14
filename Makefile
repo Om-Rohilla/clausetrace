@@ -68,3 +68,7 @@ evidence-report:
 .PHONY: reading-report
 reading-report:
 	$(PY) -m experiments.reading_score pilot experiments/records/connected-pilot check
+
+.PHONY: traversal-report
+traversal-report:
+	$(PY) -m experiments.traversal_score experiments/records/qwen-traversal check

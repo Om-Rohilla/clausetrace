@@ -45,6 +45,8 @@ The hosted workspace uses Qwen 3.5 9B. The original test above used Qwen 2.5 3B.
 
 A [specialized NDA reader](docs/specialist.md) scored 60.47% with dense retrieval and 60.12% with narrow traversal on 850 development claims. It missed simple rule reversals, so it stays out of the app. A [separate graph experiment](docs/governing-clauses.md) recovered every annotated span on 349 of 515 development claims with evidence, compared with 318 for dense. That measures evidence coverage. Run `make specialist-report evidence-report` to check both studies offline.
 
+With the current 9B prompt, [narrow traversal](docs/qwen-traversal.md) got 148/187 right versus 146/187 for dense on eleven previously studied development agreements. Its answers never cited an added passage. The small difference cannot establish that Qwen used the recovered language. A [separate pilot instruction](docs/connected-reading.md) regressed on both methods. Run `make reading-report traversal-report` to reproduce both analyses offline.
+
 ## Verify the headline result without a model
 
 From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.
