@@ -1,0 +1,22 @@
+# Local notes and task inputs
+*.md
+!README.md
+!docs/*.md
+!benchmark/REPORT.md
+.env*
+*.pem
+*.key
+.venv/
+.local/
+data/
+runs/
+models/
+*.log
+.DS_Store
+__pycache__/
+.pytest_cache/
+node_modules/
+*.mp4
+*.webm
+*.zip
+*.sqlite*
