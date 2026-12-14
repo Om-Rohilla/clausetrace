@@ -44,11 +44,11 @@ def manifest(split, docs, claims):
         concurrency=1,
         retries=0,
         bootstrap_seed=42,
-        arms=["dense", "graph", "neighbor", "dense4", "dense12"]
+        arms=["dense", "graph", "neighbor", "dense4", "dense8"]
         if split == "dev"
         else ["dense", "graph"],
         pricing="All local, API USD 0. Hardware, power and time unpriced.",
-        method="one hop, top 3, at most two additions, after first two seeds",
+        method="one hop, top 2, at most two additions, after first two seeds",
     )
 
 
