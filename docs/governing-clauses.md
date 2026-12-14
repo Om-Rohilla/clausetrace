@@ -27,3 +27,7 @@ The list policy recovered 34 spans and lost 10 against dense. Following a headin
 ## One further development check
 
 Keep narrow's accepted links. Use any remaining allowance of the two replacements for a missing list introduction from a surviving seed. Preserve narrow's additions, their origins and the top three dense passages still present. Never displace more than two dense passages overall. This is a post hoc exploration across the same 50 agreements. Compare with narrow as well as dense and disclose all losses. Any benefit requires independent replication.
+
+The supplement changed 62 of 850 retrievals. On the 515 evidence-bearing claims it completed 349 versus 318 for dense, a difference of **6.02 percentage points** (descriptive agreement interval 3.28 to 9.11). It recovered 46 individual spans and displaced 20 compared with dense. Mean evidence recall was 77.99% versus 75.49% for dense.
+
+Against narrow the improvement was two complete cases, with a difference interval of −0.59 to +1.56 points. The supplement found six additional spans and lost five, missed all evidence in 58 cases versus 55, and reduced mean recall by 0.12 points. Keep narrow as the research reference. No new answer accuracy claim follows from this analysis. [Additional links and all changed evidence](../benchmark/specialist/records/supplement.json).

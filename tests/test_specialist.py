@@ -58,3 +58,25 @@ def test_untrusted_ledger_rejected(tmp_path):
     (tmp_path / "weighted.jsonl").write_text('{"model":"other"}\n')
     with pytest.raises(ValueError, match="checkpoint"):
         ledger(tmp_path, "weighted", set())
+
+
+def test_directed_lists_and_preserved_links():
+    from benchmark.specialist.governing import expand, supplement
+
+    seeds = [f"c{i}" for i in range(12)]
+    sizes = {i: 45 for i in seeds + ["parent", "item", "definition"]}
+    links = [
+        {"kind": "ITEM_OF", "src": "c6", "dst": "parent"},
+        {"kind": "ITEM_OF", "src": "item", "dst": "c0"},
+        {"kind": "USES_DEFINITION", "src": "c2", "dst": "definition"},
+    ]
+    selected, edges = expand(seeds, sizes, links, "governing")
+    assert edges == [("c6", "ITEM_OF", "parent")]
+    assert len(selected) == 12 and "item" not in selected
+    narrow = seeds[:-1] + ["definition"]
+    selected, edges = supplement(seeds, narrow, sizes, links)
+    assert edges == [("c6", "parent")]
+    assert {"c0", "c1", "c2", "definition", "c6", "parent"} <= set(selected)
+    sizes["parent"] = 350
+    assert supplement(seeds, narrow, sizes, links) == (narrow, [])
+    assert expand(seeds, sizes, [], "governing") == (seeds, [])

@@ -48,3 +48,34 @@ def expand(seeds, sizes, links, policy):
         paths.append((origin, kind, target))
         kept = choice
     return kept, paths
+
+
+def supplement(seeds, narrow, sizes, links):
+    """Keep both ends of any accepted traversal, then spend the remaining slots."""
+    index = object.__new__(Index)
+    index.sizes = sizes
+    kept = narrow[:]
+    extra = set(narrow) - set(seeds)
+    anchors = set(seeds[:3]).intersection(kept) | extra
+    for p in links:
+        ends = {p["src"], p["dst"]}
+        if ends & extra and ends <= set(narrow):
+            anchors.update(ends)
+    candidates = sorted(
+        (seeds.index(p["src"]), sizes[p["dst"]], p["dst"])
+        for p in links
+        if p["kind"] == "ITEM_OF" and p["src"] in seeds and p["dst"] not in seeds
+    )
+    paths = []
+    for rank, _, target in candidates:
+        origin = seeds[rank]
+        if origin not in kept or target in kept or len(extra) >= 2:
+            continue
+        required = anchors | {target, origin}
+        ids = index.pack([i for i in kept if i in required] + [target] + kept, K)
+        if required.issubset(ids) and len(set(seeds) - set(ids)) <= 2:
+            kept = ids
+            extra.add(target)
+            anchors = required
+            paths.append((origin, target))
+    return kept, paths
