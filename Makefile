@@ -32,3 +32,7 @@ browser:
 
 leakage:
 	$(PY) -m tests.leakage
+
+.PHONY: verify
+verify:
+	python3 scripts/verify_release.py

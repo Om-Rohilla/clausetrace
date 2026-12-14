@@ -22,6 +22,17 @@ The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake
 
 Graph expansion scored **55.09%** against **54.33%** dense over 2,091 paired cases. That is 16 more correct answers, or **+0.765 percentage points**. The agreement-level 95% interval touches zero. Evidence retrieval improved while citation recall fell slightly. This prototype still needs human review.
 
+## Verify the headline result without a model
+
+From a clone of this repository, review the [Stanford download terms](https://stanfordnlp.github.io/contract-nli/#download). If you agree, run the following with Python 3, Make, curl, shasum and unzip.
+
+```sh
+make corpus
+make verify
+```
+
+This read-only check verifies the published predictions, protocol and test data by SHA-256. It counts correct answers, rejections, paired outcomes and mean latency directly from the predictions and Stanford annotations. It compares them with the report data and checks that the website uses the same scores. No Python packages, Docker or model downloads are needed. Use `make report` for the full analysis and `make eval` for new inference after setup.
+
 ## Run locally
 
 Use Python 3.12, Docker with Compose, Ollama, curl, openssl, shasum and unzip. The verified host was an Apple M5 with 16 GB, Python 3.12.16, Ollama 0.40.5 and a Colima VM with three CPUs and 4 GB. On macOS, Homebrew's standalone docker-compose works too. Start Docker and Ollama first. Run these commands from the repository root.
