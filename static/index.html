@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/mark.svg" />
+    <title>ClauseTrace · NDA review</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+          <path fill="#9dede0" d="M3 1h24v7H10v16h17v7H3z" />
+          <path fill="#fff" d="M14 12h13l-5 4 5 4H14z" /></svg
+        >ClauseTrace
+      </div>
+      <select id="case" aria-label="Agreement"></select>
+      <div class="tools">
+        <button id="paste">Paste NDA</button
+        ><button id="export" disabled>
+          Export handoff <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </header>
+    <nav aria-label="Review checks">
+      <div id="checks"></div>
+      <button id="custom">+ New claim</button>
+    </nav>
+    <main>
+      <section class="review" aria-label="Finding">
+        <div id="result" aria-live="polite">Opening the agreement…</div>
+        <section id="counsel" hidden>
+          <div class="row">
+            <label for="note">Question for counsel</label
+            ><label class="flag"
+              ><input type="checkbox" id="flag" /> Flag for review</label
+            >
+          </div>
+          <textarea id="note" rows="3" maxlength="1800"></textarea>
+          <small>Notes stay in this tab. Export before closing.</small>
+        </section>
+      </section>
+      <section class="source" aria-label="Source agreement">
+        <div class="row bar">
+          <span id="sourceName">Agreement</span
+          ><button id="edit">Edit a copy</button>
+        </div>
+        <div id="reader" tabindex="0" aria-label="Original text"></div>
+        <div class="row foot">
+          <span id="anchor"></span><button id="back">Back to finding ↑</button>
+        </div>
+      </section>
+    </main>
+    <dialog id="editor">
+      <form id="entry">
+        <div class="row">
+          <h2 id="editTitle">New claim</h2>
+          <button type="button" class="close" aria-label="Close">×</button>
+        </div>
+        <p id="policy">
+          <b>Public or invented text only.</b> Up to 12,000 characters. The demo
+          sends text through Cloudflare to this project’s server. Local Qwen and
+          HydraDB process each request. We delete active graph records after
+          each check. Storage history or failed cleanup may leave traces. Never
+          paste a real customer NDA.
+        </p>
+        <label id="fieldLabel" for="field">Claim</label>
+        <textarea id="field" required></textarea>
+        <div class="row">
+          <button type="button" id="remove">Remove records exception</button
+          ><button class="primary" id="submit">Run check</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="diff">
+      <div class="row">
+        <h2>Compare versions</h2>
+        <button class="close" aria-label="Close comparison">×</button>
+      </div>
+      <div id="compare"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

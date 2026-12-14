@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from graph import query
+from graph import edges, query
 from engine import Index
 from cases import SAMPLES, CHECKS
 
@@ -26,6 +26,8 @@ async def protect(request: Request, call_next):
             return JSONResponse({"detail": "Open the workspace to run a check."}, 403)
         now = time.monotonic()
         key = request.client.host
+        if len(traffic) >= 2048 and key not in traffic:
+            key = "overflow"
         window = traffic[key]
         while window and window[0] < now - 60:
             window.popleft()
@@ -78,6 +80,22 @@ async def review(body: Review):
             result = await idx.answer(body.claim, k=3)
             if result["error"] == "provider":
                 raise HTTPException(503, "Local model unavailable. Retry this check.")
+            # The analyst can follow survival links outside the model context.
+            result["related"] = []
+            linked = {
+                p["src"]
+                for p in result.get("paths", [])
+                if p["kind"] == "EXCEPTION_TO"
+                and (p["src"] in result["cite"] or p["dst"] in result["cite"])
+            }
+            if linked:
+                result["related"] = [
+                    p
+                    for p in await edges(ns, idx.us, sorted(linked))
+                    if p["kind"] == "SURVIVES"
+                    and p["dst"] in linked
+                    and p["src"] not in result["ids"]
+                ][:2]
             if idx.warnings or result["error"]:
                 result["label"] = None
             return dict(

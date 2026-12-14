@@ -26,3 +26,6 @@ corpus:
 
 outage:
 	sh scripts/outage.sh
+
+browser:
+	$(PY) -m tests.browser
