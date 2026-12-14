@@ -38,8 +38,9 @@ def test_identical_excerpts_and_token_caps_with_mlx_schema_instructions():
 
 def test_audit_rejects_duplicate_pairs(tmp_path):
     import json
-    from shutil import copyfile
     from pathlib import Path
+    from shutil import copyfile
+
     from benchmark.reader_audit import audit
 
     src = Path("benchmark/results/dev")
@@ -53,3 +54,14 @@ def test_audit_rejects_duplicate_pairs(tmp_path):
     ledger.write_text("\n".join(rows) + "\n")
     with pytest.raises(ValueError, match="Duplicate claim"):
         audit(tmp_path)
+
+
+def test_coverage_rejects_repeated_rows(tmp_path, monkeypatch):
+    from benchmark import coverage
+
+    monkeypatch.setattr(coverage, "group", lambda: ([(1, "Sample.")], ["a"]))
+    monkeypatch.setattr(coverage.Path, "read_text", lambda *_: '{"documents":[]}')
+    row = {"doc": 1, "claim": "a", "k": 3, "arm": "graph"}
+    monkeypatch.setattr(coverage, "lines", lambda *_: [row] * 4)
+    with pytest.raises(ValueError, match="duplicate retrieval"):
+        coverage.score(tmp_path)

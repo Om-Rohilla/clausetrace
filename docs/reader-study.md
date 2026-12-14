@@ -40,3 +40,18 @@ The audit independently verifies the document groups, source hashes, row uniquen
 ### Runtime amendment before the first 9B score
 
 The Qwen 3.5 MLX runner on this machine returned HTTP 501 during the synthetic warm-up. Homebrew Ollama 0.40.5 lacked its structured output library. No development claims were processed in that attempt. For 9B only, the same JSON fields are requested in plain text with thinking off. The same application validator checks IDs and labels, with no output repair or retries. Gemma used native schema enforcement. This difference further limits attribution to the model alone. The [pre-amendment reader](../benchmark/protocol_v1/challenger.py.txt) is preserved byte for byte for the Gemma pilot and original confirmation manifests. The confirmation group, decision thresholds and evidence budgets are unchanged.
+
+## How many passages should the app read?
+
+A separate retrieval probe used the remaining 50 development agreements in release order, all 850 claims and the same 640-token cap. No answer model ran. Recall averages the fraction of annotated spans recovered per claim over the 515 claims with evidence. A span counts if at least half its characters overlap the retrieved passages. Complete means every annotated span met this rule. Missed means none did.
+
+| Maximum passages | Retrieval | Evidence recall | Complete | Missed |
+|---:|---|---:|---:|---:|
+| 3 | Dense | 48.59% | 189 | 190 |
+| 3 | Graph | 48.26% | 194 | 200 |
+| 12 | Dense | 75.49% | 318 | 58 |
+| 12 | Graph | 77.61% | 337 | 52 |
+
+At three passages, traversal improved recall for 34 claims and reduced it for 30. At twelve it helped 26 and hurt 5. Most of the improvement across budgets comes from reading more passages. The graph advantage at twelve is 2.12 percentage points. Finding evidence does not establish that the model interpreted or cited it correctly.
+
+Inspect the [3,400 retrieval records](../benchmark/readers/coverage). Run `.venv/bin/python -m benchmark.coverage_audit` after setup and corpus download to check the saved results. To regenerate the retrieval ledgers with a running database use `.venv/bin/python -m benchmark.coverage`.

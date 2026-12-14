@@ -1,0 +1,36 @@
+{
+  "3": {
+    "total": 850,
+    "evidence_cases": 515,
+    "changed": 338,
+    "better": 34,
+    "worse": 30,
+    "dense": {
+      "recall": 0.48592233009708735,
+      "complete": 189,
+      "none": 190
+    },
+    "graph": {
+      "recall": 0.4826051779935275,
+      "complete": 194,
+      "none": 200
+    }
+  },
+  "12": {
+    "total": 850,
+    "evidence_cases": 515,
+    "changed": 257,
+    "better": 26,
+    "worse": 5,
+    "dense": {
+      "recall": 0.7549329634766527,
+      "complete": 318,
+      "none": 58
+    },
+    "graph": {
+      "recall": 0.7761303744798891,
+      "complete": 337,
+      "none": 52
+    }
+  }
+}
