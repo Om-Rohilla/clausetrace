@@ -1,0 +1,9 @@
+# Dependency and data notices
+
+The MIT license at the project root covers original ClauseTrace software. Dependencies, data, weights and container images retain their own terms. The repository does not distribute the models, the dataset or a database image.
+
+- [ContractNLI](https://stanfordnlp.github.io/contract-nli/) by Yuta Koreeda and Christopher D. Manning (2021), Hitachi America, Ltd. See [the paper](https://aclanthology.org/2021.findings-emnlp.164/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software segments text, extracts links and scores hypotheses. Derived results contain identifiers, offsets, predictions and aggregates. The included sample agreements are fictional.
+- [Qwen2.5 3B Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE) runs locally through Ollama. Its research license limits this configuration to non-commercial evaluation. See the [license](../static/qwen-license.txt) and [notice](../static/Notice.txt). Obtain commercial rights or replace the model and re-evaluate before commercial use.
+- [HydraDB](https://github.com/hydra-db/hydradb) uses Elastic License 2.0. It runs as a private database. The app does not offer database access as a service.
+- [SelfGraph](https://github.com/hydra-db/selfgraph) uses Apache 2.0. Its supported extractor interface hosts this project's deterministic clause rules. [BGE small en v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) is the embedding model.
+- The exact Python dependencies are in [requirements.txt](../requirements.txt). Inspect installed package metadata and license files for each dependency. Primary service dependencies include FastAPI and Pydantic (MIT), Uvicorn and HTTPX (BSD), ONNX Runtime (MIT), NumPy (BSD and bundled notices), the Neo4j Python driver (Apache and Python licenses) and Playwright (Apache 2.0).
