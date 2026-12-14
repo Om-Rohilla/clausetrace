@@ -31,6 +31,8 @@ def run():
             print(name, len(errors), "violations", flush=True)
             failures.extend((name, error) for error in errors)
 
+        page.goto(URL.rstrip("/") + "/overview.html")
+        scan("Homepage")
         page.goto(URL)
         find = page.locator
         expect(find(".limit")).to_be_visible()
@@ -39,8 +41,8 @@ def run():
         page.keyboard.press("Enter")
         expect(find("#result")).to_be_focused()
         scan("Workspace")
-        find("summary").press("Enter")
-        expect(find("details")).to_have_attribute("open", "")
+        find("#result summary").press("Enter")
+        expect(find("#result details")).to_have_attribute("open", "")
         scan("Graph comparison")
         find("#reviewAll").press("Enter")
         expect(find("#batchExport")).to_be_enabled()
@@ -49,9 +51,12 @@ def run():
         expect(find("#reviewAll")).to_be_focused()
         for button, title in [
             ("guide", "Guide"),
+            ("toNote", "Counsel note"),
             ("paste", "Paste"),
             ("resetSession", "Clear confirmation"),
         ]:
+            if button in ("paste", "resetSession"):
+                find("#actions").press("Enter")
             find("#" + button).press("Enter")
             scan(title)
             page.keyboard.press("Escape")
@@ -59,6 +64,7 @@ def run():
         scan("Phone")
         find(".limit").press("Enter")
         expect(find("#back")).to_be_focused()
+        scan("Mobile agreement")
         find("#back").press("Enter")
         expect(find(".limit")).to_be_focused()
         find(".wider button").press("Enter")

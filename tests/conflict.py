@@ -18,7 +18,7 @@ def run():
         if path == "api/samples":
             return request.fulfill(json={"samples": SAMPLES, "checks": CHECKS})
         if path != "api/review":
-            files = {"", "review.js", "style.css", "mark.svg"}
+            files = {"", "shared.js", "icons.svg", "review.js", "style.css", "mark.svg"}
             if path not in files:
                 return request.abort()
             return request.fulfill(path=Path("static") / (path or "index.html"))
@@ -52,12 +52,15 @@ def run():
         page.goto("http://test.invalid/")
         find = page.locator
         expect(find(".verdict .status")).to_have_text("Supported")
+        find("#toNote").click()
         find("#note").fill("Ask counsel.")
+        page.keyboard.press("Escape")
         find(".wider button").click()
         expect(find(".verdict .status")).to_have_text("Needs review")
         expect(find(".wider")).to_contain_text("First check — Supported")
         expect(find(".wider")).to_contain_text("No decisive language found")
         expect(find("#note")).to_have_value("Ask counsel.")
+        find("#toNote").click()
         with page.expect_download() as receipt:
             find("#export").click()
         note = receipt.value.path().read_text()

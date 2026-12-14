@@ -1,0 +1,149 @@
+{
+  "version": "1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10",
+  "units": [
+    {
+      "id": "c0",
+      "start": 0,
+      "end": 106,
+      "section": "1",
+      "text": "\u00a71. Purpose\nNorthstar Studio (Discloser) and Finch Labs (Recipient) are evaluating a joint design project."
+    },
+    {
+      "id": "c1",
+      "start": 107,
+      "end": 193,
+      "section": "1",
+      "text": "Confidential Information includes sketches, pricing and written or oral product plans."
+    },
+    {
+      "id": "c2",
+      "start": 195,
+      "end": 313,
+      "section": "2",
+      "text": "\u00a72. Deletion\nWhen this deal ends, the Recipient must delete every copy of the Confidential Information, subject to \u00a76."
+    },
+    {
+      "id": "c3",
+      "start": 315,
+      "end": 460,
+      "section": "3",
+      "text": "\u00a73. Confidentiality\nThe Recipient shall not disclose Confidential Information to any outside party without the Discloser\u2019s prior written consent."
+    },
+    {
+      "id": "c4",
+      "start": 462,
+      "end": 580,
+      "section": "4",
+      "text": "\u00a74. Working files\nThe Recipient must keep all digital copies on managed devices and record the location of every copy."
+    },
+    {
+      "id": "c5",
+      "start": 582,
+      "end": 676,
+      "section": "5",
+      "text": "\u00a75. Term\nThe deal ends on the earlier of project cancellation or delivery of the final design."
+    },
+    {
+      "id": "c6",
+      "start": 678,
+      "end": 800,
+      "section": "6",
+      "text": "\u00a76. Records\nThe Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to \u00a72."
+    },
+    {
+      "id": "c7",
+      "start": 802,
+      "end": 918,
+      "section": "7",
+      "text": "\u00a77. Continuing duties\nThe confidentiality obligations in \u00a73 continue for any copy kept under \u00a76 after the deal ends."
+    }
+  ],
+  "warnings": [],
+  "run": "4b3bf7f1bae740db9ddd347f38ed53e5",
+  "mode": "graph",
+  "query_tokens": 29,
+  "attempts": 1,
+  "usd": 0,
+  "input_tokens": 432,
+  "output_tokens": 19,
+  "label": "Contradiction",
+  "cite": [
+    "c2",
+    "c6"
+  ],
+  "error": null,
+  "seeds": [
+    "c2",
+    "c3",
+    "c7"
+  ],
+  "ids": [
+    "c2",
+    "c3",
+    "c6"
+  ],
+  "added": [
+    "c6"
+  ],
+  "displaced": [
+    "c7"
+  ],
+  "paths": [
+    {
+      "src": "c6",
+      "dst": "c2",
+      "kind": "EXCEPTION_TO",
+      "end": 714,
+      "method": "clause-rules-1",
+      "start": 704
+    }
+  ],
+  "rejected": [
+    {
+      "src": "c2",
+      "dst": "c6",
+      "kind": "REFERENCES",
+      "end": 312,
+      "method": "clause-rules-1",
+      "start": 310
+    },
+    {
+      "src": "c6",
+      "dst": "c2",
+      "kind": "REFERENCES",
+      "end": 799,
+      "method": "clause-rules-1",
+      "start": 797
+    },
+    {
+      "src": "c7",
+      "dst": "c3",
+      "kind": "SURVIVES",
+      "end": 861,
+      "method": "clause-rules-1",
+      "start": 859
+    },
+    {
+      "src": "c7",
+      "dst": "c6",
+      "kind": "SURVIVES",
+      "end": 897,
+      "method": "clause-rules-1",
+      "start": 895
+    }
+  ],
+  "context": 87,
+  "ms": 1392.84,
+  "model": "qwen3.5:9b",
+  "passage_limit": 3,
+  "related": [
+    {
+      "src": "c7",
+      "dst": "c6",
+      "kind": "SURVIVES",
+      "end": 897,
+      "method": "clause-rules-1",
+      "start": 895
+    }
+  ]
+}

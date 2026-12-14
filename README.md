@@ -4,7 +4,7 @@ Can we promise the customer that every copy will be deleted when the deal ends?
 
 ClauseTrace helps deal teams check a promise against a non-disclosure agreement. Open a finding to read the source, try a change on a copy and download a question for counsel with exact quotations.
 
-[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com) · [Explore the comparison](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html) · [Read a real export](docs/example.md)
+[Open the research demo](https://sen-finally-over-lyric.trycloudflare.com/overview.html) · [Explore the comparison](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html) · [Read a real export](docs/example.md)
 
 The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake and connected. If it expires, the local setup below runs the same app. Use only fictional or public English text. This is an evaluation tool for preparing a question for counsel.
 
@@ -12,9 +12,13 @@ The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake
 
 ## Try it
 
-1. Open Northstar × Finch. Use the magnifier to find a phrase, or select the deletion rule in §2 and follow its exception to §6. Check the continuing duty in §7.
+Start at `/overview.html` for the hackathon. The workspace remains at `/`, the report at `/evaluation.html` and a saved response at `/example.html`. [Recording walkthrough](docs/hackathon-demo.md).
+
+![Overview with sample questions](docs/overview.png)
+
+1. Choose **Open sample review** for Northstar × Finch. Use the magnifier to find a phrase, or select the deletion rule in Section 2 and follow its exception to Section 6. Check the continuing duty in Section 7.
 2. Expand **Compare passages**. The first check on this short agreement used three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
-3. Choose **Edit note**, flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
+3. Choose **Counsel note**, flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
 4. Choose **Run all 5 checks**. The summary reuses completed checks in the tab, then checks each remaining statement in turn. Open a row to read its evidence or download all five notes together. A pause preserves completed findings. Custom claims stay separate.
 5. Select **Edit a copy**, remove the records exception and its references, then run the check. The app ingests a new version. Compare the two results and return to the original from the agreement menu.
 6. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
@@ -71,11 +75,11 @@ ollama pull qwen3.5:9b
 CLAUSETRACE_READER=qwen make up
 ```
 
-Visit [localhost on port 8030](http://127.0.0.1:8030). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.
+Visit [localhost on port 8030](http://127.0.0.1:8030/overview.html). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.
 
-To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. Outputs stay under output/playwright. The browser check reads back the exported file. Use `.venv/bin/python -m tests.conflict` to test a disagreement with synthetic browser responses and no inference. Its timings are automated and do not measure how fast a person understands an agreement.
+To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. Outputs stay under output/playwright. The browser check reads back the exported file. Run `.venv/bin/python -m tests.presentation` for repeated headings, Unicode offsets, line endings, error states and homepage shortcuts. Use `.venv/bin/python -m tests.conflict` to test a disagreement with synthetic browser responses and no inference. Its timings are automated and do not measure how fast a person understands an agreement.
 
-For the accessibility smoke test, install the test browser as above and use the following with the app running. This checks keyboard navigation and runs selected axe-core WCAG A/AA rules in Chromium across ten UI states. Real screen reader and usability testing are still needed.
+For the accessibility smoke test, install the test browser as above and use the following with the app running. This checks keyboard navigation and runs selected axe-core WCAG A/AA rules in Chromium across thirteen UI states. Real screen reader and usability testing are still needed.
 
 ```sh
 npm install --prefix .local/qa --ignore-scripts --no-fund --no-audit axe-core@4.10.3

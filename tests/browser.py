@@ -1,8 +1,10 @@
 """Exercise a real, signed-out Chromium browser against a running deployment."""
 
-import os, time
+import os
+import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+
+from playwright.sync_api import expect, sync_playwright
 
 OUT = Path("output/playwright")
 URL = os.getenv("APP_URL", "http://127.0.0.1:8030")
@@ -12,13 +14,15 @@ def run():
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport=dict(width=1440, height=920))
+        page = browser.new_page(viewport={"width": 1440, "height": 920})
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.set_default_timeout(30000)
         expect.set_options(timeout=30000)
         started = time.monotonic()
-        page.goto(URL)
+        page.goto(URL.rstrip("/") + "/overview.html")
+        expect(page.locator("h1")).to_have_text("Check a promise against an NDA")
+        page.get_by_text("Open sample review").click()
         find = page.locator
 
         def done():
@@ -28,16 +32,19 @@ def run():
         done()
         expect(find(".selected")).to_be_in_viewport()
         assert page.evaluate("document.documentElement.scrollHeight<=innerHeight+1")
-        expect(find(".graphChange")).to_contain_text("§6")
+        expect(find(".graphChange")).to_contain_text("Section 6")
         expect(find("#reviewAll")).to_be_enabled()
         page.screenshot(path=OUT / "review.png")
         print("Finding", find("#result .status").inner_text(), flush=True)
-        expect(find(".limit")).to_contain_text("statutory recordkeeping")
+        expect(find(".limit")).to_contain_text("Section 6 · Records")
+        expect(find(".selected")).to_contain_text("statutory recordkeeping")
+        find("#full").click()
         expect(find("#reader")).to_contain_text("Northstar Studio")
         find(".quote").first.click()
         expect(find(".selected")).to_contain_text("delete every copy")
         find(".limit").click()
         expect(find(".selected")).to_contain_text("encrypted archival copy")
+        find("#toNote").click()
         find("#flag").check()
         with page.expect_download() as download:
             find("#export").click()
@@ -60,6 +67,7 @@ def run():
             "s",
             flush=True,
         )
+        page.keyboard.press("Escape")
         original = find("#reader").text_content()
         find("#search").click()
         find("#find").fill("Recipient")
@@ -83,10 +91,13 @@ def run():
         find(".savedItem").click()
         find("#toNote").click()
         expect(find("#note")).to_be_focused()
-        find("summary").click()
-        expect(find("details")).to_contain_text("EXCEPTION_TO")
-        find("summary").click()
+        page.keyboard.press("Escape")
+        find("#result summary").click()
+        expect(find("#result details")).to_contain_text("EXCEPTION_TO")
+        find("#result summary").click()
+        find("#toNote").click()
         find("#note").fill("Which statutory rule applies?")
+        page.keyboard.press("Escape")
         # Exercise recovery from a failed batch request without altering stored findings.
         page.route("**/api/review", lambda route: route.abort(), times=1)
         find("#reviewAll").focus()
@@ -116,13 +127,15 @@ def run():
             "Certificate",
             "Deletion",
         ]:
-            page.get_by_role("button", name=title, exact=True).click()
+            find("#compact").select_option(label=title)
             done()
             print(title, find("#result .status").inner_text(), flush=True)
         expect(find("#note")).to_have_value("Which statutory rule applies?")
         expect(find("#flag")).to_be_checked()
-        find("#edit").click()
-        find("#remove").click()
+        find(".tryEdit").click()
+        expect(find("#changes")).to_contain_text("Section 7")
+        expect(find("#field")).not_to_have_value(original)
+        assert "§6" not in find("#field").input_value()
         find("#submit").click()
         expect(find("#diff")).to_be_visible()
         page.screenshot(path=OUT / "compare.png")
@@ -131,7 +144,9 @@ def run():
         find("#diff .close").click()
         find("#case").select_option("1")
         done()
+        find("#full").click()
         expect(find("#reader")).to_contain_text("Meridian")
+        find("#actions").click()
         find("#paste").click()
         find("#field").fill(
             "§1. The Recipient must insure all sketches for forty days.\n§2. The Recipient may exhibit them only with prior written approval."
@@ -147,12 +162,14 @@ def run():
         print("New claim", find("#result .status").inner_text(), flush=True)
         find(".quote").first.click()
         expect(find(".selected")).to_contain_text("sketches")
+        find("#toNote").click()
         with page.expect_download() as fresh:
             find("#export").click()
         fresh.value.save_as(OUT / "fresh.md")
         assert "forty days" in (OUT / "fresh.md").read_text()
+        page.keyboard.press("Escape")
         mobile = browser.new_page(
-            viewport=dict(width=390, height=844), is_mobile=True, has_touch=True
+            viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
         )
         mobile.goto(URL)
         expect(mobile.locator(".limit")).to_be_visible()
@@ -175,7 +192,7 @@ def run():
             )
         page.set_viewport_size({"width": 1440, "height": 900})
         with page.expect_popup() as popup:
-            find(".resultsLink").click()
+            find("header .resultsLink").click()
         results = popup.value
         expect(results.locator("#chart")).to_contain_text("55.09%")
         expect(results.locator("#chart")).to_contain_text("54.33%")
@@ -187,9 +204,11 @@ def run():
         results.set_viewport_size({"width": 350, "height": 800})
         assert results.evaluate("document.documentElement.scrollWidth<=innerWidth")
         results.close()
+        find("#actions").click()
         find("#resetSession").click()
         find("#clearDialog .close").click()
         expect(find(".claim")).to_contain_text("forty days")
+        find("#actions").click()
         find("#resetSession").click()
         with page.expect_navigation():
             find("#confirmClear").click()
@@ -197,8 +216,10 @@ def run():
         expect(find("#case option")).to_have_count(2)
         expect(find("#reader")).to_contain_text("Northstar")
         expect(find("#flagCount")).to_have_text("0")
+        find("#toNote").click()
         find("#note").fill("Keep this question through both reads.")
         find("#flag").check()
+        page.keyboard.press("Escape")
         page.route("**/api/review", lambda route: route.abort(), times=1)
         find(".wider button").click()
         expect(find(".wider button")).to_have_text("Retry wider check")
@@ -209,6 +230,7 @@ def run():
         expect(find("#flag")).to_be_checked()
         expect(find(".wider")).to_contain_text("First check")
         page.screenshot(path=OUT / "wider.png")
+        find("#toNote").click()
         with page.expect_download() as expanded:
             find("#export").click()
         expanded.value.save_as(OUT / "expanded.md")
@@ -222,7 +244,9 @@ def run():
         ]:
             assert phrase in wide, phrase
         print("Wider check", find(".wider p").first.inner_text(), flush=True)
+        page.keyboard.press("Escape")
         # A longer input starts with a twelve-passage budget.
+        find("#actions").click()
         find("#paste").click()
         find("#field").fill(
             "\n".join(

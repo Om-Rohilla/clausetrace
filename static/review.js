@@ -11,45 +11,6 @@ const button = (value, fn, cls) => {
   b.onclick = fn;
   return b;
 };
-const glyphs = {
-  plus: "M12 5v14M5 12h14",
-  minus: "M5 12h14",
-  x: "M6 6l12 12M6 18L18 6",
-  down: "m6 9 6 6 6-6",
-  up: "m6 15 6-6 6 6",
-  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
-  file: "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4",
-  flag: "M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0",
-  edit: "M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z",
-  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
-  trace:
-    "M7 6h10M7 18h10M5 8v8M7 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM7 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
-  note: "M4 3h16v13l-5 5H4zM15 21v-5h5M8 8h8m-8 4h5",
-  copy: "M8 8h13v13H8zM15 5V3H3v12h2",
-  help: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01",
-  shield: "M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5zM8 12l3 3 5-6",
-  trash: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7",
-  archive: "M3 4h18v5H3zM5 9v11h14V9M10 13h4",
-  share:
-    "M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l7-5M8 13l7 5",
-  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2",
-  award: "M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM8 15l-1 7 5-3 5 3-1-7",
-  arrow: "M6 18 18 6M7 6h11v11",
-  check: "m4 12 5 5L20 6",
-  alert: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 4h.01",
-};
-function icon(name) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(svg.namespaceURI, "path");
-  path.setAttribute("d", glyphs[name]);
-  svg.append(path);
-  return svg;
-}
-document
-  .querySelectorAll("[data-icon]")
-  .forEach((n) => n.prepend(icon(n.dataset.icon)));
 
 const labels = {
   Entailment: "Supported",
@@ -71,97 +32,168 @@ function notify(msg) {
   clearTimeout(toast);
   toast = setTimeout(() => ($("toast").textContent = ""), 3500);
 }
+
+const phone = () => matchMedia("(max-width: 850px)").matches;
+const questions = [
+  "Can we promise to delete every copy?",
+  "Can we keep an archival copy?",
+  "Can we share information with outside advisers?",
+  "Does confidentiality continue after the deal ends?",
+  "Do we owe a deletion certificate?",
+];
+let view = "linked",
+  lastQuote,
+  activeId;
+const anchor = (u) => reference.label(u) + " · " + u.start + "–" + u.end;
 function menu() {
-  const onCheck = $("checks").contains(document.activeElement);
   $("paste").disabled = $("custom").disabled = false;
   $("case").replaceChildren(
     ...docs.map((d, i) => new Option(d.name, i, false, i === doc)),
   );
   $("kind").textContent = doc < 2 ? "Sample NDA" : "Session copy";
   $("compact").replaceChildren(
-    ...checks.map(([title], i) => new Option(title, i, false, i === check)),
+    ...checks.map(([name], i) => new Option(name, i, false, i === check)),
   );
-  $("checks").replaceChildren(
-    ...checks.map(([title], i) => {
-      const b = button(title, () => {
-        check = i;
-        run();
-      });
-      b.setAttribute("aria-pressed", i === check);
-      b.prepend(
-        icon(["trash", "archive", "share", "clock", "award"][i] || "file"),
-      );
-      b.append(el("span", null, "indicator"));
-      return b;
-    }),
-  );
+  $("position").textContent = check < 5 ? check + 1 + " of 5" : "Custom";
   progress();
-  if (onCheck) $("checks").children[check].focus({ preventScroll: true });
-  $("checks").children[check].scrollIntoView({
-    block: "nearest",
-    inline: "nearest",
-  });
 }
+function showPane(show) {
+  document.body.classList.toggle("reading", show);
+  $("showResult").setAttribute("aria-pressed", !show);
+  $("showSource").setAttribute("aria-pressed", show);
+}
+$("showResult").onclick = () => showPane(false);
+$("showSource").onclick = () => showPane(true);
+for (const [id, delta] of [
+  ["before", -1],
+  ["after", 1],
+])
+  $(id).onclick = () => {
+    if (!checks.length) return;
+    check = (check + delta + checks.length) % checks.length;
+    run();
+  };
 function source(d, r) {
+  clearMatches();
   const reader = $("reader"),
-    chars = Array.from(d.text);
+    chars = Array.from(d.text),
+    original = view === "original";
+  const selected = new Set([
+    ...r.evidence,
+    ...r.supplement,
+    ...(r.wider?.evidence || []),
+    activeId,
+  ]);
+  const linked = view === "linked";
+  for (const id of ["linked", "full", "original"])
+    $(id).setAttribute("aria-pressed", view === id);
+  reader.setAttribute(
+    "aria-label",
+    original
+      ? "Original wording"
+      : linked
+        ? "Linked sections, reading copy"
+        : "Full agreement, reading copy",
+  );
   reader.replaceChildren();
   let end = 0;
+  if (!original) {
+    const title = el("div", d.name, "paperTitle");
+    title.append(
+      el(
+        "small",
+        linked
+          ? "Linked sections · Reading copy"
+          : "Full agreement · Reading copy",
+      ),
+    );
+    reader.append(title);
+  }
   for (const u of r.units) {
-    reader.append(chars.slice(end, u.start).join(""));
+    if (linked && !selected.has(u.id)) continue;
+    if (!linked)
+      reader.append(
+        original
+          ? chars.slice(end, u.start).join("")
+          : reference.spell(chars.slice(end, u.start).join("")),
+      );
     const line = el("span");
     line.id = u.id;
-    const pos = u.text.indexOf("\n");
-    if (pos > 0 && pos < 80) {
-      line.append(el("b", u.text.slice(0, pos)), u.text.slice(pos));
-    } else line.textContent = u.text;
+    const match = reference.parts(u);
+    if (original) line.textContent = u.text;
+    else {
+      if (match || linked) line.append(el("b", reference.label(u, true)));
+      line.append(
+        el(
+          "span",
+          reference.spell(u.text.slice(match?.[0].length || 0)),
+          "bodyText",
+        ),
+      );
+    }
+    if (linked) line.className = "passage";
     reader.append(line);
     end = u.end;
   }
-  reader.append(chars.slice(end).join(""));
+  if (!linked)
+    reader.append(
+      original
+        ? chars.slice(end).join("")
+        : reference.spell(chars.slice(end).join("")),
+    );
   reader.scrollTop = 0;
 }
-const anchor = (u) =>
-  (u.section ? "§" + u.section : u.id) + " · " + u.start + "–" + u.end;
-let lastQuote;
+function changeView(next) {
+  if (!current) return;
+  view = next;
+  if (!$("searchbar").hidden) $("clear").click();
+  source(docs[doc], current);
+  if (activeId) jump(activeId, false);
+}
+for (const id of ["linked", "full", "original"])
+  $(id).onclick = () =>
+    changeView(id === "original" && view === id ? "full" : id);
 function jump(id, move = true) {
-  if (move) lastQuote = document.activeElement;
+  if (move) {
+    lastQuote = document.activeElement;
+    if (!$("searchbar").hidden) $("clear").click();
+    showPane(true);
+  }
+  activeId = id;
+  if (!$(id)) source(docs[doc], current);
   document
     .querySelectorAll(".selected,.quote.active")
     .forEach((n) => n.classList.remove("selected", "active"));
-  if (move && !$("searchbar").hidden) $("clear").click();
   const target = $(id),
-    reader = $("reader");
+    reader = $("reader"),
+    u = current.by[id];
   target.classList.add("selected");
-  document
-    .querySelectorAll('[data-source="' + id + '"]')
-    .forEach((n) => n.classList.add("active"));
-  const u = current.by[id];
+  for (const n of document.querySelectorAll(".quote"))
+    n.classList.toggle("active", n.dataset.source === id);
   $("anchor").textContent =
     anchor(u) + " · SHA-256 " + current.version.slice(0, 10);
-  if (move && matchMedia("(max-width:850px)").matches) {
-    reader.parentElement.scrollIntoView({ block: "start" });
-    $("back").focus({ preventScroll: true });
-  }
+  if (move && phone()) $("back").focus({ preventScroll: true });
   if (move)
-    $("announcement").textContent = "Selected " + anchor(u) + ". " + u.text;
+    $("announcement").textContent =
+      "Selected " + anchor(u) + ". " + reference.spell(u.text);
   reader.scrollTop +=
     target.getBoundingClientRect().top -
     reader.getBoundingClientRect().top -
-    reader.clientHeight * 0.39;
+    reader.clientHeight * 0.31;
 }
 function quote(u, type, limit = false) {
   const b = button("", () => jump(u.id), "quote" + (limit ? " limit" : ""));
   b.dataset.source = u.id;
-  const head = el("strong");
-  const title = el("span", type);
-  const section = el("span", u.section ? "§" + u.section : u.id, "ref");
-  head.append(section, title, icon("arrow"));
-  b.append(head, el("span", u.text.replace(/^§[^\n]+\n/, ""), "excerpt"));
+  b.append(
+    el("strong", reference.label(u, true)),
+    el("span", type),
+    icon("caret-right"),
+  );
   b.title = "Open source · " + anchor(u);
   b.setAttribute("aria-controls", "reader");
   return b;
 }
+
 function prepare(r, claim) {
   r.by = Object.fromEntries(r.units.map((u) => [u.id, u]));
   const exception = r.paths.find(
@@ -215,14 +247,37 @@ function prepare(r, claim) {
             : "The cited wording conflicts with the claim as written.");
   if (limited && r.status === "Contradicted")
     r.reason = "The wording allows an exception. " + r.reason;
+  r.reason = reference.spell(r.reason);
   r.note = limited
     ? "Can we promise deletion except for the copy allowed by " +
-      (r.by[limited.src].section
-        ? "§" + r.by[limited.src].section
-        : limited.src) +
+      reference.label(r.by[limited.src]) +
       "? Please confirm the permitted purpose and the duties that continue for that copy."
     : "Does the agreement establish the following claim, and what qualifications should we include?\n\n" +
-      claim;
+      reference.spell(claim);
+  const rule = limited && r.by[limited.dst],
+    exceptionUnit = limited && r.by[limited.src];
+  r.northstar = !!(
+    limited &&
+    r.status === "Contradicted" &&
+    r.version ===
+      "1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10" &&
+    claim === checks[0][1] &&
+    rule.section === "2" &&
+    exceptionUnit.section === "6" &&
+    [rule, exceptionUnit].every((u) => r.cite.includes(u.id)) &&
+    r.related.some(
+      (p) =>
+        p.kind === "SURVIVES" &&
+        p.dst === limited.src &&
+        r.by[p.src].section === "7",
+    )
+  );
+  if (r.northstar)
+    r.reason =
+      "The NDA allows an exception. Finch may keep one encrypted archival copy for statutory recordkeeping. It must stay confidential.";
+  r.evidence = [...new Set([...r.evidence, ...r.cite])].sort(
+    (a, b) => r.by[a].start - r.by[b].start,
+  );
   r.flag = false;
   return r;
 }
@@ -264,9 +319,9 @@ function inspect(r) {
             ? "Added · "
             : r.displaced.includes(i)
               ? "Replaced · "
-              : "") + anchor(r.by[i]),
+              : "Retained · ") + anchor(r.by[i]),
         ),
-        el("span", r.by[i].text),
+        el("span", reference.spell(r.by[i].text)),
       );
       box.append(item);
     }
@@ -294,47 +349,51 @@ function inspect(r) {
       "small",
       (r.model ? r.model + " · " : "") +
         "Model citations · " +
-        (r.cite.join(", ") || "none") +
+        (r.cite.map((i) => reference.label(r.by[i])).join(", ") || "none") +
         " · " +
         r.ms +
         " ms · " +
         r.run,
     ),
   );
+  panel.append(
+    el(
+      "p",
+      "Reviewer follow-ups outside the model input · " +
+        (r.related.map((p) => reference.label(r.by[p.src])).join(", ") ||
+          "none") +
+        ". This compares two reading lists. Only the graph-assisted list was assessed.",
+    ),
+  );
   return panel;
 }
+
 function graphChange(r) {
   const box = el("div", null, "graphChange");
-  const ref = (id) => (r.by[id].section ? "§" + r.by[id].section : id);
-  const added = r.added.map(ref).join(", ");
-  const lost = r.displaced.map(ref).join(", ");
-  const relation = r.paths.find(
-    (p) =>
-      p.kind === "EXCEPTION_TO" &&
-      r.added.includes(p.src) &&
-      r.seeds.includes(p.dst),
-  );
-  const message = relation
-    ? "HydraDB found the exception in " +
-      ref(relation.src) +
-      " by following the link from " +
-      ref(relation.dst) +
-      "."
-    : added
-      ? "HydraDB added " + added + " through a clause link."
+  const found =
+    r.northstar &&
+    r.paths.some(
+      (p) =>
+        p.kind === "EXCEPTION_TO" &&
+        p.src === r.limiting &&
+        r.added.includes(p.src) &&
+        r.seeds.includes(p.dst) &&
+        r.by[p.dst].text.includes("§6"),
+    );
+  const text = found
+    ? "The first search missed Section 6. ClauseTrace found it by following a reference in Section 2."
+    : r.added.length
+      ? "Following links added " +
+        r.added.map((id) => reference.label(r.by[id])).join(", ") +
+        " to the model’s reading list."
       : "Following links added no new passages for this check.";
   box.append(
-    icon("trace"),
-    el(
-      "span",
-      message +
-        (lost
-          ? " This moved " + lost + " out of the model’s reading list."
-          : ""),
-    ),
+    el("h3", found ? "How we found the exception" : "How we found the wording"),
+    el("p", text),
   );
   return box;
 }
+
 function additionalReview(r) {
   const box = el("section", null, "wider");
   box.setAttribute("aria-label", "Wider check");
@@ -440,85 +499,82 @@ function render(r) {
   current = r;
   const d = docs[doc],
     out = $("result");
+
+  activeId = r.limiting || r.evidence[0];
   source(d, r);
   const label = el("div", r.status, "status " + (r.unclear ? "" : r.label));
   label.prepend(
     icon(r.unclear ? "help" : r.label === "Entailment" ? "check" : "alert"),
   );
   const line = el("div", null, "row verdict");
-  line.append(label, el("span", checks[check][0], "topic"));
   const wording = el("p", r.claim, "claim");
   const question = el(
-    "h2",
-    check === 0
-      ? "Can we promise to delete every copy when the deal ends?"
-      : r.claim,
+    "h1",
+    questions[check] || r.claim,
+    "question" + (check > 4 ? " claim" : ""),
   );
-  question.className = check === 0 ? "question" : "question claim";
+  const see = button("View exact claim", () => {
+    wording.hidden = !wording.hidden;
+    see.textContent = wording.hidden ? "View exact claim" : "Hide exact claim";
+    see.setAttribute("aria-expanded", !wording.hidden);
+  });
+  see.setAttribute("aria-expanded", "false");
+  wording.hidden = true;
+  const flag = button("", () => {
+    $("flag").checked = !r.flag;
+    $("flag").dispatchEvent(new Event("change"));
+  });
+  flag.id = "quickFlag";
+  line.append(label);
+  if (check < 5) line.append(see);
+  line.append(flag);
   $("reviewAll").disabled = false;
   $("announcement").textContent =
     checks[check][0] + ". " + r.status + ". " + r.reason;
-  out.replaceChildren(line, question, el("p", r.reason, "reason"));
-  if (check === 0) {
-    const see = button(
-      "View exact claim",
-      () => {
-        wording.hidden = !wording.hidden;
-        see.textContent = wording.hidden
-          ? "View exact claim"
-          : "Hide exact claim";
-      },
-      "textBtn",
-    );
-    wording.hidden = true;
-    out.append(see, wording);
-  }
+  out.replaceChildren(question, el("p", r.reason, "reason"), line); if(check<5) out.append(wording);
   if (r.warnings.length > 1)
-    out.append(el("small", r.warnings.slice(1).join(" ")));
+    out.append(el("small", reference.spell(r.warnings.slice(1).join(" "))));
   const block = el("section");
   block.id = "evidence";
   const head = el("div", null, "row");
   head.append(
-    el("h3", r.unclear ? "Inconclusive passages" : "Evidence trail"),
-    el("small", r.ids.length + " of " + r.units.length + " read by model"),
+    el("h3", r.unclear ? "Inconclusive passages" : "Sources"),
+    el("small", r.ids.length + " of " + r.units.length + " passages read"),
   );
-  block.append(
-    head,
-    el("p", "Select a passage to read it in the agreement.", "hint"),
-  );
+  block.append(head);
   for (const id of r.evidence) {
-    const limit = id === r.limiting;
     block.append(
       quote(
         r.by[id],
-        limit
-          ? "Retention exception"
-          : r.unclear
-            ? "Candidate"
-            : r.cite.includes(id)
-              ? r.limiting
-                ? "Deletion rule"
-                : "Model citation"
-              : "Linked rule",
-        limit,
+        r.unclear ? "Candidate" : r.cite.includes(id) ? "Cited" : "Linked",
+        id === r.limiting,
       ),
     );
   }
   for (const id of r.supplement)
-    block.append(quote(r.by[id], "Continuing duty"));
-  if (r.supplement.length)
-    block.append(
-      el("small", "Continuing duties are a separate follow-up for you."),
-    );
+    block.append(quote(r.by[id], "Reviewer follow-up"));
   out.append(block, graphChange(r), inspect(r));
+  if (doc === 0 && r.northstar && !r.unclear) {
+    const test = button(
+      "What changes without Section 6?",
+      () => {
+        edit("edit");
+        $("remove").click();
+      },
+      "tryEdit",
+    );
+    test.prepend(icon("git-diff"));
+    out.append(test);
+  }
+
   if (r.passage_limit === 3 && r.ids.length < r.units.length)
     out.append(additionalReview(r));
   $("search").disabled = $("toNote").disabled = false;
-  $("counsel").hidden = false;
+  $("editMenu").disabled = false;
   progress();
   $("note").value = r.note;
   $("flag").checked = r.flag;
-  $("downloadNote").disabled = false;
+
   $("export").disabled = false;
   $("edit").disabled = false;
   const older = states.get(d.parent + "-" + check);
@@ -556,7 +612,17 @@ function comparison(a, b) {
   );
   $("diff").showModal();
 }
-async function evaluateClaim(d, claim, expanded = false) {
+const pending = new Map();
+function evaluateClaim(d, claim, expanded = false) {
+  const id = JSON.stringify([d.text, claim, expanded]);
+  if (!pending.has(id))
+    pending.set(
+      id,
+      requestReview(d, claim, expanded).finally(() => pending.delete(id)),
+    );
+  return pending.get(id);
+}
+async function requestReview(d, claim, expanded) {
   const response = await fetch("/api/review", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -577,11 +643,20 @@ async function evaluateClaim(d, claim, expanded = false) {
         ? data.detail
         : "Enter an English statement between 8 and 350 characters.",
     );
+  const sourceChars = Array.from(d.text);
+  if (
+    !data.units.every(
+      (u) => sourceChars.slice(u.start, u.end).join("") === u.text,
+    )
+  )
+    throw new Error("The source ranges could not be verified.");
   return prepare(data, claim);
 }
 async function run() {
   const token = ++generation;
   menu();
+  showPane(false);
+  view = "linked";
   const d = docs[doc],
     claim = checks[check][1];
   if (!$("searchbar").hidden) $("clear").click();
@@ -597,14 +672,9 @@ async function run() {
   $("reader").textContent = d.text;
   $("reader").scrollTop = 0;
   $("anchor").textContent = "";
-  $("export").disabled = $("edit").disabled = $("counsel").hidden = true;
+  $("export").disabled = $("edit").disabled = $("editMenu").disabled = true;
   $("result").replaceChildren(
-    el(
-      "h2",
-      check === 0
-        ? "Can we promise to delete every copy when the deal ends?"
-        : checks[check][0],
-    ),
+    el("h2", check === 0 ? questions[0] : checks[check][0]),
     el("p", claim),
     el("p", "Checking clauses and following references…", "status"),
   );
@@ -617,7 +687,7 @@ async function run() {
     if (token !== generation) return;
     $("announcement").textContent = "No finding issued. Retry this check.";
     $("result").replaceChildren(
-      el("h2", "No finding issued"),
+      el("h1", "No finding issued"),
       el(
         "p",
         navigator.onLine
@@ -627,8 +697,16 @@ async function run() {
           : "You’re offline. Reconnect to check the agreement.",
       ),
       button("Retry", () => run(), "link"),
+      fallback(),
     );
   }
+}
+function fallback() {
+  const a = el("a", "View recorded fictional example");
+  a.href = "/example.html";
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
 }
 function edit(which) {
   mode = which;
@@ -645,8 +723,9 @@ function edit(which) {
     : "Agreement text";
   $("policy").hidden = false;
   field.value = copy ? docs[doc].text : "";
+  rawField = copy ? docs[doc].text : "";
+  $("changes").hidden = true;
   field.minLength = claim ? 8 : 20;
-  field.maxLength = claim ? 350 : 12000;
   field.classList.toggle("short", claim);
   field.setCustomValidity("");
   $("remove").hidden = !copy || doc !== 0;
@@ -662,28 +741,63 @@ $("remove").onclick = () => {
     .value.replace(", subject to §6", "")
     .replace(/\n\n§6\. Records\n[^\n]+/, "")
     .replace("for any copy kept under §6 ", "");
+  rawField = $("field").value;
+  $("changes").hidden = false;
+  $("changes").textContent =
+    "Proposed removals from the reading copy — “, subject to Section 6” in Section 2, all of Section 6 (Records) and “for any copy kept under Section 6 ” in Section 7. The original stays available.";
   $("remove").hidden = true;
+  showLength();
+};
+let rawField = "";
+const limit = () => (mode === "custom" ? 350 : 12000);
+$("field").onpaste = (e) => {
+  const field = $("field"),
+    clip = e.clipboardData?.getData("text/plain");
+  if (!clip) return;
+  e.preventDefault();
+  const start = field.selectionStart,
+    end = field.selectionEnd;
+  rawField = field.value.slice(0, start) + clip + field.value.slice(end);
+  field.value = rawField;
+  const pos = start + clip.replace(/\r\n?/g, "\n").length;
+  field.setSelectionRange(pos, pos);
+  field.setCustomValidity("");
+  $("changes").hidden = true;
   showLength();
 };
 function showLength() {
   const f = $("field");
   $("lengthHint").textContent =
-    f.value.length.toLocaleString("en-US") +
+    Array.from(rawField).length.toLocaleString("en-US") +
     " / " +
-    f.maxLength.toLocaleString("en-US") +
+    limit().toLocaleString("en-US") +
     " characters · minimum " +
     f.minLength;
 }
 $("field").oninput = () => {
+  rawField = $("field").value;
+  $("changes").hidden = true;
   $("field").setCustomValidity("");
   showLength();
 };
 $("entry").onsubmit = (e) => {
   e.preventDefault();
   const field = $("field"),
-    value = field.value;
+    value = rawField;
   if (
-    value.trim().length < field.minLength ||
+    Array.from(value).length > limit() ||
+    /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(value)
+  ) {
+    field.setCustomValidity(
+      "Use at most " +
+        limit() +
+        " characters of plain text without hidden controls.",
+    );
+    field.reportValidity();
+    return;
+  }
+  if (
+    Array.from(value.trim()).length < field.minLength ||
     (mode === "custom" && value.trim().endsWith("?"))
   ) {
     field.setCustomValidity(
@@ -707,6 +821,7 @@ $("entry").onsubmit = (e) => {
   }
   $("editor").close();
   field.value = "";
+  rawField = "";
   run();
 };
 $("compact").onchange = (e) => {
@@ -729,8 +844,8 @@ $("flag").onchange = (e) => {
 };
 $("back").onclick = () => {
   const target = lastQuote?.isConnected ? lastQuote : $("result");
-  $("result").scrollIntoView();
-  target.focus();
+  showPane(false);
+  target.focus({ preventScroll: true });
 };
 function md(value) {
   return value
@@ -833,54 +948,66 @@ function download(records) {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
   notify("Download requested");
 }
-$("export").onclick = $("downloadNote").onclick = () => download([current]);
+$("export").onclick = () => download([current]);
 async function start() {
   try {
     const data = await (await fetch("/api/samples")).json();
     docs = data.samples;
     checks = data.checks;
-    run();
+    const params = new URLSearchParams(location.search);
+    if (["0", "2", "4"].includes(params.get("check")))
+      check = Number(params.get("check"));
+    history.replaceState(null, "", "/");
+    if (params.has("paste")) {
+      menu();
+      $("result").replaceChildren(el("h1", "Paste an NDA to check a promise."));
+      edit("paste");
+    } else run();
   } catch {
     $("result").replaceChildren(
       el("p", "Cannot load agreements. Check your connection."),
       button("Retry", start, "link"),
+      fallback(),
     );
   }
 }
 function progress() {
-  const count = checks.filter((_, i) => states.has(doc + "-" + i)).length;
-  $("counter").textContent = count + " / " + checks.length;
-  $("progress").max = checks.length;
-  $("progress").value = count;
   $("reviewAll").lastChild.textContent = standard().every(Boolean)
     ? "View 5 results"
     : "Run all 5 checks";
   const flags = [...states.values()].filter((r) => r.flag);
   $("flagCount").textContent = flags.length;
-  [...$("checks").children].forEach((b, i) => {
-    const state = states.get(doc + "-" + i);
-    b.querySelector(".indicator")?.remove();
-    const marker = el("span", null, "indicator");
-    marker.setAttribute("aria-hidden", "true");
-    if (state) {
-      marker.classList.add(state.unclear ? "reviewMark" : state.label);
-      marker.append(
-        icon(
-          state.flag
-            ? "flag"
-            : state.unclear
-              ? "help"
-              : state.label === "Entailment"
-                ? "check"
-                : "alert",
-        ),
-      );
-      b.title = state.status + (state.flag ? " · Flagged" : "");
-      b.setAttribute("aria-description", b.title);
-    }
-    b.append(marker);
-  });
+
+  const quick = $("quickFlag");
+  if (quick && current) {
+    quick.replaceChildren(icon("flag"), current.flag ? "Flagged" : "Flag");
+    quick.setAttribute("aria-pressed", current.flag);
+  }
 }
+$("actions").onclick = () => {
+  $("editMenu").disabled = $("edit").disabled;
+  $("menuDialog").showModal();
+};
+$("editMenu").onclick = () => {
+  $("menuDialog").close();
+  edit("edit");
+};
+$("paste").onclick = () => {
+  $("menuDialog").close();
+  edit("paste");
+};
+$("editor").addEventListener("close", () => {
+  $("field").value = "";
+  rawField = "";
+  if (
+    !current &&
+    !pending.size &&
+    mode === "paste" &&
+    !$("result").querySelector("button")
+  )
+    run();
+});
+
 $("flagged").onclick = () => {
   const list = $("savedList");
   list.replaceChildren();
@@ -912,24 +1039,58 @@ $("flagged").onclick = () => {
     );
   $("savedDialog").showModal();
 };
-$("guide").onclick = () => $("guideDialog").showModal();
+
 $("toNote").onclick = () => {
+  if (!current) return;
+  const r = current;
+  $("noteStatus").textContent = docs[doc].name + " · " + r.status;
+  $("copyStatus").textContent = "";
+  $("noteSources").replaceChildren(el("h3", "Original wording"));
+  for (const read of [r, r.wider].filter(Boolean)) {
+    if (r.wider)
+      $("noteSources").append(
+        el(
+          "strong",
+          read === r
+            ? "First check · " + r.firstStatus
+            : "Wider check · " + read.status,
+        ),
+      );
+    for (const id of [...read.evidence, ...read.supplement]) {
+      const u = read.by[id];
+      $("noteSources").append(
+        el(
+          "small",
+          anchor(u) +
+            " · " +
+            (read.cite.includes(id)
+              ? "Cited"
+              : read.supplement.includes(id)
+                ? "Reviewer follow-up"
+                : "For inspection"),
+        ),
+        el("blockquote", u.text),
+      );
+    }
+  }
+  $("counsel").showModal();
   $("note").focus();
-  $("counsel").scrollIntoView({ block: "nearest" });
 };
+
 $("copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("note").value);
-    notify("Question copied");
+    $("copyStatus").textContent = "Question copied";
   } catch {
     $("note").select();
-    notify("Use the copy shortcut to copy this question.");
+    $("copyStatus").textContent =
+      "Use the copy shortcut to copy this question.";
   }
 };
 let scale = 100;
 function resize(n) {
   scale = Math.max(80, Math.min(150, n));
-  $("reader").style.fontSize = scale * 0.17 + "px";
+  $("reader").style.fontSize = (scale / 100) * 1.1875 + "rem";
   $("reset").textContent = scale + "%";
   $("minus").disabled = scale === 80;
   $("plus").disabled = scale === 150;
@@ -994,6 +1155,7 @@ function search() {
 }
 $("search").onclick = () => {
   if (!$("searchbar").hidden) return $("clear").click();
+  if (view === "linked") changeView("full");
   $("searchbar").hidden = false;
   $("find").focus();
   search();
@@ -1101,7 +1263,10 @@ $("batchExport").onclick = () => {
   if (all.every(Boolean)) download(all);
 };
 $("reviewAll").onclick = reviewAll;
-$("resetSession").onclick = () => $("clearDialog").showModal();
+$("resetSession").onclick = () => {
+  $("menuDialog").close();
+  $("clearDialog").showModal();
+};
 $("confirmClear").onclick = () => {
   document.querySelectorAll("textarea,input").forEach((n) => (n.value = ""));
   location.reload();

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Check a promise · ClauseTrace</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/shared.js"></script>
+  </head>
+  <body class="home">
+    <header>
+      <a href="/overview.html" class="brand" aria-label="ClauseTrace home"
+        ><img src="/mark.svg" width="28" height="30" alt="" />ClauseTrace</a
+      >
+      <nav aria-label="Main">
+        <button id="guide">How it works</button
+        ><a
+          href="/evaluation.html"
+          class="resultsLink"
+          target="_blank"
+          rel="noopener"
+          >Evaluation</a
+        ><a
+          href="https://github.com/Om-Rohilla/clausetrace"
+          target="_blank"
+          rel="noopener"
+          data-icon="github-logo"
+          >GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <img class="folder" src="/folder.svg" width="152" height="114" alt="" />
+      <h1>Check a promise against an NDA</h1>
+      <p class="subtitle">
+        Find the wording that supports your claim or puts a limit on it.
+      </p>
+      <div class="cta">
+        <a href="/" class="primary" data-icon="arrow-right"
+          >Open sample review</a
+        ><a class="outline" href="/?paste" data-icon="clipboard-text"
+          >Paste an NDA</a
+        >
+      </div>
+      <section class="samples">
+        <div class="row">
+          <h2>Sample questions</h2>
+          <span>Northstar × Finch</span>
+        </div>
+        <a href="/?check=0" data-icon="arrow-right"
+          >Can we promise to delete every copy?</a
+        ><a href="/?check=2" data-icon="arrow-right"
+          >Can we share information with outside advisers?</a
+        ><a href="/?check=4" data-icon="arrow-right"
+          >Do we owe a deletion certificate?</a
+        >
+      </section>
+      <p class="disclosure">
+        Research demo · Use public or fictional text only.<br />Reviews pass
+        through Cloudflare to the project host and may leave traces.
+        <button id="privacyLink">Privacy and limitations</button>
+      </p>
+    </main>
+    <dialog id="guideDialog" aria-labelledby="guideTitle">
+      <div class="row">
+        <h2 id="guideTitle">How it works</h2>
+        <button class="close" aria-label="Close guide" data-icon="x"></button>
+      </div>
+      <p>
+        Finch promises to delete every copy. What if the records clause allows
+        it to keep one?
+      </p>
+      <ol>
+        <li>
+          <strong>Start with the claim.</strong> ClauseTrace splits the
+          agreement into passages and keeps each passage’s original location.
+        </li>
+        <li>
+          <strong>Follow the reference.</strong> On Northstar, the first search
+          finds the deletion rule in Section 2. Its reference leads to the
+          exception in Section 6.
+        </li>
+        <li>
+          <strong>Read the evidence.</strong> Select a source to see the
+          wording. Check any continuing duty separately. Flag uncertain findings
+          and take your question to counsel.
+        </li>
+      </ol>
+      <details>
+        <summary>What happens behind the scenes?</summary>
+        <p>
+          BGE embeds the passages. SelfGraph extracts links and stores them in
+          HydraDB. BGE ranks passages by similarity to the claim, then HydraDB
+          follows clause links. Qwen reads the selected text. The server checks
+          citation IDs and source ranges. A person must verify the
+          interpretation.
+        </p>
+        <p>
+          Short agreements start with up to three passages. A wider check or an
+          agreement over twelve passages uses up to twelve. The 640-token
+          evidence limit still applies. A disagreement needs review. Silence
+          never grants permission.
+        </p>
+        <p>
+          The official comparison used up to twelve passages and Qwen 2.5 3B.
+          See the separate 9B study in
+          <a href="/evaluation.html" target="_blank" rel="noopener"
+            >Evaluation</a
+          >.
+        </p>
+      </details>
+      <details id="privacy">
+        <summary>Privacy and limitations</summary>
+        <p>
+          Use only public or fictional English text. The public demo sends
+          reviews through Cloudflare to the project host. Qwen and HydraDB run
+          there. Cleanup is requested after each review, but storage history or
+          failed cleanup can leave traces. Never paste private agreements.
+        </p>
+        <p>
+          Notes and flags are temporary in this tab. Refreshing clears them.
+          This research demo can miss exceptions and cannot give legal advice.
+          <a href="/qwen-license.txt" target="_blank" rel="noopener"
+            >Qwen license</a
+          >
+          · <a href="/Notice.txt" target="_blank" rel="noopener">Notice</a>
+        </p>
+      </details>
+    </dialog>
+  </body>
+</html>
