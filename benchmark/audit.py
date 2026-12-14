@@ -7,6 +7,7 @@ from graph import digest, units
 from engine import LABELS
 from .run import lines, sha
 from .report import report
+from .diagnostics import diagnostics
 
 
 def check(root):
@@ -78,6 +79,7 @@ def check(root):
             )
     print(out["paired"])
     print("Local API fees $0. Hardware and electricity unpriced.")
+    diagnostics(root)
     return out
 
 

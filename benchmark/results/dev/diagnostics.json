@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "changed_passages": 14,
+    "recovered_gold_indices": 3,
+    "displaced_gold_indices": 0,
+    "changed_selection_wins": 0,
+    "changed_selection_losses": 1,
+    "identical_passages": 37
+  },
+  "first_examples_in_release_order": {
+    "evidence_gain": {
+      "doc": 3,
+      "key": "nda-11",
+      "dense_line": 1,
+      "graph_line": 2,
+      "dense": "Entailment",
+      "graph": "Entailment",
+      "added": [
+        "c25"
+      ],
+      "displaced": [
+        "c28"
+      ],
+      "recovered": [
+        33
+      ],
+      "lost": [],
+      "paths": [
+        {
+          "src": "c31",
+          "dst": "c25",
+          "kind": "ITEM_OF",
+          "end": 4870,
+          "method": "clause-rules-1",
+          "start": 4868
+        }
+      ]
+    },
+    "loss": {
+      "doc": 3,
+      "key": "nda-17",
+      "dense_line": 61,
+      "graph_line": 62,
+      "dense": "Entailment",
+      "graph": "NotMentioned",
+      "added": [
+        "c37"
+      ],
+      "displaced": [
+        "c30"
+      ],
+      "recovered": [],
+      "lost": [],
+      "paths": [
+        {
+          "src": "c38",
+          "dst": "c37",
+          "kind": "EXCEPTION_TO",
+          "end": 6301,
+          "method": "clause-rules-1",
+          "start": 6291
+        }
+      ]
+    }
+  }
+}
