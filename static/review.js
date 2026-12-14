@@ -292,7 +292,8 @@ function inspect(r) {
   panel.append(
     el(
       "small",
-      "Model citations · " +
+      (r.model ? r.model + " · " : "") +
+        "Model citations · " +
         (r.cite.join(", ") || "none") +
         " · " +
         r.ms +
@@ -331,6 +332,107 @@ function graphChange(r) {
           ? " This moved " + lost + " out of the model’s reading list."
           : ""),
     ),
+  );
+  return box;
+}
+function additionalReview(r) {
+  const box = el("section", null, "wider");
+  box.setAttribute("aria-label", "Wider check");
+  if (r.wider) {
+    const w = r.wider;
+    box.tabIndex = -1;
+    box.append(
+      el(
+        "h3",
+        "Wider check · " + w.ids.length + " of " + w.units.length + " passages",
+      ),
+      el(
+        "p",
+        "First check — " + r.firstStatus + ". Wider check — " + w.status + ".",
+      ),
+      el("p", w.reason, "hint"),
+    );
+    for (const id of w.evidence) {
+      box.append(
+        quote(
+          w.by[id],
+          w.unclear
+            ? "Candidate"
+            : w.cite.includes(id)
+              ? "Model citation"
+              : "Linked clause",
+        ),
+      );
+    }
+    box.append(inspect(w));
+    return box;
+  }
+  const more = button(
+    "Check more passages",
+    async () => {
+      const token = generation;
+      const keepFocus = () =>
+        document.activeElement === more ||
+        document.activeElement === document.body;
+      more.disabled = true;
+      more.textContent = "Reading more passages…";
+      box.querySelector("[role=status]")?.remove();
+      const message = el("span");
+      message.setAttribute("role", "status");
+      box.append(message);
+      try {
+        const w = await evaluateClaim(docs[doc], r.claim, true);
+        if (token !== generation || current !== r) return;
+        if (
+          r.version !== w.version ||
+          r.model !== w.model ||
+          w.passage_limit !== 12
+        )
+          throw new Error(
+            "The source or model changed. Refresh before comparing.",
+          );
+        if (w.ids.length <= r.ids.length)
+          throw new Error(
+            "No extra passages fit the text limit. Read the original wording.",
+          );
+        r.wider = w;
+        r.firstStatus = r.status;
+        if (r.firstStatus !== w.status) {
+          r.firstReason = r.reason;
+          r.reason =
+            "The two checks disagree. Compare the original wording with the wider check before replying.";
+          r.status = "Needs review";
+          r.unclear = true;
+        }
+        const focus = keepFocus();
+        const scroll = $("findings").scrollTop;
+        if (!$("searchbar").hidden) $("clear").click();
+        render(r);
+        $("findings").scrollTop = scroll;
+        const target = $("result").querySelector(".wider");
+        if (focus) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "nearest" });
+        }
+        $("announcement").textContent =
+          "Wider check complete. " +
+          w.ids.length +
+          " passages read. " +
+          r.status +
+          ".";
+      } catch (err) {
+        more.disabled = false;
+        more.textContent = "Retry wider check";
+        message.textContent =
+          err instanceof TypeError ? "Check your connection." : err.message;
+        if (keepFocus() && token === generation) more.focus();
+      }
+    },
+    "link",
+  );
+  box.append(
+    more,
+    el("small", "Read up to 12 passages and compare both findings."),
   );
   return box;
 }
@@ -409,6 +511,8 @@ function render(r) {
       el("small", "Continuing duties are a separate follow-up for you."),
     );
   out.append(block, graphChange(r), inspect(r));
+  if (r.passage_limit === 3 && r.ids.length < r.units.length)
+    out.append(additionalReview(r));
   $("search").disabled = $("toNote").disabled = false;
   $("counsel").hidden = false;
   progress();
@@ -452,11 +556,15 @@ function comparison(a, b) {
   );
   $("diff").showModal();
 }
-async function evaluateClaim(d, claim) {
+async function evaluateClaim(d, claim, expanded = false) {
   const response = await fetch("/api/review", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ claim, text: d.text }),
+    body: JSON.stringify({
+      claim,
+      text: d.text,
+      ...(expanded ? { expanded: true } : {}),
+    }),
     signal: AbortSignal.timeout(85000),
   });
   const data = await response.json().catch(() => ({
@@ -666,7 +774,8 @@ function noteText(r) {
   ))
     parts.push(p.src + " → " + p.kind + " → " + p.dst);
   parts.push(
-    "Offsets are zero-based, end exclusive. " +
+    (r.model ? "Reader " + r.model + ". " : "") +
+      "Offsets are zero-based, end exclusive. " +
       r.ids.length +
       " of " +
       r.units.length +
@@ -674,6 +783,37 @@ function noteText(r) {
       r.run +
       ". For review only.",
   );
+  if (r.wider) {
+    const w = r.wider;
+    parts.push(
+      "## Wider check",
+      "First check — " + r.firstStatus + ". " + md(r.firstReason || r.reason),
+      "Wider check — " + w.status + ". " + md(w.reason),
+      w.model +
+        " · " +
+        w.ids.length +
+        " of " +
+        w.units.length +
+        " passages inspected. Run " +
+        w.run +
+        ".",
+    );
+    for (const id of w.evidence) {
+      const u = w.by[id];
+      parts.push(
+        anchor(u) +
+          " · " +
+          id +
+          " · " +
+          (w.unclear
+            ? "candidate"
+            : w.cite.includes(id)
+              ? "model citation"
+              : "linked evidence"),
+        "> " + md(u.text),
+      );
+    }
+  }
   return parts.join("\n\n");
 }
 function download(records) {

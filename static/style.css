@@ -1495,3 +1495,17 @@ textarea,
 #batchList {
   padding-block: 0;
 }
+.wider {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding: 14px 0 0;
+}
+.wider > small,
+.wider > [role="status"] {
+  display: block;
+  margin-top: 6px;
+}
+.wider > p {
+  margin: 6px 0;
+  font-size: 14px;
+}

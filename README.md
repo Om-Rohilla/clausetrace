@@ -13,11 +13,13 @@ The public link is a temporary Cloudflare Quick Tunnel. The host must stay awake
 ## Try it
 
 1. Open Northstar × Finch. Use the magnifier to find a phrase, or select the deletion rule in §2 and follow its exception to §6. Check the continuing duty in §7.
-2. Expand **Compare passages**. The model saw three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
+2. Expand **Compare passages**. The first check on this short agreement used three passages. The dense list would have left out the records clause. The separate follow-up is for the reviewer only.
 3. Choose **Edit note**, flag the finding, edit the question and export the Markdown handoff. It includes the source wording, offsets, document hash and unresolved issue.
 4. Choose **Run all 5 checks**. The summary reuses completed checks in the tab, then checks each remaining statement in turn. Open a row to read its evidence or download all five notes together. A pause preserves completed findings. Custom claims stay separate.
 5. Select **Edit a copy**, remove the records exception and its references, then run the check. The app ingests a new version. Compare the two results and return to the original from the agreement menu.
 6. Try another agreement or paste up to 12,000 characters. **New claim** accepts a declarative statement, such as “The Recipient must provide a signed certificate within ten days.”
+
+For a second look at a short agreement, select **Check more passages** below the comparison. The wider check reads up to twelve passages. It keeps your first result, flags and notes. A disagreement changes the finding to **Needs review**. Both checks appear in the export. Agreements with more than twelve passages start at the wider limit automatically. The 640-token evidence cap still applies.
 
 **How it works** explains each status. Press Tab on entry to skip to the finding. On a phone, tap a quote and use **Back to finding** to return. **Clear session** discards in-tab notes and resets the sample after confirmation.
 
@@ -54,9 +56,9 @@ make up
 
 Visit [localhost on port 8030](http://127.0.0.1:8030). The first setup downloads BGE and, if missing, the Ollama model. Review the [Qwen research terms](static/qwen-license.txt) first. No provider API key is required. The app and Bolt listener bind only to loopback. Keep .local/token private. Docker stores graph data in a named volume.
 
-To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. Outputs stay under output/playwright. The browser check reads back the exported file. Its timings are automated and do not measure how fast a person understands an agreement.
+To exercise the UI from a second terminal, install the test browser with `.venv/bin/python -m playwright install chromium`, then run `make browser`. Outputs stay under output/playwright. The browser check reads back the exported file. Use `.venv/bin/python -m tests.conflict` to test a disagreement with synthetic browser responses and no inference. Its timings are automated and do not measure how fast a person understands an agreement.
 
-For the accessibility smoke test, install the test browser as above and use the following with the app running. This checks keyboard navigation and runs selected axe-core WCAG A/AA rules in Chromium across nine UI states. Real screen reader and usability testing are still needed.
+For the accessibility smoke test, install the test browser as above and use the following with the app running. This checks keyboard navigation and runs selected axe-core WCAG A/AA rules in Chromium across ten UI states. Real screen reader and usability testing are still needed.
 
 ```sh
 npm install --prefix .local/qa --ignore-scripts --no-fund --no-audit axe-core@4.10.3
@@ -86,7 +88,7 @@ See the [evaluation protocol and results](benchmark/REPORT.md) for hashes, limit
 
 - [graph.py](graph.py) keeps original character offsets and creates a fresh namespace for each ingestion. A custom deterministic SelfGraph extractor runs inside insert.text. It recognizes numbered references, certain explicit definitions, retention exceptions, survival references, qualifications and list introductions. SelfGraph materializes the typed relations in HydraDB over Bolt. See the [reconnection proof](docs/proof.md).
 - [engine.py](engine.py) ranks BGE embeddings by cosine within one NDA. The graph arm queries persisted relationships from the same seeds and admits at most two linked passages. Both arms send only original passages and the original claim to Qwen. A shared verifier restricts citations to supplied IDs and checks the original text.
-- [app.py](app.py) serves the reader and the API. Interactive checks use three excerpts for close reading. The benchmark uses twelve, selected on development. The UI distinguishes model citations from linked passages and follow-up evidence. The UI's conflict warnings and supplemental survival lookup never enter the benchmark.
+- [app.py](app.py) serves the reader and the API. Interactive checks start with up to three excerpts on short agreements and twelve on longer ones. The benchmark uses twelve, selected on development. The UI distinguishes model citations from linked passages and follow-up evidence. The UI's conflict warnings and supplemental survival lookup never enter the benchmark.
 - [benchmark/](benchmark/) keeps labels inside the offline scoring and audit paths. The benchmark measures contract inference, not legal safety, purchasing intent or time saved.
 
 ## Operating limits

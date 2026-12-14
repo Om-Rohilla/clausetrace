@@ -194,6 +194,43 @@ def run():
         expect(find("#case option")).to_have_count(2)
         expect(find("#reader")).to_contain_text("Northstar")
         expect(find("#flagCount")).to_have_text("0")
+        find("#note").fill("Keep this question through both reads.")
+        find("#flag").check()
+        page.route("**/api/review", lambda route: route.abort(), times=1)
+        find(".wider button").click()
+        expect(find(".wider button")).to_have_text("Retry wider check")
+        expect(find("#note")).to_have_value("Keep this question through both reads.")
+        find(".wider button").press("Enter")
+        expect(find(".wider h3")).to_contain_text("8 of 8")
+        expect(find(".wider")).to_be_focused()
+        expect(find("#flag")).to_be_checked()
+        expect(find(".wider")).to_contain_text("First check")
+        page.screenshot(path=OUT / "wider.png")
+        with page.expect_download() as expanded:
+            find("#export").click()
+        expanded.value.save_as(OUT / "expanded.md")
+        wide = (OUT / "expanded.md").read_text()
+        for phrase in [
+            "Keep this question through both reads.",
+            "3 of 8",
+            "8 of 8",
+            "## Wider check",
+            "qwen",
+        ]:
+            assert phrase in wide, phrase
+        print("Wider check", find(".wider p").first.inner_text(), flush=True)
+        # A longer input starts with a twelve-passage budget.
+        find("#paste").click()
+        find("#field").fill(
+            "\n".join(
+                f"§{i}. The Recipient must insure shipment {i} for twenty days."
+                for i in range(1, 16)
+            )
+        )
+        find("#submit").click()
+        done()
+        expect(find("#evidence")).to_contain_text("12 of 15")
+        expect(find(".wider")).to_have_count(0)
         assert not errors, errors
         browser.close()
         print("Browser flow passed", URL)

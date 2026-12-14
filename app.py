@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+import review_reader
 from cases import CHECKS, SAMPLES
 from engine import Index
 from graph import edges, query
@@ -105,6 +106,7 @@ async def protect(request: Request, call_next):
 
 class Review(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+    expanded: bool = False
     text: str = Field(min_length=20, max_length=12000)
     claim: str = Field(min_length=8, max_length=350)
 
@@ -148,7 +150,7 @@ async def review(body: Review):
             raise HTTPException(422, "Limit this review to 180 passages.")
         try:
             await idx.persist()
-            result = await idx.answer(body.claim, k=3)
+            result = await review_reader.answer(idx, body.claim, body.expanded)
             if result["error"] == "provider":
                 raise HTTPException(503, "Local model unavailable. Retry this check.")
             # The analyst can follow survival links outside the model context.
