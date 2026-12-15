@@ -10,6 +10,8 @@ Use fictional or public English text only. The demo runs through a temporary Clo
 
 ![Deleting Section 6 leaves two broken references and brings Section 3 into review](docs/missing.png)
 
+[Read the engineering blog](docs/why-section-three.md) · [Watch the narrated launch on X](https://x.com/rhllom/status/2132750565100966338) · [Download the captioned video with audio](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-Launch-Narrated.mp4)
+
 ## Try it
 
 1. Choose **Open sample review**. Read Section 2’s deletion rule and the Section 6 exception. **Compare passages** shows how following a link brought the exception into the model’s reading window.
