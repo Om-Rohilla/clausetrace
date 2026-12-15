@@ -44,11 +44,11 @@ if (helpDialog) {
 const reference = (() => {
   const number = String.raw`\d+(?:\.\d+)*(?:\([a-z0-9]+\))*`;
   const heading = new RegExp(
-    String.raw`^(?:§\s*|section\s+|article\s+)?(${number})(?:[.:)]|\s)\s*([^\r\n]{1,77})\r?\n`,
+    String.raw`^(?:\u00a7\s*|section\s+|article\s+)?(${number})(?:[.:)]|\s)\s*([^\r\n]{1,77})\r?\n`,
     "i",
   );
   const group = new RegExp(
-    String.raw`§{1,2}[ \t]*(${number}(?:(?:[ \t]*(?:[,–—-]|and\b|or\b|to\b|through\b)[ \t]*(?:and[ \t]+)?)(?:§{1,2}[ \t]*)?${number})*)`,
+    String.raw`\u00a7{1,2}[ \t]*(${number}(?:(?:[ \t]*(?:[,–—-]|and\b|or\b|to\b|through\b)[ \t]*(?:and[ \t]+)?)(?:\u00a7{1,2}[ \t]*)?${number})*)`,
     "gi",
   );
   const spell = (text) =>
@@ -56,12 +56,12 @@ const reference = (() => {
       .replace(
         group,
         (all, list) =>
-          (all.startsWith("§§") ||
+          (all.startsWith("\u00a7\u00a7") ||
           !new RegExp("^" + number + "$", "i").test(list)
             ? "Sections "
-            : "Section ") + list.replace(/§+[ \t]*/g, ""),
+            : "Section ") + list.replace(/\u00a7+[ \t]*/g, ""),
       )
-      .replace(/§+/g, "Section ");
+      .replace(/\u00a7+/g, "Section ");
   const parts = (u) => u.text.match(heading);
   const label = (u, title = false) => {
     const m = parts(u),

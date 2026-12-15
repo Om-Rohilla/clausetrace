@@ -1,70 +1,70 @@
 {
-  "version": "1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10",
+  "version": "7cdfe8534367068f171b9ef215e32af7ea08df8b23ca3978b2adae403356daa0",
   "units": [
     {
       "id": "c0",
       "start": 0,
-      "end": 106,
+      "end": 113,
       "section": "1",
-      "text": "\u00a71. Purpose\nNorthstar Studio (Discloser) and Finch Labs (Recipient) are evaluating a joint design project."
+      "text": "Section 1. Purpose\nNorthstar Studio (Discloser) and Finch Labs (Recipient) are evaluating a joint design project."
     },
     {
       "id": "c1",
-      "start": 107,
-      "end": 193,
+      "start": 114,
+      "end": 200,
       "section": "1",
       "text": "Confidential Information includes sketches, pricing and written or oral product plans."
     },
     {
       "id": "c2",
-      "start": 195,
-      "end": 313,
+      "start": 202,
+      "end": 334,
       "section": "2",
-      "text": "\u00a72. Deletion\nWhen this deal ends, the Recipient must delete every copy of the Confidential Information, subject to \u00a76."
+      "text": "Section 2. Deletion\nWhen this deal ends, the Recipient must delete every copy of the Confidential Information, subject to Section 6."
     },
     {
       "id": "c3",
-      "start": 315,
-      "end": 460,
+      "start": 336,
+      "end": 488,
       "section": "3",
-      "text": "\u00a73. Confidentiality\nThe Recipient shall not disclose Confidential Information to any outside party without the Discloser\u2019s prior written consent."
+      "text": "Section 3. Confidentiality\nThe Recipient shall not disclose Confidential Information to any outside party without the Discloser’s prior written consent."
     },
     {
       "id": "c4",
-      "start": 462,
-      "end": 580,
+      "start": 490,
+      "end": 615,
       "section": "4",
-      "text": "\u00a74. Working files\nThe Recipient must keep all digital copies on managed devices and record the location of every copy."
+      "text": "Section 4. Working files\nThe Recipient must keep all digital copies on managed devices and record the location of every copy."
     },
     {
       "id": "c5",
-      "start": 582,
-      "end": 676,
+      "start": 617,
+      "end": 718,
       "section": "5",
-      "text": "\u00a75. Term\nThe deal ends on the earlier of project cancellation or delivery of the final design."
+      "text": "Section 5. Term\nThe deal ends on the earlier of project cancellation or delivery of the final design."
     },
     {
       "id": "c6",
-      "start": 678,
-      "end": 800,
+      "start": 720,
+      "end": 856,
       "section": "6",
-      "text": "\u00a76. Records\nThe Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to \u00a72."
+      "text": "Section 6. Records\nThe Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to Section 2."
     },
     {
       "id": "c7",
-      "start": 802,
-      "end": 918,
+      "start": 858,
+      "end": 995,
       "section": "7",
-      "text": "\u00a77. Continuing duties\nThe confidentiality obligations in \u00a73 continue for any copy kept under \u00a76 after the deal ends."
+      "text": "Section 7. Continuing duties\nThe confidentiality obligations in Section 3 continue for any copy kept under Section 6 after the deal ends."
     }
   ],
   "warnings": [],
-  "run": "4b3bf7f1bae740db9ddd347f38ed53e5",
+  "run": "011934b81c814b199ad82e6ba35f6063",
   "mode": "graph",
   "query_tokens": 29,
   "attempts": 1,
   "usd": 0,
-  "input_tokens": 432,
+  "input_tokens": 437,
   "output_tokens": 19,
   "label": "Contradiction",
   "cite": [
@@ -93,47 +93,47 @@
       "src": "c6",
       "dst": "c2",
       "kind": "EXCEPTION_TO",
-      "end": 714,
+      "end": 763,
       "method": "clause-rules-1",
-      "start": 704
+      "start": 753
     }
   ],
   "rejected": [
     {
-      "src": "c2",
-      "dst": "c6",
-      "kind": "REFERENCES",
-      "end": 312,
-      "method": "clause-rules-1",
-      "start": 310
-    },
-    {
       "src": "c6",
       "dst": "c2",
       "kind": "REFERENCES",
-      "end": 799,
+      "end": 855,
       "method": "clause-rules-1",
-      "start": 797
+      "start": 846
+    },
+    {
+      "src": "c2",
+      "dst": "c6",
+      "kind": "REFERENCES",
+      "end": 333,
+      "method": "clause-rules-1",
+      "start": 324
+    },
+    {
+      "src": "c7",
+      "dst": "c6",
+      "kind": "SURVIVES",
+      "end": 974,
+      "method": "clause-rules-1",
+      "start": 965
     },
     {
       "src": "c7",
       "dst": "c3",
       "kind": "SURVIVES",
-      "end": 861,
+      "end": 931,
       "method": "clause-rules-1",
-      "start": 859
-    },
-    {
-      "src": "c7",
-      "dst": "c6",
-      "kind": "SURVIVES",
-      "end": 897,
-      "method": "clause-rules-1",
-      "start": 895
+      "start": 922
     }
   ],
   "context": 87,
-  "ms": 1392.84,
+  "ms": 14183.34,
   "model": "qwen3.5:9b",
   "passage_limit": 3,
   "related": [
@@ -141,9 +141,9 @@
       "src": "c7",
       "dst": "c6",
       "kind": "SURVIVES",
-      "end": 897,
+      "end": 974,
       "method": "clause-rules-1",
-      "start": 895
+      "start": 965
     }
   ]
 }

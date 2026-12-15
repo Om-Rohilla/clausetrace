@@ -51,7 +51,7 @@ $("compareNote").onclick = () => {
 function openImpact(after) {
   const guided = after === undefined;
   const before = docs[doc].text;
-  if (guided) after = before.replace(/\n\n§6\. Records\n[^\n]+/, "");
+  if (guided) after = before.replace(/\n\nSection 6\. Records\n[^\n]+/, "");
   if (!$("impact").open) $("impact").showModal();
   traceImpact({ before, after, guided, parent: doc, version: current.version });
 }
@@ -431,8 +431,8 @@ function drawImpact(job) {
           traceImpact({
             ...job,
             after: after
-              .replace(", subject to §6", "")
-              .replace("for any copy kept under §6 ", ""),
+              .replace(", subject to Section 6", "")
+              .replace("for any copy kept under Section 6 ", ""),
             fixed: true,
           }),
         "primary",

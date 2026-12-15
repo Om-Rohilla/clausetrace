@@ -34,6 +34,7 @@ def run():
         page.goto(URL + "/overview.html")
         page.get_by_text("Open sample review").click()
         expect(find(".tryEdit")).to_be_visible()
+        assert "\u00a7" not in find("#reader").text_content()
         scan("review")
         page.route(
             "**/api/impact",
@@ -78,6 +79,9 @@ def run():
         scan("comparison")
         find("#compareNote").click()
         expect(find("#note")).to_be_focused()
+        find("#flag").check()
+        question = "If we remove the archive exception, which confidentiality duties should continue after the deal ends?"
+        find("#note").fill(question)
         with page.expect_download() as receipt:
             find("#export").click()
         md = receipt.value.path().read_text()
@@ -87,7 +91,9 @@ def run():
             and "Section 6 removed" in md
             and "statutory recordkeeping" in md
         )
-        assert "SURVIVES" in md
+        assert "SURVIVES" in md and question in md and "Flagged" in md
+        assert "\u00a7" not in md and "Section 7. Continuing duties" in md
+        receipt.value.save_as(OUT / "revision.md")
         page.keyboard.press("Escape")
         page.get_by_text("View change impact").click()
         expect(find("#impact")).to_be_visible()

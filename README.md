@@ -10,7 +10,7 @@ Use fictional or public English text only. The demo runs through a temporary Clo
 
 ![Deleting Section 6 leaves two broken references and brings Section 3 into review](docs/missing.png)
 
-[Read the engineering blog](docs/why-section-three.md) · [Watch the narrated launch on X](https://x.com/rhllom/status/2132750565100966338) · [Download the captioned video with audio](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-Launch-Narrated.mp4)
+[Read the story on X](https://x.com/rhllom/status/2132754395523936363) · [Read the engineering blog](docs/why-section-three.md) · [Watch the narrated launch on X](https://x.com/rhllom/status/2132750565100966338) · [Download the captioned video with audio](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-Launch-Narrated.mp4)
 
 ## Try it
 
@@ -30,7 +30,7 @@ cd clausetrace
 make graph-demo
 ```
 
-SelfGraph extracts links and writes each version to HydraDB. A new connection reads them back. A text scan finds the broken references. Traversing the stored links finds **§6 ← §7 → §3**. The test removes the §7 → §3 link from both versions and repeats the deletion. Section 3 drops out. Both broken references remain.
+SelfGraph extracts links and writes each version to HydraDB. A new connection reads them back. A text scan finds the broken references. Traversing the stored links finds **Section 6 ← Section 7 → Section 3**. The test removes the Section 7 → Section 3 link from both versions and repeats the deletion. Section 3 drops out. Both broken references remain.
 
 [Inspect the control](docs/impact.md) · [See the database query](docs/proof.md) · [Run the full app](#run-locally)
 

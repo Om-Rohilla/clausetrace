@@ -1,8 +1,8 @@
 # Counsel review · Northstar × Finch
 
-2026-12-14T17:53:36.668Z
+2026-12-15T08:32:58.099Z
 
-SHA-256 1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10
+SHA-256 7cdfe8534367068f171b9ef215e32af7ea08df8b23ca3978b2adae403356daa0
 
 Claim — The Recipient must delete every copy of the Confidential Information when the deal ends, without exception.
 
@@ -16,23 +16,23 @@ Can we promise deletion except for the copy allowed by Section 6? Please confirm
 
 ## Source passages
 
-Section 2 · 195–313 · c2 · model citation
+Section 2 · 202–334 · c2 · model citation
 
-> §2. Deletion
-> When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to §6.
+> Section 2. Deletion
+> When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to Section 6.
 
-Section 6 · 678–800 · c6 · model citation
+Section 6 · 720–856 · c6 · model citation
 
-> §6. Records
-> The Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to §2.
+> Section 6. Records
+> The Recipient may retain one encrypted archival copy solely for statutory recordkeeping as an exception to Section 2.
 
-Section 7 · 802–918 · c7 · follow-up only
+Section 7 · 858–995 · c7 · follow-up only
 
-> §7. Continuing duties
-> The confidentiality obligations in §3 continue for any copy kept under §6 after the deal ends.
+> Section 7. Continuing duties
+> The confidentiality obligations in Section 3 continue for any copy kept under Section 6 after the deal ends.
 
 c6 → EXCEPTION_TO → c2
 
 c7 → SURVIVES → c6
 
-Reader qwen3.5:9b. Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run 0cdeacde66634a6f86481184b78bb5f5. For review only.
+Reader qwen3.5:9b. Offsets are zero-based, end exclusive. 3 of 8 passages inspected. Run 011934b81c814b199ad82e6ba35f6063. For review only.

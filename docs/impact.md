@@ -10,15 +10,15 @@ Open [Northstar × Finch](https://disciplines-immigration-cassette-isaac.tryclou
 
 | Source | What to inspect |
 | --- | --- |
-| Section 2 | The deletion rule still says “subject to §6”. |
-| Section 7 | The continuing duty still applies to a copy kept “under §6”. |
+| Section 2 | The deletion rule still says “subject to Section 6”. |
+| Section 7 | The continuing duty still applies to a copy kept “under Section 6”. |
 | Section 3 | The wording is unchanged. Both Section 3 and Section 6 were targets of Section 7. Does the confidentiality duty now cover more than the archived copy? |
 
 Select Section 3. The two arrows below preserve the stored directions. An analyst can follow one link backwards and the second forwards. Neither arrow establishes a legal conclusion.
 
 ![Two links point from Section 7 to Sections 6 and 3](indirect.png)
 
-Open **How HydraDB traced this edit** to inspect the insert call, parameterized query, extracted relationship types and source ranges. Select **Preview reference edits** and read Section 7 again. Removing the words “for any copy kept under §6” leaves the continuing duty without that qualification. The software can confirm that the two references have gone. A reviewer still has to decide whether the broader wording is intended.
+Open **How HydraDB traced this edit** to inspect the insert call, parameterized query, extracted relationship types and source ranges. Select **Preview reference edits** and read Section 7 again. Removing the words “for any copy kept under Section 6” leaves the continuing duty without that qualification. The software can confirm that the two references have gone. A reviewer still has to decide whether the broader wording is intended.
 
 Select **Run check on copy** for a fresh model read. Compare the two results, then **Prepare counsel note**. [The downloaded Markdown](revision.md) includes the question, source spans, both document fingerprints, links and changes. Use the agreement selector to reopen the original. For other numbered agreements use **Edit a copy → Preview impact**. The two suggested edits are specific to the Northstar sample.
 

@@ -22,7 +22,7 @@ Why check Section 3 as well? In the original agreement, Section 7 tied the duty 
 
 ## 0:40 · Read the proposed fix
 
-The proposed edit removes “for any copy kept under §6” from Section 7. That might broaden the duty. A new check on this copy changes the deletion finding from **Contradicted** to **Supported**. The question about confidentiality remains open.
+The proposed edit removes “for any copy kept under Section 6” from Section 7. That might broaden the duty. A new check on this copy changes the deletion finding from **Contradicted** to **Supported**. The question about confidentiality remains open.
 
 ## 0:50 · Send a precise question to counsel
 

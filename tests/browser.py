@@ -22,7 +22,9 @@ def run():
         started = time.monotonic()
         page.goto(URL.rstrip("/") + "/overview.html")
         expect(page.locator("h1")).to_have_text("Check a promise against an NDA")
-        page.get_by_text("Open sample review").click()
+        with page.expect_response("**/api/review") as recorded:
+            page.get_by_text("Open sample review").click()
+        (OUT / "example.json").write_bytes(recorded.value.body())
         find = page.locator
 
         def done():
@@ -50,13 +52,14 @@ def run():
             find("#export").click()
         download.value.save_as(OUT / "counsel.md")
         note = (OUT / "counsel.md").read_text()
+        assert "\u00a7" not in note
         for phrase in [
             "SHA-256",
             "Flagged",
             "statutory recordkeeping",
-            "§2",
-            "§6",
-            "§7",
+            "Section 2",
+            "Section 6",
+            "Section 7",
             "EXCEPTION_TO",
             "Question for counsel",
         ]:
@@ -142,7 +145,7 @@ def run():
         expect(find("#changes blockquote")).to_have_count(3)
         expect(find("#changes")).to_contain_text("solely for statutory recordkeeping")
         expect(find("#field")).not_to_have_value(original)
-        assert "§6" not in find("#field").input_value()
+        assert "Section 6" not in find("#field").input_value()
         find("#submit").click()
         expect(find("#diff")).to_be_visible()
         page.screenshot(path=OUT / "compare.png")
@@ -156,7 +159,7 @@ def run():
         find("#actions").click()
         find("#paste").click()
         find("#field").fill(
-            "§1. The Recipient must insure all sketches for forty days.\n§2. The Recipient may exhibit them only with prior written approval."
+            "Section 1. The Recipient must insure all sketches for forty days.\nSection 2. The Recipient may exhibit them only with prior written approval."
         )
         find("#submit").click()
         done()
@@ -257,7 +260,7 @@ def run():
         find("#paste").click()
         find("#field").fill(
             "\n".join(
-                f"§{i}. The Recipient must insure shipment {i} for twenty days."
+                f"Section {i}. Shipment\nThe Recipient must insure shipment {i} for twenty days."
                 for i in range(1, 16)
             )
         )

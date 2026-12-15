@@ -3,7 +3,7 @@
 **Tracing contract edits with SelfGraph and HydraDB**<br>
 Om Rohilla · ClauseTrace engineering blog · 15 December 2026
 
-[Watch the annotated demo](https://x.com/rhllom/status/2132750565100966338) · [Inspect the predictions](../benchmark/results/test/predictions.jsonl) · [Run the experiment](../README.md#reproduce-the-comparison)
+[Read on X](https://x.com/rhllom/status/2132754395523936363) · [Watch the annotated demo](https://x.com/rhllom/status/2132750565100966338) · [Inspect the predictions](../benchmark/results/test/predictions.jsonl) · [Run the experiment](../README.md#reproduce-the-comparison)
 
 **Abstract** — Deleting an exception can change how an unchanged clause should be read. ClauseTrace preserves the links present before an edit and uses them to identify passages for review. In a controlled example, removing one reference eliminated an indirect finding while leaving both direct warnings intact. In a separate experiment on 2,091 ContractNLI claims, adding graph retrieval to a dense baseline increased accuracy from 54.33% to 55.09%. The 95% interval for the difference included zero. The most informative result was the gap between finding relevant evidence and citing it.
 
@@ -11,21 +11,21 @@ Om Rohilla · ClauseTrace engineering blog · 15 December 2026
 
 ## I. The clause nobody edited
 
-A sales rep asks whether we can promise to delete every copy of a customer’s data when a deal ends. In the [fictional Northstar × Finch NDA](../cases.py), Section 2 seems to settle it. Then come the last few words.
+Imagine a sales rep about to tell a customer, “When the deal ends, we’ll delete every copy.” I wrote a [short NDA for two fictional companies, Northstar and Finch](../cases.py), to see what it would take to check that promise. Here is Section 2.
 
-> When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to §6.
+> When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to Section 6.
 
-Section 6 allows one encrypted archive for statutory recordkeeping. I made a copy of the agreement and deleted that exception. A search for “§6” found two references left behind, in Sections 2 and 7. ClauseTrace also flagged Section 3. Nobody had edited it. It never mentioned Section 6.
+Section 6 allows one encrypted archive for statutory recordkeeping. I made a copy of the agreement and deleted that exception. A search for “Section 6” found two references left behind, in Sections 2 and 7. ClauseTrace also flagged Section 3. Nobody had edited it. It never mentioned Section 6.
 
 ![The original NDA with the archive exception highlighted and its linked sources visible](workspace.png)
 
 *Fig. 1. The sample review separates passages the model cited from evidence a reviewer can follow up.*
 
-The explanation was in Section 7.
+I found the connection in a single sentence in Section 7.
 
-> The confidentiality obligations in §3 continue for any copy kept under §6 after the deal ends.
+> The confidentiality obligations in Section 3 continue for any copy kept under Section 6 after the deal ends.
 
-Try deleting just “for any copy kept under §6” from that sentence. The missing reference disappears. The words limiting the continuing duty to the archived copy disappear too. I’d ask counsel whether that broader wording was intended. A report showing zero broken references would have missed the reason to ask.
+Try deleting just “for any copy kept under Section 6” from that sentence. The missing reference disappears. The words limiting the continuing duty to the archived copy disappear too. I’d ask counsel whether that broader wording was intended. A report showing zero broken references would have missed the reason to ask.
 
 ## II. Preserving the path through an edit
 
@@ -91,7 +91,7 @@ Graph expansion changed the selected passages on 550 claims. It improved 37 answ
 
 *Fig. 4. Exploratory agreement-level analysis. The graph scored higher on 22 NDAs and lower on 15. The other 86 had equal totals. Opposing changes can cancel within one agreement.*
 
-The question closest to the demo was particularly revealing. Claim nda-20 asks whether a recipient may keep some information after return or destruction. Across 123 NDAs, graph retrieval won 11 pairs and lost two on this claim. That accounts for nine of the 16 net gains. I examined the breakdown **after** the run. It suggests a question to test on fresh data, and should not be read as a prespecified subgroup result.
+I wanted to know how many of those 16 extra correct answers came from questions about keeping copies. Claim nda-20 asks whether a recipient may keep some information after return or destruction. Across 123 NDAs, graph retrieval won 11 pairs and lost two on this claim. That single question accounts for nine of the 16 net gains. I examined the breakdown **after** the run. It suggests a question to test on fresh data, and should not be read as a prespecified subgroup result.
 
 ![Dense and graph retrieval recall rose from 75.60 to 77.49 percent while citation recall fell from 28.64 to 28.49 percent](evidence-outcomes.png)
 

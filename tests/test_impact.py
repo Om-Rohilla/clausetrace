@@ -8,7 +8,7 @@ import impact
 from cases import SAMPLES
 
 SOURCE = SAMPLES[0]["text"]
-DRAFT = re.sub(r"\n\n§6\. Records\n[^\n]+", "", SOURCE)
+DRAFT = re.sub(r"\n\nSection 6\. Records\n[^\n]+", "", SOURCE)
 DATA = {"before": SOURCE, "after": DRAFT}
 
 
@@ -17,11 +17,11 @@ def test_broken_unicode():
     _, groups = impact.split(text)
     issues = impact.unresolved(groups)
     assert [i["section"] for i in issues] == ["2", "7"]
-    assert all(text[i["start"] : i["end"]] == "§6" for i in issues)
+    assert all(text[i["start"] : i["end"]] == "Section 6" for i in issues)
     assert not impact.unresolved(impact.split(SOURCE)[1])
     for bad in (
         "Just a sentence without any section numbers.",
-        SOURCE + "\n§2. Duplicate heading.",
+        SOURCE + "\nSection 2. Duplicate heading.",
     ):
         with pytest.raises(impact.Unsupported):
             impact.split(bad)
@@ -90,3 +90,20 @@ def test_database_required(monkeypatch, broken):
         assert len(used) == 2 and r.status_code == 200
         assert r.json()["removed"] == ["6"]
         assert r.json()["original"]["affected"] == []
+
+
+def test_sample_recording_matches_source():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    saved = json.loads((root / "static/example.json").read_bytes())
+    assert all("\u00a7" not in sample["text"] for sample in SAMPLES)
+    assert saved["version"] == hashlib.sha256(SOURCE.encode()).hexdigest()
+    for unit in saved["units"]:
+        assert SOURCE[unit["start"] : unit["end"]] == unit["text"]
+    export = (root / "docs/example.md").read_text()
+    assert saved["version"] in export and saved["run"] in export
+    for name in ("example.md", "revision.md", "impact.md", "why-section-three.md"):
+        assert "\u00a7" not in (root / "docs" / name).read_text()

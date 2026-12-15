@@ -260,7 +260,7 @@ function prepare(r, claim) {
     limited &&
     r.status === "Contradicted" &&
     r.version ===
-      "1f6a3380a56e968565c5a0d4cdabe1839f9694e53c7fb37d5451fea1489d2a10" &&
+      "7cdfe8534367068f171b9ef215e32af7ea08df8b23ca3978b2adae403356daa0" &&
     claim === checks[0][1] &&
     rule.section === "2" &&
     exceptionUnit.section === "6" &&
@@ -378,7 +378,7 @@ function graphChange(r) {
         p.src === r.limiting &&
         r.added.includes(p.src) &&
         r.seeds.includes(p.dst) &&
-        r.by[p.dst].text.includes("§6"),
+        r.by[p.dst].text.includes("Section 6"),
     );
   const text = found
     ? "The first search missed Section 6. ClauseTrace found it by following a reference in Section 2."
@@ -611,7 +611,7 @@ function comparison(a, b) {
         el("p", r.reason),
       );
       for (const id of [...r.evidence, ...r.supplement])
-        column.append(el("strong", anchor(r.by[id])), el("p", r.by[id].text));
+        column.append(el("strong", anchor(r.by[id])), el("p", reference.spell(r.by[id].text)));
       return column;
     }),
   );
@@ -678,7 +678,7 @@ async function run() {
   $("note").value = "";
   $("flag").checked = false;
   $("reader").setAttribute("aria-label", "Original wording");
-  $("reader").textContent = d.text;
+  $("reader").textContent = reference.spell(d.text);
   $("reader").scrollTop = 0;
   $("anchor").textContent = "";
   $("export").disabled = $("edit").disabled = $("editMenu").disabled = true;
@@ -749,7 +749,7 @@ function edit(which) {
 $("remove").onclick = () => {
   const removed = [];
   const draft = rawField.replace(
-    /, subject to §6|\n\n§6\. Records\n[^\n]+|for any copy kept under §6 /g,
+    /, subject to Section 6|\n\nSection 6\. Records\n[^\n]+|for any copy kept under Section 6 /g,
     (phrase) => {
       removed.push(phrase);
       return "";
@@ -1006,7 +1006,12 @@ $("export").onclick = () => download([current]);
 async function start() {
   try {
     const data = await (await fetch("/api/samples")).json();
-    docs = data.samples;
+    // Older hosts may still serve abbreviated fixtures. Expand only our
+    // fictional samples, before computing any hashes or source ranges.
+    docs = data.samples.map((sample) => ({
+      ...sample,
+      text: reference.spell(sample.text),
+    }));
     checks = data.checks;
     const params = new URLSearchParams(location.search);
     if (["0", "2", "4"].includes(params.get("check")))
@@ -1123,7 +1128,7 @@ $("toNote").onclick = () => {
                 ? "Reviewer follow-up"
                 : "For inspection"),
         ),
-        el("blockquote", u.text),
+        el("blockquote", reference.spell(u.text)),
       );
     }
   }

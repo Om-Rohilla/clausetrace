@@ -8,7 +8,7 @@ from impact import trace
 
 
 def without_records(text):
-    return re.sub(r"\n\n§6\. Records\n[^\n]+", "", text)
+    return re.sub(r"\n\nSection 6\. Records\n[^\n]+", "", text)
 
 
 def describe(report):
@@ -38,27 +38,34 @@ async def main():
     }
     issues = report["draft"]["issues"]
     assert [i["section"] for i in issues] == ["2", "7"]
-    assert all(removal[i["start"] : i["end"]] == "§6" for i in issues)
-    print("Remove §6 • missing references in §2 and §7")
+    assert all(removal[i["start"] : i["end"]] == "Section 6" for i in issues)
+    print("Remove Section 6 • missing references in Section 2 and Section 7")
     for n, path in paths.items():
-        print(f"Review §{n}", " + ".join(f"§{s} {k} §{t}" for s, k, t in path))
+        print(
+            f"Review Section {n}",
+            " + ".join(f"Section {s} {k} Section {t}" for s, k, t in path),
+        )
     # Control changes the text in both inputs, keeping the exact same deletion.
-    control = original.replace("obligations in §3 continue", "obligations continue")
+    control = original.replace(
+        "obligations in Section 3 continue", "obligations continue"
+    )
     ablated = await trace(control, without_records(control))
     assert [i["section"] for i in ablated["draft"]["issues"]] == ["2", "7"]
     assert describe(ablated) == {k: v for k, v in paths.items() if k != "3"}
     print(
-        "Remove the §7 → §3 reference from both inputs • §3 drops out, §2 and §7 remain"
+        "Remove the Section 7 → Section 3 reference from both inputs • Section 3 drops out, Section 2 and Section 7 remain"
     )
-    revision = removal.replace(", subject to §6", "").replace(
-        "for any copy kept under §6 ", ""
+    revision = removal.replace(", subject to Section 6", "").replace(
+        "for any copy kept under Section 6 ", ""
     )
     checked = await trace(original, revision)
     assert checked["edited"] == ["2", "7"] and not checked["draft"]["issues"]
     assert checked["original"]["version"] == report["original"]["version"]
     assert checked["draft"]["version"] != report["draft"]["version"]
     assert [h["number"] for h in checked["draft"]["affected"]] == ["3"]
-    print("Edit §2 and §7 • zero detected missing references, review §3")
+    print(
+        "Edit Section 2 and Section 7 • zero detected missing references, review Section 3"
+    )
     print("Fictional integration check only. No model or benchmark used.")
 
 
