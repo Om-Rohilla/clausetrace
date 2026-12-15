@@ -1,60 +1,130 @@
-# I deleted Section 6. Why was ClauseTrace asking me to read Section 3?
+# I deleted Section 6. Why did ClauseTrace flag Section 3?
 
-*Om Rohilla · 15 December 2026 · ClauseTrace engineering blog*
+**Tracing contract edits with SelfGraph and HydraDB**<br>
+Om Rohilla · ClauseTrace engineering blog · 15 December 2026
 
-I built ClauseTrace around a question a sales rep might ask before signing a deal. If a customer asks us to delete every copy of their data when the deal ends, can we agree?
+[Watch the annotated demo](https://x.com/rhllom/status/2132750565100966338) · [Inspect the predictions](../benchmark/results/test/predictions.jsonl) · [Run the experiment](../README.md#reproduce-the-comparison)
 
-In the [fictional NDA I used for the demo](../cases.py), Section 2 looks reassuring until the last few words.
+**Abstract** — Deleting an exception can change how an unchanged clause should be read. ClauseTrace preserves the links present before an edit and uses them to identify passages for review. In a controlled example, removing one reference eliminated an indirect finding while leaving both direct warnings intact. In a separate experiment on 2,091 ContractNLI claims, adding graph retrieval to a dense baseline increased accuracy from 54.33% to 55.09%. The 95% interval for the difference included zero. The most informative result was the gap between finding relevant evidence and citing it.
+
+**Index terms** — Contract analysis, graph retrieval, natural language inference, evidence attribution.
+
+## I. The clause nobody edited
+
+A sales rep asks whether we can promise to delete every copy of a customer’s data when a deal ends. In the [fictional Northstar × Finch NDA](../cases.py), Section 2 seems to settle it. Then come the last few words.
 
 > When this deal ends, the Recipient must delete every copy of the Confidential Information, subject to §6.
 
-Section 6 lets the recipient keep one encrypted archive for statutory recordkeeping. The promise is too broad. So I made a copy of the agreement and deleted Section 6.
+Section 6 allows one encrypted archive for statutory recordkeeping. I made a copy of the agreement and deleted that exception. A search for “§6” found two references left behind, in Sections 2 and 7. ClauseTrace also flagged Section 3. Nobody had edited it. It never mentioned Section 6.
 
-Two references broke. Section 2 still said “subject to §6”. Section 7 still mentioned a copy kept under §6. A search for that number would have found both.
+![The original NDA with the archive exception highlighted and its linked sources visible](workspace.png)
 
-The third section on the review list was harder to explain. **Section 3 hadn’t changed and it never mentioned Section 6.**
+*Fig. 1. The sample review separates passages the model cited from evidence a reviewer can follow up.*
 
-![ClauseTrace shows how Section 7 connects the two sections](indirect.png)
-
-## The smallest edit that explained the result
-
-Here’s Section 7 in the original agreement.
+The explanation was in Section 7.
 
 > The confidentiality obligations in §3 continue for any copy kept under §6 after the deal ends.
 
-If I clean up the broken reference by removing “for any copy kept under §6”, what exactly am I asking the recipient to keep confidential after the deal ends? I may have widened the obligation. I’d want a lawyer to check that before anyone sends the revision.
+Try deleting just “for any copy kept under §6” from that sentence. The missing reference disappears. The words limiting the continuing duty to the archived copy disappear too. I’d ask counsel whether that broader wording was intended. A report showing zero broken references would have missed the reason to ask.
 
-For this case the original agreement is as important as the draft. Once Section 6 disappears, so does the link that explains why Section 3 deserves attention.
+## II. Preserving the path through an edit
 
-My [SelfGraph extractor](../graph.py) records both references in Section 7 with their source offsets. It writes each version to a separate namespace in HydraDB. I close the insert client, open a new Bolt connection and read the stored links. The [comparison code](../impact.py) walks them in Python. It follows the first arrow backwards and the second forwards.
+### A. Building two snapshots
 
-```text
-§6  ←  SURVIVES  ←  §7  →  SURVIVES  →  §3
-```
+The [extractor](../graph.py) splits each version into passages and retains character offsets into the source. During ingestion, SelfGraph [2] runs deterministic rules for explicit references, exceptions, definitions, qualifications, lists and continuing duties. Each version gets a fresh namespace in HydraDB [3]. After the insert client closes, a new Bolt connection reads the stored relationships. ClauseTrace checks the count and source ranges before displaying a path.
 
-I wanted to know whether that path actually caused the extra finding. I removed the reference to Section 3 from **both** versions and repeated the deletion. The same two warnings appeared. Section 3 dropped off the list.
+I align sections by number and compare their text. In the original snapshot, removed and edited sections start a breadth-first search. In the draft, added and edited sections start a separate search. Traversal runs in Python and can follow a link in either direction. The display preserves the stored arrows. This prevents a path from mixing edges that never coexisted in either document.
 
-You can [run this control](impact.md#test-the-dependency) with `make graph-demo`. It needs no language model. It tests one dependency in a deliberately small agreement. Real documents have messy numbering and implied duties that these rules can miss.
+![Section 7 points to the deleted records clause and the unchanged confidentiality clause](clause-path.png)
 
-## Did the graph also help the model answer questions?
+*Fig. 2. Both arrows represent SURVIVES relationships. From Section 6 the search walks backwards to Section 7, then forwards to Section 3. The diagram isolates two of the original five links.*
 
-I tested that separately. ContractNLI gives you 17 claims to check against each NDA. I ran the full official test split of 123 agreements. Both systems used Qwen 2.5 3B, the same text, prompt and evidence budget. I kept the two highest-ranked passages and let graph retrieval bring in up to two linked passages in place of lower-ranked hits.
+### B. Removing a link as a control
 
-On [agreement 21](../benchmark/results/test/predictions.jsonl#L289-L290), both systems found a list item about records the recipient had to keep by law. The vector search missed the sentence introducing the list. Following an ITEM_OF link recovered that sentence, which explained that the listed copies were exempt. The answer changed from “not mentioned” to the correct “entailed”.
+I removed the reference to Section 3 from both inputs, then repeated the same deletion of Section 6. If the extra finding depended on that reference, only Section 3 should disappear. That is what the [integration test](../tests/impact_proof.py) observed.
 
-On [agreement 1](../benchmark/results/test/predictions.jsonl#L27-L28), I got the opposite result. A link brought in a broad definition and the model missed a notice requirement it had answered correctly before.
+**Table I. Results of the fictional edit and control**
 
-| Across 2,091 claims | Vector search | Vector search plus HydraDB |
-| --- | ---: | ---: |
-| Correct answers | 1,136 | 1,152 |
+| Edit | Sections with unresolved references | Other sections reached from the change |
+|---|---|---|
+| Delete Section 6 | 2 and 7 | 2 and 7 directly, 3 via 7 |
+| Repeat without the 7 → 3 link in either input | 2 and 7 | 2 and 7 only |
+| Delete Section 6 and edit the references in 2 and 7 | None detected | 3, adjacent to edited Section 7 |
+
+![The impact screen shows the unchanged wording in Section 3 and the two stored links](indirect.png)
+
+*Fig. 3. The reviewer can inspect the exact path and source text before exporting a [question for counsel](revision.md). The control tests the dependency on this one link. It cannot establish legal effect or the superiority of one database over another.*
+
+## III. Does following a link improve the answer?
+
+The edit test establishes why an item appeared on a review list. I used ContractNLI [1] to measure a different outcome. Given an NDA and a statement, can the model correctly label it as entailed, contradicted or unmentioned?
+
+### A. Paired comparison
+
+I used all 123 official test agreements and all 17 claims per agreement. Both systems started with the same original passages, ranked by exact cosine similarity using BGE-small-en-v1.5 embeddings. I chose a limit of 12 passages on the development split and froze the configuration before testing.
+
+Graph retrieval kept the first two hits and followed one hop through HydraDB. Up to two linked passages could displace lower-ranked hits. Both systems used the same 640-token evidence cap, original document order, prompt and local Qwen 2.5 3B reader. The prompt contained no graph labels. Each claim ran once per system, in alternating order. Seven rejected answers per system counted as errors. The current interactive reader is a separate Qwen 3.5 9B configuration.
+
+### B. Measures
+
+For each claim I subtracted the baseline correctness indicator from the graph correctness indicator. A win contributes +1, a loss contributes −1 and a tie contributes zero. I averaged those differences over the 2,091 pairs. To keep claims from the same NDA together, the scorer resampled whole agreements 5,000 times with seed 42 and used the 2.5th and 97.5th percentiles [4].
+
+For the 1,188 claims with annotated evidence, a span counted as recovered when selected text covered at least half of its characters. I calculated recall within each claim and averaged across claims. Repeating that calculation with only cited passages measures citation recall.
+
+## IV. Results
+
+**Table II. Full ContractNLI test split, one local run**
+
+| Measure | Dense retrieval | Dense + graph |
+|---|---:|---:|
+| Correct / scheduled | 1,136 / 2,091 | 1,152 / 2,091 |
 | Accuracy | 54.33% | 55.09% |
-| Evidence recall | 75.60% | 77.49% |
-| Citation recall | 28.64% | 28.49% |
+| Macro F1 | 0.4573 | 0.4629 |
+| Retrieved evidence recall | 75.60% | 77.49% |
+| Cited evidence recall | 28.64% | 28.49% |
+| Mean latency per question | 1,402.2 ms | 1,396.6 ms |
+| 95th percentile latency | 2,510.7 ms | 2,512.2 ms |
 
-The graph helped on 37 claims and hurt on 21. The 95% interval for the accuracy difference includes zero. Finding more evidence didn’t make the model better at citing it. That’s why the reader separates what the model cited from what a reviewer might want to follow up.
+Graph expansion changed the selected passages on 550 claims. It improved 37 answers and hurt 21. Across the full split, 2,033 pairs tied on correctness. The net gain was 16/2,091, or **0.765 percentage points**. The paired 95% interval ran from approximately 0.00 to +1.58 points. This leaves open the possibility of no average gain.
 
-The current demo runs a newer reader. The [published test](../benchmark/REPORT.md) keeps the original model and predictions. I’d measure the value of the editing workflow separately by asking counsel to compare missed exceptions, citation errors and time to an acceptable handoff in a [supervised pilot](pilot.md).
+![Histogram of net correct answers per NDA. One scored minus two, 14 minus one, 86 tied, 14 plus one, six plus two and two plus three.](agreement-margins.png)
 
-The question I’d send counsel now is much more specific. If we drop the archive exception, which confidentiality duties should survive?
+*Fig. 4. Exploratory agreement-level analysis. The graph scored higher on 22 NDAs and lower on 15. The other 86 had equal totals. Opposing changes can cancel within one agreement.*
 
-[Read the exported note](revision.md) · [Watch the narrated launch on X](https://x.com/rhllom/status/2132750565100966338) · [Reproduce the comparison](../README.md#reproduce-the-comparison)
+The question closest to the demo was particularly revealing. Claim nda-20 asks whether a recipient may keep some information after return or destruction. Across 123 NDAs, graph retrieval won 11 pairs and lost two on this claim. That accounts for nine of the 16 net gains. I examined the breakdown **after** the run. It suggests a question to test on fresh data, and should not be read as a prespecified subgroup result.
+
+![Dense and graph retrieval recall rose from 75.60 to 77.49 percent while citation recall fell from 28.64 to 28.49 percent](evidence-outcomes.png)
+
+*Fig. 5. The graph recovered more annotated text on average. The model cited a slightly smaller share. Retrieval alone cannot establish which words determined the answer.*
+
+Latency excludes indexing. The shared dense index took 52.63 seconds to build. Graph ingestion added 17.44 seconds for 1,859 relationships. Both systems ran locally with zero provider fees. Hardware and electricity were unpriced. The small timing difference does not establish a speed advantage.
+
+## V. One win and one failure
+
+**Agreement 21, claim nda-20.** Both methods found the item about records that must be kept by law. Dense retrieval missed the sentence introducing the list. Following c40 → ITEM_OF → c38 recovered the exemption. The model changed its answer from NotMentioned to Entailment and cited c38, c39 and c40. [Inspect both predictions](../benchmark/results/test/predictions.jsonl#L289-L290).
+
+**Agreement 1, claim nda-8.** A question about notice before compelled disclosure went the other way. A list link introduced a broad definition. Coverage of the annotated evidence stayed the same, yet the answer changed from the correct Entailment to NotMentioned. The records reveal the change in context. They cannot tell us precisely why the model changed its mind. [Inspect both predictions](../benchmark/results/test/predictions.jsonl#L27-L28).
+
+## VI. Limits and next experiment
+
+Section numbers are a fragile way to align heavily rewritten documents. An implied duty may have no explicit reference. A correct source range can still accompany a wrong interpretation. That is why I keep citations, suggested follow-ups and reviewer notes separate in the export.
+
+The next test I’d run is a [supervised comparison with contracts analysts](pilot.md). Have counsel mark the controlling clauses in 20 historical NDAs in an approved private environment. Randomize which analyst uses ClauseTrace or ordinary search. Measure missed exceptions, citation errors and minutes to a handoff counsel accepts. No customer savings or willingness to pay have been measured.
+
+For the fictional review, the most useful output is a question a lawyer can answer. **If we drop the archive exception, which confidentiality duties should survive?**
+
+## Reproduction
+
+From a [fresh checkout](../README.md#run-locally), run `make check-release` to verify the saved files. Run `python3 scripts/article_counts.py` for the agreement histogram and every claim’s wins and losses. Run `make graph-demo` for the link control with a local HydraDB instance.
+
+After reviewing the [dataset terms](https://stanfordnlp.github.io/contract-nli/#download), use `make corpus` and `make verify` to recount the saved predictions. To run fresh inference after setup, use `make db` and `make eval`. [Protocol, hashes and limits](../benchmark/REPORT.md) · [Analysis script](../scripts/article_counts.py).
+
+## References
+
+[1] Y. Koreeda and C. D. Manning, “[ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts](https://aclanthology.org/2021.findings-emnlp.164/),” *Findings of EMNLP*, 2021, doi: 10.18653/v1/2021.findings-emnlp.164.
+
+[2] HydraDB, [SelfGraph](https://github.com/hydra-db/selfgraph), version 0.3.0, software.
+
+[3] HydraDB, [HydraDB](https://github.com/hydra-db/hydradb), version 0.5.0, software.
+
+[4] O. Rohilla, [ClauseTrace evaluation protocol and results](../benchmark/REPORT.md), 2026. [Scoring implementation](../benchmark/report.py) · [Run manifest](../benchmark/results/test/manifest.json) · [Paired changes](../benchmark/results/test/changes.json).
