@@ -4,7 +4,7 @@
 
 A customer wants every copy of their data deleted. The agreement lets the recipient keep one encrypted archive. Strike that exception and two references break. An unchanged confidentiality clause also needs review. ClauseTrace shows the path to it and gives you the exact wording to take to counsel.
 
-[Open the live demo](https://sen-finally-over-lyric.trycloudflare.com/overview.html) · [Download the 65-second tour](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-demo.mp4) · [Read the example handoff](docs/revision.md) · [Inspect the benchmark](benchmark/REPORT.md)
+[Open the live demo](https://disciplines-immigration-cassette-isaac.trycloudflare.com/overview.html) · [Download the 65-second tour](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-demo.mp4) · [Read the example handoff](docs/revision.md) · [Inspect the benchmark](benchmark/REPORT.md)
 
 Use fictional or public English text only. The demo runs through a temporary Cloudflare tunnel. The [illustrated walkthrough](docs/hackathon-demo.md) and local checks below work independently of that host.
 
@@ -45,7 +45,7 @@ The separate ContractNLI experiment checks claims against 123 agreements with th
 
 Graph expansion helped on 37 claims and hurt on 21. The remaining 2,033 tied. The net gain was **16 correct answers (+0.765 percentage points)**. The agreement-level 95% interval includes zero. Citation recall fell slightly. This experiment measures claim classification. The quality of change reviews still needs human evaluation.
 
-[Full report and predictions](benchmark/REPORT.md) · [One win and one loss](benchmark/REPORT.md#what-actually-changed) · [Interactive results](https://sen-finally-over-lyric.trycloudflare.com/evaluation.html)
+[Full report and predictions](benchmark/REPORT.md) · [One win and one loss](benchmark/REPORT.md#what-actually-changed) · [Interactive results](https://disciplines-immigration-cassette-isaac.trycloudflare.com/evaluation.html)
 
 ## Which reader runs in the demo?
 

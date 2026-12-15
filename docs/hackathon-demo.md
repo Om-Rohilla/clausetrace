@@ -1,6 +1,6 @@
 # A deletion promise, from first check to counsel
 
-[Download the captioned tour · 65 seconds](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-demo.mp4) · [Try the fictional case](https://sen-finally-over-lyric.trycloudflare.com/overview.html) · [Read the exported note](revision.md)
+[Download the captioned tour · 65 seconds](https://github.com/Om-Rohilla/clausetrace/releases/download/v1.0.0/ClauseTrace-demo.mp4) · [Try the fictional case](https://disciplines-immigration-cassette-isaac.trycloudflare.com/overview.html) · [Read the exported note](revision.md)
 
 The tour uses an edited screen capture of Northstar × Finch. The captions carry the explanation without audio. The screenshots and export below are available even when the temporary demo host is offline.
 

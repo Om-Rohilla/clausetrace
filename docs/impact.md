@@ -6,7 +6,7 @@ A customer wants every copy deleted. Section 6 lets Finch keep one encrypted arc
 
 ## Try the change
 
-Open [Northstar × Finch](https://sen-finally-over-lyric.trycloudflare.com/overview.html) and select **Open sample review**. The agreement is fictional. Choose **What changes without Section 6?** This previews a copy with only the records section removed.
+Open [Northstar × Finch](https://disciplines-immigration-cassette-isaac.trycloudflare.com/overview.html) and select **Open sample review**. The agreement is fictional. Choose **What changes without Section 6?** This previews a copy with only the records section removed.
 
 | Source | What to inspect |
 | --- | --- |
