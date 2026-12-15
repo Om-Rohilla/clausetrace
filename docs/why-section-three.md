@@ -3,7 +3,7 @@
 **Tracing contract edits with SelfGraph and HydraDB**<br>
 Om Rohilla · ClauseTrace engineering blog · 15 December 2026
 
-[Read on X](https://x.com/rhllom/status/2132754395523936363) · [Watch the annotated demo](https://x.com/rhllom/status/2132750565100966338) · [Inspect the predictions](../benchmark/results/test/predictions.jsonl) · [Run the experiment](../README.md#reproduce-the-comparison)
+[Read the two-column PDF](ClauseTrace.pdf) · [Read on X](https://x.com/rhllom/status/2132754395523936363) · [Watch the annotated demo](https://x.com/rhllom/status/2132750565100966338) · [Inspect the predictions](../benchmark/results/test/predictions.jsonl) · [Run the experiment](../README.md#reproduce-the-comparison)
 
 **Abstract** — Deleting an exception can change how an unchanged clause should be read. ClauseTrace preserves the links present before an edit and uses them to identify passages for review. In a controlled example, removing one reference eliminated an indirect finding while leaving both direct warnings intact. In a separate experiment on 2,091 ContractNLI claims, adding graph retrieval to a dense baseline increased accuracy from 54.33% to 55.09%. The 95% interval for the difference included zero. The most informative result was the gap between finding relevant evidence and citing it.
 
